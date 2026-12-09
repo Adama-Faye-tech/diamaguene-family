@@ -67,7 +67,7 @@
       border-radius: 999px;
     }
 
-    /* Drawer Menu (Vert Sapin fidèle à la capture) */
+    /* Drawer Menu (Vert Sapin) */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -152,8 +152,8 @@
     }
     .nav-icon { width: 20px; text-align: center; font-size: 1rem; }
 
-    /* Container & Cards */
-    .container { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+    /* Container & Hero */
+    .container { max-width: 740px; margin: 0 auto; padding: 0 16px; }
 
     .hero-blue {
       background-color: var(--blue);
@@ -193,34 +193,21 @@
       cursor: pointer;
     }
 
+    /* Bannière noire pleine largeur pour le logo */
     .hero-black {
       background-color: var(--black);
-      color: #FFFFFF;
       border-radius: 22px;
       margin-top: -12px;
-      padding: 24px 20px;
-      text-align: center;
+      overflow: hidden;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-    }
-    .df-circle {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      color: var(--black);
-      font-family: Georgia, serif;
-      font-weight: 800;
-      font-size: 1.15rem;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 12px;
-      user-select: none;
       cursor: pointer;
     }
-    .hero-family-name {
-      font-size: 0.92rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
+    .banner-logo {
+      display: block;
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      user-select: none;
     }
 
     .action-pills {
@@ -346,9 +333,30 @@
     }
     .amount-in { font-weight: 800; color: var(--green); white-space: nowrap; }
     .amount-out { font-weight: 800; color: var(--red); white-space: nowrap; }
+    .pct-badge {
+      background: #EEF2FF;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #E5E7EB;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 999px;
+    }
     .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -363,7 +371,7 @@
     .modal {
       background: #FFFFFF;
       border-radius: 18px;
-      max-width: 540px;
+      max-width: 560px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
@@ -374,7 +382,7 @@
 </head>
 <body>
 
-  <!-- TOPBAR ÉPURÉE -->
+  <!-- TOPBAR -->
   <div class="topbar">
     <button class="menu-trigger" id="openDrawerBtn" aria-label="Menu">☰</button>
     <div class="topbar-title">DIAMAGUENE FAMILY</div>
@@ -421,9 +429,9 @@
         </div>
       </div>
 
-      <div class="hero-black">
-        <div class="df-circle" id="secretAdminTrigger" title="DIAMAGUENE FAMILY">DF</div>
-        <div class="hero-family-name">DIAMAGUENE FAMILY</div>
+      <!-- BANNIÈRE NOIRE PLEINE LARGEUR LOGO (5 clics = accès Admin) -->
+      <div class="hero-black" id="secretAdminTrigger" title="DIAMAGUENE FAMILY">
+        <img src="logo.png" alt="Logo DIAMAGUENE FAMILY" class="banner-logo" />
       </div>
 
       <div class="action-pills">
@@ -441,14 +449,37 @@
       <div class="card" id="historyListCard"></div>
     </section>
 
-    <!-- VUE : MEMBRES (FICHES DÉTAILLÉES) -->
+    <!-- VUE : MEMBRES (TABLEAU DE BORD INDIVIDUEL PAR MEMBRE) -->
     <section id="view-members" class="hidden">
+      <div class="card admin-only hidden">
+        <div class="card-header">
+          <h2>Ajouter / Modifier un membre</h2>
+          <button class="btn btn-outline btn-sm hidden" id="cancelMemberEditBtn">Annuler</button>
+        </div>
+        <form id="memberForm">
+          <input type="hidden" id="memberEditKey" />
+          <div class="grid-2">
+            <div>
+              <label for="memberNameInput">Prénom et Nom *</label>
+              <input type="text" id="memberNameInput" required placeholder="Ex. Amadou Faye" />
+            </div>
+            <div>
+              <label for="memberPhoneInput">Numéro de téléphone *</label>
+              <input type="tel" id="memberPhoneInput" required placeholder="Ex. 77 123 45 67" />
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button type="submit" class="btn btn-green" id="submitMemberBtn">Enregistrer le membre</button>
+          </div>
+        </form>
+      </div>
+
       <div class="card">
         <div class="card-header">
-          <h2>Membres & Cotisants</h2>
-          <input type="text" id="memberSearchInput" placeholder="Rechercher un nom ou téléphone..." style="max-width:250px;" />
+          <h2>Tableau de bord des membres</h2>
+          <input type="text" id="memberSearchInput" placeholder="Rechercher un membre..." style="max-width:240px;" />
         </div>
-        <p class="muted" style="margin-bottom:10px;">Cliquez sur un membre pour voir ses coordonnées, ses versements (date/heure) et tous ses événements.</p>
+        <p class="muted" style="margin-bottom:10px;">Cliquez sur un membre pour ouvrir son tableau de bord (coordonnées, total par événement et historique).</p>
         <div id="membersListContainer"></div>
       </div>
     </section>
@@ -570,7 +601,7 @@
       </div>
     </section>
 
-    <!-- VUE : ÉVÉNEMENTS -->
+    <!-- VUE : ÉVÉNEMENTS (AVEC CLASSEMENT & % PAR ÉVÉNEMENT) -->
     <section id="view-events" class="hidden">
       <div class="card admin-only hidden">
         <div class="card-header">
@@ -597,7 +628,7 @@
 
       <div class="card">
         <div class="card-header">
-          <h2>Événements & cotisants par événement</h2>
+          <h2>Événements, cotisants & pourcentages</h2>
         </div>
         <div id="eventsListContainer"></div>
       </div>
@@ -619,51 +650,57 @@
   <div class="modal-backdrop" id="authModal">
     <div class="modal">
       <div class="card-header">
-        <h2>Accès Administrateur</h2>
+        <h2>Connexion Administrateur</h2>
         <button class="btn btn-outline btn-sm" onclick="closeModal('authModal')">Fermer</button>
       </div>
       <form id="authForm">
-        <label for="adminPwdInput">Mot de passe</label>
-        <input type="password" id="adminPwdInput" required placeholder="••••••••••" />
+        <label for="adminPwdInput">Mot de passe administrateur</label>
+        <input type="password" id="adminPwdInput" required placeholder="Entrez le mot de passe" />
         <p class="muted" id="authErrorMsg" style="color:var(--red); margin-top:6px;"></p>
         <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
           <button type="button" class="btn btn-outline" onclick="closeModal('authModal')">Annuler</button>
-          <button type="submit" class="btn btn-dark">Valider</button>
+          <button type="submit" class="btn btn-dark">Se connecter</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL FICHE DÉTAILLÉE MEMBRE -->
+  <!-- MODAL TABLEAU DE BORD D'UN MEMBRE -->
   <div class="modal-backdrop" id="memberDetailModal">
     <div class="modal" id="memberDetailBody"></div>
   </div>
 
   <script>
-    // URL Google Apps Script pré-connectée automatiquement
     const DRIVE_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz3N3B4gQEbPj1IYIsZVR5t-muUoXQxSXjiTBIYCUsNJqLWkhfn9YrVQy6bq2Z0dAnY/exec';
     const ADMIN_PASSWORD = 'Adama2003@@';
-    const LOCAL_CACHE_KEY = 'df_family_cache_v2';
+    const LOCAL_CACHE_KEY = 'df_family_cache_v3';
 
     let isAdmin = false;
     let hideBalance = false;
-    let currentView = 'dashboard';
-
     let db = loadCache();
+
+    function requireAdmin() {
+      if (!isAdmin) {
+        openAuthModal();
+        return false;
+      }
+      return true;
+    }
 
     function loadCache() {
       try {
         const raw = localStorage.getItem(LOCAL_CACHE_KEY);
-        if (!raw) return { events: [], contributions: [], expenses: [], promises: [] };
+        if (!raw) return { members: [], events: [], contributions: [], expenses: [], promises: [] };
         const p = JSON.parse(raw);
         return {
+          members: Array.isArray(p.members) ? p.members : [],
           events: Array.isArray(p.events) ? p.events : [],
           contributions: Array.isArray(p.contributions) ? p.contributions : [],
           expenses: Array.isArray(p.expenses) ? p.expenses : [],
           promises: Array.isArray(p.promises) ? p.promises : []
         };
       } catch {
-        return { events: [], contributions: [], expenses: [], promises: [] };
+        return { members: [], events: [], contributions: [], expenses: [], promises: [] };
       }
     }
 
@@ -671,13 +708,13 @@
       localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(db));
     }
 
-    // Synchronisation silencieuse en arrière-plan avec Google Drive
     async function loadFromDriveSilently() {
       try {
         const res = await fetch(DRIVE_WEBAPP_URL, { method: 'GET' });
         const json = await res.json();
         if (json && json.ok && json.data) {
           db = {
+            members: Array.isArray(json.data.members) ? json.data.members : [],
             events: Array.isArray(json.data.events) ? json.data.events : [],
             contributions: Array.isArray(json.data.contributions) ? json.data.contributions : [],
             expenses: Array.isArray(json.data.expenses) ? json.data.expenses : [],
@@ -686,9 +723,7 @@
           saveCache();
           renderAll();
         }
-      } catch (e) {
-        // Silencieux : garde le cache local si hors-ligne
-      }
+      } catch (e) {}
     }
 
     async function saveToDriveSilently() {
@@ -701,15 +736,14 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             password: ADMIN_PASSWORD,
+            members: db.members,
             events: db.events,
             contributions: db.contributions,
             expenses: db.expenses,
             promises: db.promises
           })
         });
-      } catch (e) {
-        // Silencieux
-      }
+      } catch (e) {}
     }
 
     function formatFcfa(val) {
@@ -739,7 +773,7 @@
       return `${(name || '').trim().toLowerCase().replace(/\s+/g, ' ')}__${(phone || '').trim().replace(/\s+/g, '')}`;
     }
 
-    // Navigation & Drawer
+    // Drawer & Navigation
     const drawer = document.getElementById('sideDrawer');
     const backdrop = document.getElementById('drawerBackdrop');
 
@@ -757,7 +791,6 @@
     backdrop.addEventListener('click', closeDrawer);
 
     window.navigateTo = function(viewName) {
-      currentView = viewName;
       document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.view === viewName);
       });
@@ -771,7 +804,7 @@
       btn.addEventListener('click', () => navigateTo(btn.dataset.view));
     });
 
-    // Accès Admin discret : 5 clics rapides sur "DF" ou ?admin=1 dans l'URL
+    // Accès Admin : 5 clics rapides sur le logo/bannière noire ou ?admin=1
     let dfTapCount = 0;
     let dfTapTimer = null;
     document.getElementById('secretAdminTrigger').addEventListener('click', () => {
@@ -822,13 +855,11 @@
       document.getElementById('drawerAdminFooter').classList.toggle('hidden', !isAdmin);
     }
 
-    // Masquer / afficher le solde
     document.getElementById('toggleBalanceBtn').addEventListener('click', () => {
       hideBalance = !hideBalance;
       renderDashboard();
     });
 
-    // Export Excel (CSV compatible Excel)
     document.getElementById('exportExcelBtn').addEventListener('click', () => {
       const rows = [['Type', 'Événement', 'Prénom & Nom', 'Téléphone', 'Montant (FCFA)', 'Date & Heure']];
       db.contributions.forEach(c => {
@@ -847,9 +878,24 @@
       a.click();
     });
 
-    // Fiche détaillée d'un membre
+    // Agrégation complète par membre (incluant membres ajoutés manuellement + cotisants)
     function aggregateMembers() {
       const map = new Map();
+
+      (db.members || []).forEach(m => {
+        const key = memberKey(m.name, m.phone);
+        if (!map.has(key)) {
+          map.set(key, {
+            key,
+            name: m.name,
+            phone: m.phone || '—',
+            total: 0,
+            records: [],
+            byEvent: new Map()
+          });
+        }
+      });
+
       db.contributions.forEach(c => {
         const key = memberKey(c.memberName, c.phone);
         if (!map.has(key)) {
@@ -858,26 +904,33 @@
             name: c.memberName,
             phone: c.phone || '—',
             total: 0,
-            records: []
+            records: [],
+            byEvent: new Map()
           });
         }
         const m = map.get(key);
-        m.total += Number(c.amount || 0);
+        const amt = Number(c.amount || 0);
+        m.total += amt;
         const ev = db.events.find(e => e.id === c.eventId);
-        m.records.push({
-          ...c,
-          eventTitle: ev ? ev.title : 'Événement'
-        });
+        const evTitle = ev ? ev.title : 'Événement';
+        m.records.push({ ...c, eventTitle: evTitle });
+
+        const prevEvAmt = m.byEvent.get(evTitle) || 0;
+        m.byEvent.set(evTitle, prevEvAmt + amt);
       });
+
       return Array.from(map.values()).sort((a, b) => b.total - a.total);
     }
 
+    // Tableau de bord individuel d'un membre
     window.showMemberDetail = function(key) {
       const member = aggregateMembers().find(m => m.key === key);
       const body = document.getElementById('memberDetailBody');
       if (!member) return;
 
-      const sorted = [...member.records].sort((a, b) => new Date(b.recordedAt) - new Date(a.recordedAt));
+      const sortedRecords = [...member.records].sort((a, b) => new Date(b.recordedAt) - new Date(a.recordedAt));
+      const eventBreakdown = Array.from(member.byEvent.entries()).sort((a, b) => b[1] - a[1]);
+
       body.innerHTML = `
         <div class="card-header">
           <div>
@@ -886,12 +939,22 @@
           </div>
           <button class="btn btn-outline btn-sm" onclick="closeModal('memberDetailModal')">Fermer</button>
         </div>
+
         <div class="card" style="background:#FAF9F5;">
-          <div class="muted">Total cotisé tous événements confondus</div>
-          <div class="amount-in" style="font-size:1.3rem;">${formatFcfa(member.total)}</div>
+          <div class="muted">Total global cotisé</div>
+          <div class="amount-in" style="font-size:1.35rem;">${formatFcfa(member.total)}</div>
         </div>
-        <h3 style="font-size:0.95rem; margin-bottom:8px;">Événements cotisés & historique</h3>
-        ${sorted.map(r => `
+
+        <h3 style="font-size:0.95rem; margin-bottom:8px;">Total cotisé par événement</h3>
+        ${eventBreakdown.length ? eventBreakdown.map(([evName, evSum]) => `
+          <div class="item-row">
+            <strong>${escapeHtml(evName)}</strong>
+            <span class="amount-in">${formatFcfa(evSum)}</span>
+          </div>
+        `).join('') : '<p class="muted" style="margin-bottom:10px;">Aucune cotisation enregistrée.</p>'}
+
+        <h3 style="font-size:0.95rem; margin:14px 0 8px;">Historique détaillé (date & heure)</h3>
+        ${sortedRecords.length ? sortedRecords.map(r => `
           <div class="item-row">
             <div>
               <strong>${escapeHtml(r.eventTitle)}</strong>
@@ -899,17 +962,15 @@
             </div>
             <span class="amount-in">${formatFcfa(r.amount)}</span>
           </div>
-        `).join('')}
+        `).join('') : '<p class="muted">Aucun versement.</p>'}
       `;
       document.getElementById('memberDetailModal').classList.add('open');
     };
 
-    // Renders
     function renderDashboard() {
       const totalIn = db.contributions.reduce((s, c) => s + Number(c.amount || 0), 0);
       const totalOut = db.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
-      const balance = totalIn - totalOut;
-      document.getElementById('globalBalance').textContent = hideBalance ? '•••••• FCFA' : formatFcfa(balance);
+      document.getElementById('globalBalance').textContent = hideBalance ? '•••••• FCFA' : formatFcfa(totalIn - totalOut);
 
       const historyItems = [
         ...db.contributions.map(c => {
@@ -987,9 +1048,17 @@
         <div class="item-row">
           <div>
             <button class="link-name" onclick="showMemberDetail('${escapeHtml(m.key)}')">${escapeHtml(m.name)}</button>
-            <div class="muted">Tél : ${escapeHtml(m.phone)} · ${m.records.length} cotisation(s)</div>
+            <div class="muted">Tél : ${escapeHtml(m.phone)} · ${m.byEvent.size} événement(s)</div>
           </div>
-          <span class="amount-in">${formatFcfa(m.total)}</span>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="amount-in">${formatFcfa(m.total)}</span>
+            ${isAdmin ? `
+              <div class="row-actions">
+                <button class="btn btn-outline btn-sm" onclick="startEditMember('${escapeHtml(m.key)}')">Modifier</button>
+                <button class="btn btn-red btn-sm" onclick="deleteMember('${escapeHtml(m.key)}')">Supprimer</button>
+              </div>
+            ` : ''}
+          </div>
         </div>
       `).join('');
     }
@@ -1075,39 +1144,74 @@
       }).join('');
     }
 
+    // Événements avec classement et % de chaque cotisant
     function renderEvents() {
       const box = document.getElementById('eventsListContainer');
       if (!db.events.length) {
         box.innerHTML = '<p class="muted">Aucun événement créé pour le moment.</p>';
         return;
       }
+
       box.innerHTML = db.events.map(ev => {
-        const list = db.contributions.filter(c => c.eventId === ev.id);
-        const sum = list.reduce((s, c) => s + Number(c.amount || 0), 0);
+        const evContribs = db.contributions.filter(c => c.eventId === ev.id);
+        const totalEvent = evContribs.reduce((s, c) => s + Number(c.amount || 0), 0);
+
+        const byPersonMap = new Map();
+        evContribs.forEach(c => {
+          const k = memberKey(c.memberName, c.phone);
+          if (!byPersonMap.has(k)) {
+            byPersonMap.set(k, {
+              key: k,
+              name: c.memberName,
+              phone: c.phone || '—',
+              amount: 0,
+              lastDate: c.recordedAt
+            });
+          }
+          const entry = byPersonMap.get(k);
+          entry.amount += Number(c.amount || 0);
+          if (new Date(c.recordedAt) > new Date(entry.lastDate)) {
+            entry.lastDate = c.recordedAt;
+          }
+        });
+
+        const ranked = Array.from(byPersonMap.values()).sort((a, b) => b.amount - a.amount);
+
         return `
           <div class="card" style="background:#FAF9F5;">
             <div class="card-header">
               <div>
                 <h2>${escapeHtml(ev.title)}</h2>
-                <div class="muted">${escapeHtml(ev.description || '')}${ev.description ? ' · ' : ''}${list.length} cotisant(s)</div>
+                <div class="muted">${escapeHtml(ev.description || '')}${ev.description ? ' · ' : ''}${ranked.length} cotisant(s)</div>
               </div>
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <span class="amount-in">${formatFcfa(sum)}</span>
+                <span class="amount-in">${formatFcfa(totalEvent)}</span>
                 ${isAdmin ? `
                   <button class="btn btn-outline btn-sm" onclick="editEvent('${ev.id}')">Modifier</button>
                   <button class="btn btn-red btn-sm" onclick="removeEvent('${ev.id}')">Supprimer</button>
                 ` : ''}
               </div>
             </div>
-            ${list.length ? list.map(c => `
-              <div class="item-row">
-                <div>
-                  <button class="link-name" onclick="showMemberDetail('${escapeHtml(memberKey(c.memberName, c.phone))}')">${escapeHtml(c.memberName)}</button>
-                  <div class="muted">Tél : ${escapeHtml(c.phone || '—')} · ${formatDateTime(c.recordedAt)}</div>
+
+            ${ranked.length ? ranked.map((person, idx) => {
+              const pct = totalEvent > 0 ? ((person.amount / totalEvent) * 100) : 0;
+              return `
+                <div class="item-row">
+                  <div style="flex:1; min-width:200px;">
+                    <strong>#${idx + 1} · </strong>
+                    <button class="link-name" onclick="showMemberDetail('${escapeHtml(person.key)}')">${escapeHtml(person.name)}</button>
+                    <div class="muted">Tél : ${escapeHtml(person.phone)} · ${formatDateTime(person.lastDate)}</div>
+                    <div class="progress-track">
+                      <div class="progress-fill" style="width:${Math.min(100, pct.toFixed(1))}%;"></div>
+                    </div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div class="amount-in">${formatFcfa(person.amount)}</div>
+                    <span class="pct-badge">${pct.toFixed(1)}%</span>
+                  </div>
                 </div>
-                <span class="amount-in">${formatFcfa(c.amount)}</span>
-              </div>
-            `).join('') : '<p class="muted">Aucune cotisation pour cet événement.</p>'}
+              `;
+            }).join('') : '<p class="muted">Aucune cotisation pour cet événement.</p>'}
           </div>
         `;
       }).join('');
@@ -1143,10 +1247,65 @@
         `).join('');
     }
 
-    // CRUD Handlers
+    // CRUD Membres (Admin uniquement)
+    document.getElementById('memberForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!requireAdmin()) return;
+      const editKey = document.getElementById('memberEditKey').value;
+      const name = document.getElementById('memberNameInput').value.trim();
+      const phone = document.getElementById('memberPhoneInput').value.trim();
+      if (!name || !phone) return;
+
+      if (editKey) {
+        db.members = db.members.filter(m => memberKey(m.name, m.phone) !== editKey);
+        db.members.unshift({ name, phone });
+        db.contributions.forEach(c => {
+          if (memberKey(c.memberName, c.phone) === editKey) {
+            c.memberName = name;
+            c.phone = phone;
+          }
+        });
+      } else {
+        const newK = memberKey(name, phone);
+        if (!db.members.some(m => memberKey(m.name, m.phone) === newK)) {
+          db.members.unshift({ name, phone });
+        }
+      }
+      resetMemberForm();
+      await saveToDriveSilently();
+    });
+
+    window.startEditMember = function(key) {
+      if (!requireAdmin()) return;
+      const m = aggregateMembers().find(x => x.key === key);
+      if (!m) return;
+      document.getElementById('memberEditKey').value = m.key;
+      document.getElementById('memberNameInput').value = m.name;
+      document.getElementById('memberPhoneInput').value = m.phone === '—' ? '' : m.phone;
+      document.getElementById('submitMemberBtn').textContent = 'Mettre à jour le membre';
+      document.getElementById('cancelMemberEditBtn').classList.remove('hidden');
+    };
+
+    window.deleteMember = async function(key) {
+      if (!requireAdmin()) return;
+      if (!confirm('Supprimer ce membre et ses cotisations associées ?')) return;
+      db.members = db.members.filter(m => memberKey(m.name, m.phone) !== key);
+      db.contributions = db.contributions.filter(c => memberKey(c.memberName, c.phone) !== key);
+      await saveToDriveSilently();
+    };
+
+    function resetMemberForm() {
+      document.getElementById('memberEditKey').value = '';
+      document.getElementById('memberForm').reset();
+      document.getElementById('submitMemberBtn').textContent = 'Enregistrer le membre';
+      document.getElementById('cancelMemberEditBtn').classList.add('hidden');
+    }
+    document.getElementById('cancelMemberEditBtn').addEventListener('click', resetMemberForm);
+
+    // CRUD Événements (Admin uniquement)
     document.getElementById('eventForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!isAdmin) return;
+      if (!requireAdmin()) return;
       const editId = document.getElementById('eventEditId').value;
       const title = document.getElementById('eventTitleInput').value.trim();
       const description = document.getElementById('eventDescInput').value.trim();
@@ -1163,15 +1322,12 @@
           createdAt: new Date().toISOString()
         });
       }
-      document.getElementById('eventEditId').value = '';
-      document.getElementById('eventForm').reset();
-      document.getElementById('eventFormHeading').textContent = 'Créer un événement';
-      document.getElementById('submitEventBtn').textContent = 'Créer l\'événement';
-      document.getElementById('cancelEventEditBtn').classList.add('hidden');
+      resetEventForm();
       await saveToDriveSilently();
     });
 
     window.editEvent = function(id) {
+      if (!requireAdmin()) return;
       const ev = db.events.find(x => x.id === id);
       if (!ev) return;
       document.getElementById('eventEditId').value = ev.id;
@@ -1182,30 +1338,38 @@
       document.getElementById('cancelEventEditBtn').classList.remove('hidden');
     };
 
-    document.getElementById('cancelEventEditBtn').addEventListener('click', () => {
+    function resetEventForm() {
       document.getElementById('eventEditId').value = '';
       document.getElementById('eventForm').reset();
       document.getElementById('eventFormHeading').textContent = 'Créer un événement';
       document.getElementById('submitEventBtn').textContent = 'Créer l\'événement';
       document.getElementById('cancelEventEditBtn').classList.add('hidden');
-    });
+    }
+    document.getElementById('cancelEventEditBtn').addEventListener('click', resetEventForm);
 
     window.removeEvent = async function(id) {
-      if (!isAdmin || !confirm('Supprimer cet événement ?')) return;
+      if (!requireAdmin()) return;
+      if (!confirm('Supprimer cet événement et ses cotisations ?')) return;
       db.events = db.events.filter(x => x.id !== id);
       db.contributions = db.contributions.filter(c => c.eventId !== id);
       await saveToDriveSilently();
     };
 
+    // CRUD Cotisations (Admin uniquement)
     document.getElementById('contribForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!isAdmin) return;
+      if (!requireAdmin()) return;
       const editId = document.getElementById('contribEditId').value;
       const eventId = document.getElementById('contribEventSelect').value;
       const memberName = document.getElementById('contribMemberName').value.trim();
       const phone = document.getElementById('contribMemberPhone').value.trim();
       const amount = Number(document.getElementById('contribAmountInput').value);
       if (!eventId || !memberName || amount <= 0) return;
+
+      const k = memberKey(memberName, phone);
+      if (!db.members.some(m => memberKey(m.name, m.phone) === k)) {
+        db.members.unshift({ name: memberName, phone });
+      }
 
       if (editId) {
         const c = db.contributions.find(x => x.id === editId);
@@ -1226,15 +1390,12 @@
           recordedAt: new Date().toISOString()
         });
       }
-      document.getElementById('contribEditId').value = '';
-      document.getElementById('contribForm').reset();
-      document.getElementById('contribFormHeading').textContent = 'Ajouter une cotisation';
-      document.getElementById('submitContribBtn').textContent = 'Enregistrer la cotisation';
-      document.getElementById('cancelContribEditBtn').classList.add('hidden');
+      resetContribForm();
       await saveToDriveSilently();
     });
 
     window.editContrib = function(id) {
+      if (!requireAdmin()) return;
       const c = db.contributions.find(x => x.id === id);
       if (!c) return;
       document.getElementById('contribEditId').value = c.id;
@@ -1247,23 +1408,27 @@
       document.getElementById('cancelContribEditBtn').classList.remove('hidden');
     };
 
-    document.getElementById('cancelContribEditBtn').addEventListener('click', () => {
+    function resetContribForm() {
       document.getElementById('contribEditId').value = '';
       document.getElementById('contribForm').reset();
+      renderEventSelectors();
       document.getElementById('contribFormHeading').textContent = 'Ajouter une cotisation';
       document.getElementById('submitContribBtn').textContent = 'Enregistrer la cotisation';
       document.getElementById('cancelContribEditBtn').classList.add('hidden');
-    });
+    }
+    document.getElementById('cancelContribEditBtn').addEventListener('click', resetContribForm);
 
     window.removeContrib = async function(id) {
-      if (!isAdmin || !confirm('Supprimer cette cotisation ?')) return;
+      if (!requireAdmin()) return;
+      if (!confirm('Supprimer cette cotisation ?')) return;
       db.contributions = db.contributions.filter(x => x.id !== id);
       await saveToDriveSilently();
     };
 
+    // Promesses (Admin uniquement)
     document.getElementById('promiseForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!isAdmin) return;
+      if (!requireAdmin()) return;
       const eventId = document.getElementById('promiseEventSelect').value;
       const memberName = document.getElementById('promiseName').value.trim();
       const phone = document.getElementById('promisePhone').value.trim();
@@ -1283,7 +1448,7 @@
     });
 
     window.validatePromise = async function(id) {
-      if (!isAdmin) return;
+      if (!requireAdmin()) return;
       const p = db.promises.find(x => x.id === id);
       if (!p) return;
       db.contributions.unshift({
@@ -1299,14 +1464,15 @@
     };
 
     window.removePromise = async function(id) {
-      if (!isAdmin) return;
+      if (!requireAdmin()) return;
       db.promises = db.promises.filter(x => x.id !== id);
       await saveToDriveSilently();
     };
 
+    // Dépenses (Admin uniquement)
     document.getElementById('expenseForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!isAdmin) return;
+      if (!requireAdmin()) return;
       const label = document.getElementById('expenseLabel').value.trim();
       const eventId = document.getElementById('expenseEventSelect').value;
       const amount = Number(document.getElementById('expenseAmount').value);
@@ -1324,7 +1490,7 @@
     });
 
     window.removeExpense = async function(id) {
-      if (!isAdmin) return;
+      if (!requireAdmin()) return;
       db.expenses = db.expenses.filter(x => x.id !== id);
       await saveToDriveSilently();
     };
@@ -1342,7 +1508,6 @@
       renderYears();
     }
 
-    // Initialisation
     applyRoleUI();
     renderAll();
     loadFromDriveSilently();
