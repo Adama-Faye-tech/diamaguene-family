@@ -6,143 +6,98 @@
 <meta name="color-scheme" content="light">
 <title>DIAMAGUENE FAMILY</title>
 <style>
-:root{color-scheme:light;--bg:#F5F3EB;--forest:#123524;--forest-active:#1D4D36;--blue:#0038D8;--black:#0A0A0A;--green:#16803C;--red:#DC2626;--text:#111827;--muted:#6B7280;--border:#E5E7EB}
+:root{--bg:#F6F4EE;--card:#fff;--forest:#123524;--forest2:#1D4D36;--gold:#D4AF37;--text:#14201A;--muted:#66716B;--line:#E6E3DA;--green:#16803C;--red:#C62828;--blue:#1D4ED8}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;padding-bottom:48px}
-button,input,select{font-family:inherit}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
 .hidden{display:none!important}
-.topbar{background:var(--bg);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
-.menu-trigger{background:#fff;border:1px solid var(--border);width:42px;height:42px;border-radius:12px;font-size:1.25rem;cursor:pointer}
-.topbar-title{font-weight:800;font-size:.95rem;letter-spacing:.05em}
-.admin-pill{background:#DCFCE7;color:#166534;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px}
-.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none}
-.drawer-backdrop.open{display:block}
-.drawer{position:fixed;top:0;left:0;bottom:0;width:280px;max-width:82vw;background:var(--forest);color:#fff;z-index:50;padding:24px 16px;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .22s}
-.drawer.open{transform:none}
-.drawer-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;padding:0 8px}
-.brand{font-family:Georgia,serif;font-size:1.35rem;font-weight:700}
-.brand-sub{font-size:.78rem;font-weight:700;letter-spacing:.16em;color:#D4AF37}
-.drawer-close{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer}
-#nav{display:flex;flex-direction:column;gap:6px;flex:1}
-.nav-item{display:flex;gap:12px;padding:12px 14px;border-radius:12px;background:transparent;border:none;color:rgba(255,255,255,.85);font-size:.96rem;text-align:left;cursor:pointer;width:100%}
-.nav-item.active{background:var(--forest-active);color:#fff;font-weight:700}
-.container{max-width:740px;margin:0 auto;padding:0 16px}
-.hero-blue{background:var(--blue);color:#fff;border-radius:22px 22px 0 0;padding:24px 20px 28px;text-align:center}
-.hero-label{font-size:.76rem;letter-spacing:.12em;font-weight:600}
-.hero-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
-.hero-amount{font-family:Georgia,serif;font-size:2.15rem;font-weight:800}
-.eye-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
-.hero-black{background:var(--black);border-radius:22px;margin-top:-12px;overflow:hidden;cursor:pointer}
-.banner-logo{display:block;width:100%;height:180px;object-fit:cover;user-select:none}
-.action-pills{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.pill{padding:13px 16px;border-radius:999px;border:none;color:#fff;font-weight:700;cursor:pointer}
-.caption{text-align:center;color:var(--muted);font-size:.8rem;margin:14px 0 18px}
-.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:14px}
-.soft{background:#FAF9F5}
-.card-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-h2{font-size:1.05rem}
-h3{font-size:.95rem;margin:12px 0 8px}
-.muted{color:var(--muted);font-size:.85rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-label{display:block;font-size:.8rem;font-weight:600;color:#374151}
-input,select{width:100%;margin-top:4px;padding:10px 12px;border:1px solid #D1D5DB;border-radius:10px;background:#fff;color:var(--text);font-size:.92rem}
-.btn{border:none;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer}
-.btn:disabled{opacity:.5;cursor:wait}
-.sm{padding:6px 10px;font-size:.8rem;border-radius:8px}
-.blue{background:var(--blue);color:#fff}
-.green{background:var(--green);color:#fff}
-.red{background:var(--red);color:#fff}
-.dark{background:var(--black);color:#fff}
-.outline{background:#fff;color:var(--text);border:1px solid var(--border)}
-.item-row{border-top:1px solid var(--border);padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.side{position:fixed;inset:0 auto 0 0;width:250px;background:var(--forest);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;z-index:30}
+.brand{font:700 1.25rem Georgia,serif;padding:0 10px}
+.brand small{display:block;font:700 .72rem system-ui;letter-spacing:.2em;color:var(--gold)}
+#nav{display:flex;flex-direction:column;gap:4px;margin:20px 0;flex:1}
+.nav{display:flex;gap:10px;width:100%;padding:11px 12px;border:0;border-radius:10px;background:none;color:#E4EDE7;text-align:left;text-decoration:none}
+.nav.active{background:var(--forest2);color:#fff;font-weight:700}
+.admin-btn{border:1px solid var(--gold);color:var(--gold);font-weight:700;justify-content:center}
+.main{margin-left:250px;padding:20px;max-width:1150px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.top h1{font:700 1.5rem Georgia,serif;flex:1}
+.menu{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.badge{font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:99px;background:#E9E6DC;color:var(--muted)}
+.badge.on{background:#DCFCE7;color:#166534}
+.shade{position:fixed;inset:0;background:#0007;z-index:25}
+.banner{width:100%;height:170px;object-fit:cover;border-radius:18px;margin-bottom:14px;background:var(--forest)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat span{font-size:.8rem;color:var(--muted)}
+.stat strong{display:block;font-size:1.3rem;margin-top:4px}
+.stat.hero{background:var(--forest);color:#fff}
+.stat.hero span{color:var(--gold)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+h2{font-size:1.02rem}
+.muted{color:var(--muted);font-size:.84rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.row:first-child{border-top:0}
 .actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.link{background:none;border:none;color:var(--blue);font-weight:700;font-size:.96rem;text-decoration:underline;cursor:pointer;text-align:left}
-.in{font-weight:800;color:var(--green);white-space:nowrap}
-.out{font-weight:800;color:var(--red);white-space:nowrap}
-.track{height:6px;background:var(--border);border-radius:999px;overflow:hidden;margin-top:6px}
-.fill{height:100%;background:var(--blue)}
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
-.modal-backdrop.open{display:flex}
-.modal{background:#fff;border-radius:18px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:20px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--black);color:#fff;padding:10px 16px;border-radius:12px;font-size:.88rem;z-index:70;max-width:90vw}
+.link{color:var(--blue);font-weight:700;text-decoration:none}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:600;background:var(--forest);color:#fff}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btn.outline{background:#fff;color:var(--text);border:1px solid var(--line)}
+.btn.red{background:var(--red)}
+.btn.locked{opacity:.45;cursor:not-allowed}
+.btn:disabled{opacity:.5;cursor:wait}
+.in{color:var(--green);font-weight:800;white-space:nowrap}
+.out{color:var(--red);font-weight:800;white-space:nowrap}
+.track{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.fill{height:100%;background:var(--gold)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+label{font-size:.8rem;font-weight:600}
+input,select{width:100%;margin-top:4px;padding:10px 12px;border:1px solid #CFCCC2;border-radius:10px;background:#fff}
+.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modal .card{width:100%;max-width:400px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:90vw;background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:.88rem;z-index:50}
+@media(max-width:820px){
+.side{transform:translateX(-100%);transition:transform .2s}
+.side.open{transform:none}
+.main{margin-left:0;padding:14px}
+.menu{display:block}
+}
 </style>
 </head>
 <body>
-<div class="topbar">
-  <button class="menu-trigger" data-action="openDrawer" aria-label="Menu">☰</button>
-  <div class="topbar-title">DIAMAGUENE FAMILY</div>
-  <div style="min-width:42px"><span id="adminPill" class="admin-pill hidden">Admin</span></div>
-</div>
-<div class="drawer-backdrop" id="backdrop" data-action="closeDrawer"></div>
-<aside class="drawer" id="drawer">
-  <div class="drawer-header">
-    <div><div class="brand">DIAMAGUENE</div><div class="brand-sub">FAMILY</div></div>
-    <button class="drawer-close" data-action="closeDrawer">✕</button>
-  </div>
+<aside class="side" id="side">
+  <div class="brand">DIAMAGUENE<small>FAMILY</small></div>
   <nav id="nav"></nav>
-  <button class="nav-item hidden" id="logoutBtn" data-action="logout" style="color:#FCA5A5">🚪 Déconnexion Admin</button>
+  <button class="nav admin-btn" id="adminBtn" data-action="toggleAdmin"></button>
 </aside>
-
-<main class="container">
-  <section id="dashboard">
-    <div class="hero-blue">
-      <div class="hero-label">SOLDE GLOBAL CUMULÉ</div>
-      <div class="hero-row">
-        <div class="hero-amount" id="balance">0 FCFA</div>
-        <button class="eye-btn" data-action="toggleBalance" title="Afficher/Masquer">👁</button>
-      </div>
-    </div>
-    <div class="hero-black" data-action="secretTap"><img src="logo.png" alt="Logo DIAMAGUENE FAMILY" class="banner-logo"></div>
-    <div class="action-pills">
-      <button class="pill red" data-action="go" data-id="expenses">↗ Dépenses</button>
-      <button class="pill green" data-action="go" data-id="contributions">↙ Cotisations</button>
-    </div>
-    <div class="caption">Toutes années · réceptions validées − dépenses validées</div>
-    <div class="card-header">
-      <div class="muted">HISTORIQUE</div>
-      <button class="btn outline sm" data-action="exportCsv">↓ Excel</button>
-    </div>
-    <div class="card" id="history"></div>
-  </section>
-
-  <section id="page" class="hidden">
-    <div class="card">
-      <div class="card-header">
-        <h2 id="pageTitle"></h2>
-        <div class="actions">
-          <span class="muted" id="pageTotal"></span>
-          <button class="btn sm" id="newBtn" data-action="create"></button>
-        </div>
-      </div>
-      <form id="entityForm" class="card soft hidden" autocomplete="off"></form>
-      <input id="search" placeholder="Rechercher..." style="margin-bottom:10px">
-      <div id="list"></div>
-    </div>
-  </section>
-</main>
-
-<div class="modal-backdrop" id="authModal">
-  <div class="modal">
-    <h2>Connexion Administrateur</h2>
-    <form id="authForm" style="margin-top:12px">
-      <label>Mot de passe<input type="password" id="password" required autocomplete="current-password"></label>
-      <p class="muted" id="authError" style="color:var(--red);margin-top:6px"></p>
-      <div class="actions" style="margin-top:14px;justify-content:flex-end">
-        <button type="button" class="btn outline" data-action="closeModal">Annuler</button>
-        <button type="submit" class="btn dark">Se connecter</button>
-      </div>
-    </form>
+<div class="shade hidden" id="shade" data-action="closeMenu"></div>
+<main class="main">
+  <div class="top">
+    <button class="menu" data-action="openMenu" aria-label="Menu">☰</button>
+    <h1 id="title"></h1>
+    <span class="badge" id="badge"></span>
   </div>
+  <div id="app"></div>
+</main>
+<div class="modal hidden" id="auth">
+  <form class="card" id="authForm">
+    <h2>Connexion Administrateur</h2>
+    <div class="form"><label>Mot de passe<input type="password" id="password" required autocomplete="current-password"></label></div>
+    <p class="out" id="authError"></p>
+    <div class="actions"><button class="btn">Se connecter</button><button type="button" class="btn outline" data-action="closeAuth">Annuler</button></div>
+  </form>
 </div>
-<div class="modal-backdrop" id="detailModal"><div class="modal" id="detail"></div></div>
 <datalist id="memberNames"></datalist>
 <div class="toast hidden" id="toast"></div>
-
 <script>
-const API_URL = 'COLLEZ_ICI_VOTRE_NOUVELLE_URL';
-const CACHE_KEY = 'df_family_cache_v5';
+const API_URL = 'https://script.google.com/macros/s/AKfycbyZ9taAw7vOTOWxsYqUXVlwqKsGrUmygOkreBHKSY3DOwQ1c02Txh0cePkR8V39OsJc/exec';
+const CACHE_KEY = 'df_family_cache_v6';
 const TOKEN_KEY = 'df_family_token';
-const TABLES = ['members', 'events', 'contributions', 'promises', 'expenses', 'years'];
+const ME_KEY = 'df_family_me';
+const TABLES = ['members', 'events', 'contributions', 'promises', 'expenses', 'years', 'comments'];
+const COMMENT_MAX = 160;
 
 const $ = id => document.getElementById(id);
 const store = {
@@ -161,15 +116,17 @@ const memberOf = id => find('members', id) || { name: 'Membre supprimé', phone:
 const eventTitle = id => find('events', id)?.title || 'Général';
 const normalize = data => Object.fromEntries(TABLES.map(t => [t, Array.isArray(data?.[t]) ? data[t] : []]));
 
-let db = normalize(JSON.parse(store.get('localStorage', CACHE_KEY) || 'null'));
-let token = store.get('sessionStorage', TOKEN_KEY);
-let view = 'dashboard';
+const read = key => { try { return JSON.parse(store.get('localStorage', key)); } catch { return null; } };
+
+let db = normalize(read(CACHE_KEY));
+let token = store.get('localStorage', TOKEN_KEY);
+let me = read(ME_KEY);
 let editing = null;
-let pending = null;
-let hideBalance = false;
+let formOpen = false;
+let keep = {};
+let query = '';
 let busy = false;
-let taps = 0;
-let tapTimer;
+let version = 0;
 let toastTimer;
 
 const eventField = { name: 'eventId', label: 'Événement *', type: 'select', required: true };
@@ -206,14 +163,109 @@ const del = (table, id) => ({ type: 'del', table, id });
 const put = (table, item) => ({ type: 'put', table, item });
 const linked = (key, id, tables) => tables.flatMap(t => db[t].filter(x => x[key] === id).map(x => del(t, x.id)));
 
-const button = (action, id, label, style = 'outline') => `<button class="btn sm ${style}" data-action="${action}" data-id="${esc(id)}">${label}</button>`;
+const lock = () => token ? '' : 'locked';
+const button = (action, id, label, style = 'outline') => `<button class="btn sm ${style} ${lock()}" data-action="${action}" data-id="${esc(id)}">${token ? '' : '🔒 '}${label}</button>`;
 const editButtons = id => button('edit', id, 'Modifier') + button('remove', id, 'Supprimer', 'red');
-const memberLink = id => `<button class="link" data-action="member" data-id="${esc(id)}">${esc(memberOf(id).name)}</button>`;
-const row = (title, sub, right) => `<div class="item-row"><div>${title}<div class="muted">${sub}</div></div><div class="actions">${right}</div></div>`;
+const memberLink = id => `<a class="link" href="#member/${esc(id)}">${esc(memberOf(id).name)}</a>`;
+const row = (title, sub, right = '') => `<div class="row"><div>${title}<div class="muted">${sub}</div></div><div class="actions">${right}</div></div>`;
+const card = (title, body, extra = '') => `<section class="card"><div class="head"><h2>${title}</h2>${extra}</div>${body}</section>`;
+const empty = message => `<p class="muted">${message}</p>`;
+const stat = (label, value, style = '') => `<div class="stat ${style}"><span>${label}</span><strong>${value}</strong></div>`;
+const bar = (title, amount, total) => {
+  const pct = total ? (amount / total * 100).toFixed(1) : 0;
+  return `<div class="row"><div style="flex:1">${title}<div class="track"><div class="fill" style="width:${pct}%"></div></div></div><div><div class="in">${money(amount)}</div><div class="muted">${pct}%</div></div></div>`;
+};
+const totalsBy = (list, key) => [...list.reduce((map, x) => map.set(x[key], (map.get(x[key]) || 0) + Number(x.amount)), new Map())].sort((a, b) => b[1] - a[1]);
+const newest = list => [...list].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+function operations(list) {
+  return byDate(list).map(x => row(
+    x.label ? `<strong>${esc(x.label)}</strong>` : memberLink(x.memberId),
+    `${esc(eventTitle(x.eventId))} · ${date(x.recordedAt)}`,
+    `<span class="${x.label ? 'out' : 'in'}">${x.label ? '−' : '+'}${money(x.amount)}</span>`
+  )).join('') || empty('Aucune opération.');
+}
+
+function commentList(list) {
+  return newest(list).map(c => row(
+    `${c.memberId && find('members', c.memberId) ? `<a class="link" href="#member/${esc(c.memberId)}">${esc(c.author)}</a>` : `<strong>${esc(c.author)}</strong>`}<div>${esc(c.text)}</div>`,
+    `${c.eventId ? `<a class="link" href="#event/${esc(c.eventId)}">${esc(eventTitle(c.eventId))}</a>` : 'Général'} · ${date(c.createdAt)}`,
+    token ? button('removeComment', c.id, 'Supprimer', 'red') : ''
+  )).join('') || empty('Aucun commentaire.');
+}
+
+function commentForm(eventId) {
+  const select = eventId === undefined
+    ? `<label>Sujet<select name="eventId"><option value="">Général</option>${db.events.map(e => `<option value="${esc(e.id)}">${esc(e.title)}</option>`).join('')}</select></label>`
+    : `<input type="hidden" name="eventId" value="${esc(eventId)}">`;
+  return `<form id="commentForm"><div class="form">
+    <label>Votre nom<input name="author" required maxlength="40" value="${esc(me ? memberOf(me.id).name : '')}"></label>${select}
+    <label>Commentaire (une phrase)<input name="text" required maxlength="${COMMENT_MAX}"></label>
+  </div><button class="btn">Publier</button></form>`;
+}
+
+const PAGES = {
+  home: {
+    title: 'Tableau de bord', icon: '🏠',
+    render: () => `<img class="banner" src="logo.png" alt="DIAMAGUENE FAMILY" onerror="this.remove()">
+      <div class="stats">${stat('Solde global', money(sum(db.contributions) - sum(db.expenses)), 'hero')}${stat('Cotisations', money(sum(db.contributions)))}${stat('Dépenses', money(sum(db.expenses)))}${stat('Membres', db.members.length)}</div>
+      <div class="cols">${card('Dernières opérations', operations(byDate([...db.contributions, ...db.expenses]).slice(0, 10)), '<button class="btn sm outline" data-action="exportCsv">↓ Excel</button>')}
+      ${card('Derniers commentaires', commentList(newest(db.comments).slice(0, 5)), '<a class="link" href="#comments">Tout voir</a>')}</div>`
+  },
+  me: {
+    title: 'Mon espace', icon: '👤',
+    render: () => me && find('members', me.id)
+      ? profile(me.id) + '<button class="btn outline" data-action="forget">Changer de membre</button>'
+      : card('Retrouver mon espace', `<form id="identifyForm"><div class="form"><label>Votre numéro de téléphone<input type="tel" name="phone" required></label></div><button class="btn">Voir mon espace</button></form>`)
+  },
+  comments: {
+    title: 'Commentaires', icon: '💬',
+    render: () => card('Laisser un commentaire', commentForm()) + card('Tous les commentaires', commentList(db.comments))
+  },
+  member: {
+    title: 'Fiche membre',
+    render: id => find('members', id) ? profile(id) : empty('Membre introuvable.')
+  },
+  event: {
+    title: 'Événement',
+    render: id => {
+      const event = find('events', id);
+      if (!event) return empty('Événement introuvable.');
+      const contributions = db.contributions.filter(x => x.eventId === id);
+      const expenses = db.expenses.filter(x => x.eventId === id);
+      const total = sum(contributions);
+      const ranking = totalsBy(contributions, 'memberId').map(([member, amount], i) => bar(`#${i + 1} ${memberLink(member)}`, amount, total)).join('');
+      return `<h2>${esc(event.title)}</h2><p class="muted" style="margin-bottom:12px">${esc(event.description)}</p>
+        <div class="stats">${stat('Collecté', money(total), 'hero')}${stat('Dépensé', money(sum(expenses)))}${stat('Promesses en attente', money(sum(db.promises.filter(x => x.eventId === id))))}</div>
+        <div class="cols">${card('Participants', ranking || empty('Aucune cotisation.'))}${card('Dépenses', operations(expenses))}</div>
+        ${card('Commentaires sur cet événement', commentForm(id) + commentList(db.comments.filter(x => x.eventId === id)))}`;
+    }
+  }
+};
+
+function profile(id) {
+  const member = memberOf(id);
+  const mine = list => list.filter(x => x.memberId === id);
+  const paid = mine(db.contributions);
+  const promised = mine(db.promises);
+  const comments = mine(db.comments);
+  const total = sum(paid);
+  const events = new Set([...paid, ...promised].map(x => x.eventId));
+  const phone = me?.id === id && me.phone ? me.phone : member.phone;
+  const activity = [
+    ...paid.map(x => ({ label: 'Cotisation', detail: `${eventTitle(x.eventId)} · ${money(x.amount)}`, when: x.recordedAt })),
+    ...promised.map(x => ({ label: 'Promesse', detail: `${eventTitle(x.eventId)} · ${money(x.amount)}`, when: x.recordedAt })),
+    ...comments.map(x => ({ label: 'Commentaire', detail: x.text, when: x.createdAt }))
+  ].sort((a, b) => new Date(b.when) - new Date(a.when));
+  return `<h2>${esc(member.name)}</h2><p class="muted" style="margin-bottom:12px">Tél : ${esc(phone || '—')}</p>
+    <div class="stats">${stat('Total cotisé', money(total), 'hero')}${stat('Événements', events.size)}${stat('Promesses en attente', money(sum(promised)))}${stat('Commentaires', comments.length)}</div>
+    <div class="cols">${card('Cotisations par événement', totalsBy(paid, 'eventId').map(([event, amount]) => bar(`<a class="link" href="#event/${esc(event)}">${esc(eventTitle(event))}</a>`, amount, total)).join('') || empty('Aucune cotisation.'))}
+    ${card('Activité', activity.map(a => row(`<strong>${a.label}</strong>`, `${esc(a.detail)} · ${date(a.when)}`)).join('') || empty('Aucune activité.'))}</div>`;
+}
 
 const VIEWS = {
   members: {
-    title: 'Membres', icon: '👥', add: '+ Nouveau membre', color: 'green',
+    title: 'Membres', icon: '👥', add: '+ Nouveau membre',
     fields: [{ name: 'name', label: 'Prénom et Nom *', required: true }, { name: 'phone', label: 'Téléphone *', type: 'tel', required: true }],
     items: () => [...db.members].sort((a, b) => text(a.name).localeCompare(text(b.name), 'fr')),
     save: (v, cur) => [put('members', { id: cur?.id || uid('mb'), name: text(v.name), phone: text(v.phone) })],
@@ -221,7 +273,7 @@ const VIEWS = {
     row: m => row(memberLink(m.id), `Tél : ${esc(m.phone || '—')}`, `<span class="in">${money(sum(db.contributions.filter(c => c.memberId === m.id)))}</span>${editButtons(m.id)}`)
   },
   contributions: {
-    title: 'Cotisations', icon: '💰', add: '+ Nouvelle opération', color: 'green', fields: paymentFields,
+    title: 'Cotisations', icon: '💰', add: '+ Nouvelle opération', fields: paymentFields,
     items: () => byDate(db.contributions),
     total: () => money(sum(db.contributions)),
     values: paymentValues,
@@ -230,7 +282,7 @@ const VIEWS = {
     row: c => row(memberLink(c.memberId), `${esc(eventTitle(c.eventId))} · ${date(c.recordedAt)}`, `<span class="in">${money(c.amount)}</span>${editButtons(c.id)}`)
   },
   promises: {
-    title: 'Promesses', icon: '🤝', add: '+ Nouvelle promesse', color: 'blue', fields: paymentFields,
+    title: 'Promesses', icon: '🤝', add: '+ Nouvelle promesse', fields: paymentFields,
     items: () => byDate(db.promises),
     total: () => money(sum(db.promises)),
     values: paymentValues,
@@ -239,7 +291,7 @@ const VIEWS = {
     row: p => row(memberLink(p.memberId), `${esc(eventTitle(p.eventId))} · ${date(p.recordedAt)}`, `<strong>${money(p.amount)}</strong>${button('cash', p.id, 'Encaisser', 'green')}${editButtons(p.id)}`)
   },
   expenses: {
-    title: 'Dépenses', icon: '🧾', add: '+ Nouvelle dépense', color: 'red',
+    title: 'Dépenses', icon: '🧾', add: '+ Nouvelle dépense',
     fields: [
       { name: 'label', label: 'Motif *', required: true },
       { name: 'eventId', label: 'Événement associé', type: 'select' },
@@ -252,29 +304,22 @@ const VIEWS = {
     row: x => row(`<strong>${esc(x.label)}</strong>`, `${esc(eventTitle(x.eventId))} · ${date(x.recordedAt)}`, `<span class="out">−${money(x.amount)}</span>${editButtons(x.id)}`)
   },
   events: {
-    title: 'Événements', icon: '📅', add: '+ Nouvel événement', color: 'green',
+    title: 'Événements', icon: '📅', add: '+ Nouvel événement',
     fields: [{ name: 'title', label: "Nom de l'événement *", required: true }, { name: 'description', label: 'Description' }],
     items: () => [...db.events].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)),
     save: (v, cur) => [put('events', { id: cur?.id || uid('ev'), title: text(v.title), description: text(v.description), createdAt: cur?.createdAt || new Date().toISOString() })],
     remove: id => [
-      ...linked('eventId', id, ['contributions', 'promises']),
+      ...linked('eventId', id, ['contributions', 'promises', 'comments']),
       ...db.expenses.filter(x => x.eventId === id).map(x => put('expenses', { ...x, eventId: '' })),
       del('events', id)
     ],
     row: ev => {
       const list = db.contributions.filter(c => c.eventId === ev.id);
-      const total = sum(list);
-      const totals = new Map();
-      list.forEach(c => totals.set(c.memberId, (totals.get(c.memberId) || 0) + Number(c.amount)));
-      const ranking = [...totals].sort((a, b) => b[1] - a[1]).map(([id, amount], i) => {
-        const pct = total ? (amount / total * 100).toFixed(1) : 0;
-        return `<div class="item-row"><div style="flex:1">#${i + 1} ${memberLink(id)}<div class="track"><div class="fill" style="width:${pct}%"></div></div></div><div><div class="in">${money(amount)}</div><div class="muted">${pct}%</div></div></div>`;
-      }).join('');
-      return `<div class="card soft">${row(`<h2>${esc(ev.title)}</h2>`, `${esc(ev.description)} · ${totals.size} cotisant(s)`, `<span class="in">${money(total)}</span>${editButtons(ev.id)}`)}${ranking || '<p class="muted">Aucune cotisation.</p>'}</div>`;
+      return row(`<a class="link" href="#event/${esc(ev.id)}">${esc(ev.title)}</a>`, `${esc(ev.description)} · ${new Set(list.map(c => c.memberId)).size} cotisant(s) · ${db.comments.filter(c => c.eventId === ev.id).length} commentaire(s)`, `<span class="in">${money(sum(list))}</span>${editButtons(ev.id)}`);
     }
   },
   years: {
-    title: 'Années', icon: '🗓️', add: '+ Nouvelle année', color: 'dark',
+    title: 'Années', icon: '🗓️', add: '+ Nouvelle année',
     fields: [{ name: 'year', label: 'Année *', type: 'number', required: true, min: 2000, max: 2100 }, { name: 'note', label: 'Observation' }],
     items: () => {
       const years = new Set([...db.years.map(y => Number(y.year)), ...[...db.contributions, ...db.expenses].map(x => new Date(x.recordedAt).getFullYear())]);
@@ -306,78 +351,78 @@ function toast(message) {
 
 async function api(payload) {
   const options = payload ? { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) } : {};
-  const response = await fetch(API_URL, options);
-  return response.json();
+  return (await fetch(API_URL, options)).json();
 }
 
 function setData(data) {
+  version++;
   db = normalize(data);
   store.set('localStorage', CACHE_KEY, JSON.stringify(db));
   render();
 }
 
+function setToken(value) {
+  token = value;
+  store.set('localStorage', TOKEN_KEY, value);
+  if (!value) {
+    formOpen = false;
+    db.members.forEach(m => { if (m.phone && !m.phone.includes('•')) m.phone = '••••'; });
+    store.set('localStorage', CACHE_KEY, JSON.stringify(db));
+  }
+  render();
+}
+
 async function refresh() {
+  const started = version;
+  const asked = token;
   try {
-    const result = await api();
+    let result = await api(asked ? { action: 'read', token: asked } : undefined);
+    if (result.error === 'AUTH') {
+      setToken(null);
+      result = await api();
+    }
     if (!result.ok) throw new Error();
-    if (!busy) setData(result.data);
+    if (started === version && !busy && (!token || asked === token)) setData(result.data);
   } catch {
     toast('Impossible de charger les données. Affichage de la dernière copie.');
   }
 }
 
-async function commit(ops) {
-  if (busy) { toast('Enregistrement en cours...'); return false; }
+async function guard(task) {
+  if (busy) return toast('Enregistrement en cours...');
   busy = true;
   document.body.style.cursor = 'wait';
-  $('entityForm').querySelectorAll('button').forEach(b => b.disabled = true);
   try {
-    const result = await api({ action: 'apply', token, ops });
-    if (result.error === 'AUTH') {
-      setToken(null);
-      openAuth();
-      return false;
-    }
-    if (!result.ok) throw new Error(result.error);
-    setData(result.data);
-    toast('Enregistré ✔');
-    return true;
+    return await task();
   } catch {
-    toast('Échec : rien n’a été confirmé. Vérifiez la connexion et réessayez.');
-    return false;
+    toast('Échec de connexion : rien n’a été confirmé.');
   } finally {
     busy = false;
     document.body.style.cursor = '';
-    $('entityForm').querySelectorAll('button').forEach(b => b.disabled = false);
   }
 }
 
-function setToken(value) {
-  token = value;
-  store.set('sessionStorage', TOKEN_KEY, value);
-  render();
-}
-
-function openAuth(next) {
-  pending = next || null;
-  $('authForm').reset();
-  $('authError').textContent = '';
-  $('authModal').classList.add('open');
-  $('password').focus();
-}
-
-function closeModals() {
-  document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
-}
+const commit = ops => guard(async () => {
+  const result = await api({ action: 'apply', token, ops });
+  if (result.error === 'AUTH') {
+    setToken(null);
+    toast('Session expirée : reconnectez-vous via « Connexion Admin ».');
+    return false;
+  }
+  if (!result.ok) { toast(result.error); return false; }
+  setData(result.data);
+  toast('Enregistré ✔');
+  return true;
+});
 
 function withAdmin(action) {
-  token ? action() : openAuth(action);
+  token ? action() : toast('Réservé à l’administrateur : utilisez « Connexion Admin » dans le menu.');
 }
 
 function fieldHtml(f, value) {
   if (f.type === 'select') {
-    const empty = f.required ? (db.events.length ? '' : "Créez d'abord un événement") : 'Général';
-    const options = (empty || !f.required ? `<option value="">${esc(empty)}</option>` : '') +
+    const first = f.required ? (db.events.length ? '' : "Créez d'abord un événement") : 'Général';
+    const options = (first || !f.required ? `<option value="">${esc(first)}</option>` : '') +
       db.events.map(e => `<option value="${esc(e.id)}" ${e.id === value ? 'selected' : ''}>${esc(e.title)}</option>`).join('');
     return `<label>${f.label}<select name="${f.name}" ${f.required ? 'required' : ''}>${options}</select></label>`;
   }
@@ -385,92 +430,71 @@ function fieldHtml(f, value) {
   return `<label>${f.label}<input name="${f.name}" type="${f.type || 'text'}" value="${esc(value)}" ${attrs}></label>`;
 }
 
-function openForm(item, keep = {}) {
-  const config = VIEWS[view];
-  editing = item || null;
-  const values = item ? (config.values ? config.values(item) : item) : keep;
-  const form = $('entityForm');
-  form.innerHTML = `<div class="grid">${config.fields.map(f => fieldHtml(f, values[f.name])).join('')}</div>
-    <div class="actions" style="margin-top:12px">
-      <button type="submit" class="btn sm ${config.color}">${item ? 'Mettre à jour' : 'Enregistrer'}</button>
-      <button type="button" class="btn sm outline" data-action="closeForm">Fermer</button>
-    </div>`;
-  form.classList.remove('hidden');
-  form.querySelector('input,select').focus();
+function route() {
+  const [name, id] = location.hash.slice(1).split('/');
+  return { name: VIEWS[name] || PAGES[name] ? name : 'home', id };
 }
 
-function closeForm() {
-  editing = null;
-  $('entityForm').classList.add('hidden');
-  $('entityForm').innerHTML = '';
-}
-
-function go(next) {
-  view = next;
-  closeForm();
-  $('search').value = '';
-  actions.closeDrawer();
-  render();
-  scrollTo(0, 0);
-}
-
-function renderDashboard() {
-  $('balance').textContent = hideBalance ? '•••••• FCFA' : money(sum(db.contributions) - sum(db.expenses));
-  const items = byDate([...db.contributions.map(x => ({ ...x, income: true })), ...db.expenses]).slice(0, 20);
-  $('history').innerHTML = items.map(x => row(
-    x.income ? memberLink(x.memberId) : `<strong>${esc(x.label)}</strong>`,
-    `${esc(eventTitle(x.eventId))} · ${date(x.recordedAt)}`,
-    `<span class="${x.income ? 'in' : 'out'}">${x.income ? '+' : '−'}${money(x.amount)}</span>`
-  )).join('') || '<p class="muted">Aucune opération.</p>';
-}
-
-function renderList() {
-  const config = VIEWS[view];
-  const query = text($('search').value).toLowerCase();
-  const items = config.items().filter(item => {
+function listHtml(config) {
+  const wanted = text(query).toLowerCase();
+  return config.items().filter(item => {
     const member = item.memberId ? memberOf(item.memberId) : {};
-    const haystack = [...Object.values(item), member.name, member.phone, item.eventId ? eventTitle(item.eventId) : ''].join(' ').toLowerCase();
-    return haystack.includes(query);
-  });
-  $('list').innerHTML = items.map(config.row).join('') || '<p class="muted">Aucun élément.</p>';
+    return [...Object.values(item), member.name, member.phone, item.eventId ? eventTitle(item.eventId) : ''].join(' ').toLowerCase().includes(wanted);
+  }).map(config.row).join('') || empty('Aucun élément.');
+}
+
+function managePage(config) {
+  const values = editing ? (config.values ? config.values(editing) : editing) : keep;
+  const form = formOpen ? `<form id="entityForm"><div class="form">${config.fields.map(f => fieldHtml(f, values[f.name])).join('')}</div>
+    <div class="actions" style="margin-bottom:12px"><button class="btn">${editing ? 'Mettre à jour' : 'Enregistrer'}</button><button type="button" class="btn outline" data-action="closeForm">Fermer</button></div></form>` : '';
+  return `<section class="card"><div class="head"><strong>${config.total ? config.total() : ''}</strong>${button('create', '', config.add, '')}</div>${form}
+    <input id="search" placeholder="Rechercher..." value="${esc(query)}"><div id="list">${listHtml(config)}</div></section>`;
 }
 
 function render() {
-  const nav = [['dashboard', { title: 'Tableau de bord', icon: '⊞' }], ...Object.entries(VIEWS)];
-  $('nav').innerHTML = nav.map(([key, v]) => `<button class="nav-item ${key === view ? 'active' : ''}" data-action="go" data-id="${key}">${v.icon} ${v.title}</button>`).join('');
-  $('adminPill').classList.toggle('hidden', !token);
-  $('logoutBtn').classList.toggle('hidden', !token);
-  $('dashboard').classList.toggle('hidden', view !== 'dashboard');
-  $('page').classList.toggle('hidden', view === 'dashboard');
+  const { name, id } = route();
+  const draft = [...$('app').querySelectorAll('form [name]')].map(f => [f.form.id, f.name, f.value]);
+  const focused = document.activeElement?.form && [document.activeElement.form.id, document.activeElement.name];
+  const config = VIEWS[name] || PAGES[name];
+  const link = (key, v) => `<a class="nav ${key === name ? 'active' : ''}" href="#${key}">${v.icon} ${v.title}</a>`;
+  $('nav').innerHTML = [['home', PAGES.home], ['me', PAGES.me], ...Object.entries(VIEWS), ['comments', PAGES.comments]].map(([k, v]) => link(k, v)).join('');
+  $('title').textContent = config.title;
+  $('badge').textContent = token ? 'Admin' : 'Visiteur';
+  $('badge').classList.toggle('on', !!token);
+  $('adminBtn').textContent = token ? '🚪 Déconnexion Admin' : '🔑 Connexion Admin';
   $('memberNames').innerHTML = db.members.map(m => `<option value="${esc(m.name)}">`).join('');
-  renderDashboard();
-  if (view === 'dashboard') return;
-  const config = VIEWS[view];
-  $('pageTitle').textContent = config.title;
-  $('pageTotal').textContent = config.total ? config.total() : '';
-  $('newBtn').textContent = config.add;
-  $('newBtn').className = 'btn sm ' + config.color;
-  renderList();
+  $('app').innerHTML = VIEWS[name] ? managePage(config) : config.render(id);
+  draft.forEach(([form, field, value]) => { const el = document.getElementById(form)?.elements[field]; if (el) el.value = value; });
+  if (focused) document.getElementById(focused[0])?.elements[focused[1]]?.focus();
 }
 
-function showMember(id) {
-  const member = memberOf(id);
-  const list = byDate(db.contributions.filter(c => c.memberId === id));
-  const totals = new Map();
-  list.forEach(c => totals.set(c.eventId, (totals.get(c.eventId) || 0) + Number(c.amount)));
-  const line = (label, amount) => row(`<strong>${esc(label)}</strong>`, '', `<span class="in">${money(amount)}</span>`);
-  $('detail').innerHTML = `<div class="card-header"><div><h2>${esc(member.name)}</h2><div class="muted">Tél : ${esc(member.phone || '—')}</div></div><button class="btn sm outline" data-action="closeModal">Fermer</button></div>
-    <div class="card soft"><div class="muted">Total cotisé</div><div class="in">${money(sum(list))}</div></div>
-    <h3>Par événement</h3>${[...totals].map(([ev, amount]) => line(eventTitle(ev), amount)).join('') || '<p class="muted">Aucune cotisation.</p>'}
-    <h3>Historique</h3>${list.map(c => line(`${eventTitle(c.eventId)} · ${date(c.recordedAt)}`, c.amount)).join('') || '<p class="muted">Aucun versement.</p>'}`;
-  $('detailModal').classList.add('open');
+function openForm(item) {
+  editing = item;
+  formOpen = false;
+  render();
+  formOpen = true;
+  render();
+  $('entityForm').scrollIntoView({ block: 'nearest' });
+  $('entityForm').querySelector('input,select').focus();
+}
+
+function resetForm() {
+  formOpen = false;
+  editing = null;
+  keep = {};
+}
+
+function menu(open) {
+  $('side').classList.toggle('open', open);
+  $('shade').classList.toggle('hidden', !open);
 }
 
 function exportCsv() {
   const rows = [['Type', 'Événement', 'Prénom & Nom / Motif', 'Téléphone', 'Montant (FCFA)', 'Date']];
   db.contributions.forEach(c => rows.push(['Cotisation', eventTitle(c.eventId), memberOf(c.memberId).name, memberOf(c.memberId).phone, c.amount, date(c.recordedAt)]));
   db.expenses.forEach(x => rows.push(['Dépense', eventTitle(x.eventId), x.label, '', -x.amount, date(x.recordedAt)]));
-  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\n');
+  const safe = v => typeof v === 'string' && /^[=+\-@]/.test(v) ? "'" + v : v ?? '';
+  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(safe(v)).replace(/"/g, '""')}"`).join(';')).join('\n');
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   link.download = 'diamaguene-family-bilan.csv';
@@ -478,27 +502,35 @@ function exportCsv() {
 }
 
 const actions = {
-  openDrawer: () => { $('drawer').classList.add('open'); $('backdrop').classList.add('open'); },
-  closeDrawer: () => { $('drawer').classList.remove('open'); $('backdrop').classList.remove('open'); },
-  go,
-  closeForm,
-  closeModal: () => { pending = null; closeModals(); },
-  member: showMember,
+  openMenu: () => menu(true),
+  closeMenu: () => menu(false),
   exportCsv,
-  logout: () => { closeForm(); actions.closeDrawer(); setToken(null); },
-  toggleBalance: () => { hideBalance = !hideBalance; renderDashboard(); },
-  secretTap: () => {
-    clearTimeout(tapTimer);
-    tapTimer = setTimeout(() => taps = 0, 1500);
-    if (++taps >= 5 && !token) { taps = 0; openAuth(); }
+  toggleAdmin: () => {
+    menu(false);
+    if (token) {
+      api({ action: 'logout', token }).catch(() => {});
+      setToken(null);
+      return;
+    }
+    $('authForm').reset();
+    $('authError').textContent = '';
+    $('auth').classList.remove('hidden');
+    $('password').focus();
   },
-  create: () => withAdmin(() => openForm()),
+  closeAuth: () => $('auth').classList.add('hidden'),
+  forget: () => { me = null; store.set('localStorage', ME_KEY, null); render(); },
+  closeForm: () => { resetForm(); render(); },
+  create: () => withAdmin(() => { keep = {}; openForm(null); }),
   edit: id => withAdmin(() => {
-    const item = VIEWS[view].find ? VIEWS[view].find(id) : find(view, id);
-    if (item) { openForm(item); $('entityForm').scrollIntoView({ block: 'center' }); }
+    const view = VIEWS[route().name];
+    const item = view.find ? view.find(id) : find(route().name, id);
+    if (item) openForm(item);
   }),
   remove: id => withAdmin(() => {
-    if (confirm('Confirmer la suppression (éléments liés inclus) ?')) commit(VIEWS[view].remove(id));
+    if (confirm('Confirmer la suppression (éléments liés inclus) ?')) commit(VIEWS[route().name].remove(id));
+  }),
+  removeComment: id => withAdmin(() => {
+    if (confirm('Supprimer ce commentaire ?')) commit([del('comments', id)]);
   }),
   cash: id => withAdmin(() => {
     const promise = find('promises', id);
@@ -508,49 +540,75 @@ const actions = {
   })
 };
 
+const submits = {
+  entityForm: async (values, form) => {
+    if (!token) return withAdmin();
+    const name = route().name;
+    const current = editing;
+    if (!(await commit(VIEWS[name].save(values, current))) || route().name !== name) return;
+    form.reset();
+    formOpen = false;
+    render();
+    if (current) { editing = null; return; }
+    keep = { eventId: values.eventId };
+    openForm(null);
+  },
+  commentForm: (values, form) => guard(async () => {
+    const mine = me && text(values.author) === text(memberOf(me.id).name);
+    const result = await api({ action: 'comment', ...values, memberId: mine ? me.id : '' });
+    if (!result.ok) return toast(result.error);
+    form.elements.text.value = '';
+    const fresh = await api(token ? { action: 'read', token } : undefined);
+    if (fresh.ok) setData(fresh.data);
+    toast('Commentaire publié ✔');
+  }),
+  identifyForm: values => guard(async () => {
+    const result = await api({ action: 'identify', phone: values.phone });
+    if (!result.ok) return toast(result.error);
+    me = { id: result.memberId, phone: text(values.phone) };
+    store.set('localStorage', ME_KEY, JSON.stringify(me));
+    const fresh = await api(token ? { action: 'read', token } : undefined);
+    if (fresh.ok) setData(fresh.data);
+  }),
+  authForm: () => guard(async () => {
+    $('authError').textContent = '';
+    const result = await api({ action: 'login', password: $('password').value });
+    if (!result.ok) { $('authError').textContent = result.error; return; }
+    $('auth').classList.add('hidden');
+    $('password').value = '';
+    setToken(result.token);
+    const fresh = await api({ action: 'read', token });
+    if (fresh.ok) setData(fresh.data);
+  })
+};
+
 document.addEventListener('click', e => {
   const target = e.target.closest('[data-action]');
   if (target) actions[target.dataset.action](target.dataset.id);
 });
 
-$('entityForm').addEventListener('submit', async e => {
+document.addEventListener('submit', e => {
   e.preventDefault();
-  if (!token) return openAuth();
-  const origin = view;
-  const current = editing;
-  const values = Object.fromEntries(new FormData(e.target));
-  if (!(await commit(VIEWS[origin].save(values, current))) || view !== origin) return;
-  current ? closeForm() : openForm(null, { eventId: values.eventId });
+  submits[e.target.getAttribute('id')](Object.fromEntries(new FormData(e.target)), e.target);
 });
 
-$('authForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const submit = e.target.querySelector('[type=submit]');
-  submit.disabled = true;
-  $('authError').textContent = '';
-  try {
-    const result = await api({ action: 'login', password: $('password').value });
-    if (!result.ok) {
-      $('authError').textContent = result.error;
-      return;
-    }
-    const next = pending;
-    pending = null;
-    closeModals();
-    setToken(result.token);
-    if (next) next();
-  } catch {
-    $('authError').textContent = 'Serveur injoignable.';
-  } finally {
-    submit.disabled = false;
-  }
+document.addEventListener('input', e => {
+  if (e.target.id !== 'search') return;
+  query = e.target.value;
+  $('list').innerHTML = listHtml(VIEWS[route().name]);
 });
 
-$('search').addEventListener('input', renderList);
+addEventListener('hashchange', () => {
+  resetForm();
+  query = '';
+  $('app').innerHTML = '';
+  menu(false);
+  render();
+  scrollTo(0, 0);
+});
 
 render();
 refresh();
-if (new URLSearchParams(location.search).get('admin') === '1' && !token) openAuth();
 </script>
 </body>
 </html>
