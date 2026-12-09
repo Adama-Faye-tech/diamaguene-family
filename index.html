@@ -4,83 +4,83 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#4B43DB">
 <title>DIAMAGUENE FAMILY</title>
 <style>
-:root{--bg:#F6F4EE;--card:#fff;--forest:#123524;--forest2:#1D4D36;--gold:#D4AF37;--text:#14201A;--muted:#66716B;--line:#E6E3DA;--green:#16803C;--red:#C62828;--blue:#1D4ED8}
+:root{--brand:#4B43DB;--ink:#1B0E80;--bg:#fff;--soft:#F1F1F6;--muted:#6E6E78;--line:#E4E4EC;--green:#15803D;--red:#D32F2F}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+body{font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--soft);color:#1A1A22;line-height:1.4}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-.side{position:fixed;inset:0 auto 0 0;width:250px;background:var(--forest);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;z-index:30}
-.brand{font:700 1.25rem Georgia,serif;padding:0 10px}
-.brand small{display:block;font:700 .72rem system-ui;letter-spacing:.2em;color:var(--gold)}
-#nav{display:flex;flex-direction:column;gap:4px;margin:20px 0;flex:1}
-.nav{display:flex;gap:10px;width:100%;padding:11px 12px;border:0;border-radius:10px;background:none;color:#E4EDE7;text-align:left;text-decoration:none}
-.nav.active{background:var(--forest2);color:#fff;font-weight:700}
-.admin-btn{border:1px solid var(--gold);color:var(--gold);font-weight:700;justify-content:center}
-.main{margin-left:250px;padding:20px;max-width:1150px}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.top h1{font:700 1.5rem Georgia,serif;flex:1}
-.menu{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:#fff}
-.badge{font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:99px;background:#E9E6DC;color:var(--muted)}
-.badge.on{background:#DCFCE7;color:#166534}
+.app{max-width:640px;margin:0 auto;background:var(--bg);min-height:100vh;padding-bottom:76px}
+.top{position:sticky;top:0;z-index:10;background:var(--brand);color:#fff;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px;padding:18px 14px;box-shadow:0 3px 8px #0002}
+.icon{background:none;border:0;color:#fff;width:44px;height:44px;font-size:1.7rem;display:grid;place-items:center;text-decoration:none}
+.center{display:flex;justify-content:center;align-items:center;gap:8px;text-align:center;min-width:0}
+h1{font-size:1.15rem;overflow-wrap:anywhere}
+h1.balance{font-size:2.2rem;font-weight:800}
+.eye{background:none;border:0;color:#fff;font-size:1.1rem}
+.content{padding:4px 18px 18px}
+.side{position:fixed;inset:0 auto 0 0;width:270px;max-width:84vw;background:#fff;padding:20px 12px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;z-index:30;transform:translateX(-100%);transition:transform .2s}
+.side.open{transform:none;box-shadow:4px 0 20px #0003}
+.brand{font-weight:800;color:var(--brand);font-size:1.15rem;padding:0 10px}
+#nav{display:flex;flex-direction:column;gap:2px;margin:16px 0;flex:1}
+.nav{display:flex;gap:10px;width:100%;padding:11px 12px;border:0;border-radius:10px;background:none;color:var(--ink);text-align:left;text-decoration:none;font-weight:500}
+.nav.active{background:#ECEBFC;font-weight:700}
+.admin-btn{background:var(--brand);color:#fff;justify-content:center;font-weight:700}
 .shade{position:fixed;inset:0;background:#0007;z-index:25}
-.banner{width:100%;height:170px;object-fit:cover;border-radius:18px;margin-bottom:14px;background:var(--forest)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.stat span{font-size:.8rem;color:var(--muted)}
-.stat strong{display:block;font-size:1.3rem;margin-top:4px}
-.stat.hero{background:var(--forest);color:#fff}
-.stat.hero span{color:var(--gold)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;align-items:start}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;min-width:0}
-.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-h2{font-size:1.02rem}
-.muted{color:var(--muted);font-size:.84rem}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
-.row:first-child{border-top:0}
-.actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.link{color:var(--blue);font-weight:700;text-decoration:none}
-.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:600;background:var(--forest);color:#fff}
-.btn.sm{padding:5px 10px;font-size:.8rem}
-.btn.outline{background:#fff;color:var(--text);border:1px solid var(--line)}
+.tabs{position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);z-index:15}
+.tabs a{display:flex;flex-direction:column;align-items:center;padding:9px 2px;font-size:.74rem;color:var(--muted);text-decoration:none}
+.tabs a.active{color:var(--brand);font-weight:700}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.stat{background:var(--soft);border-radius:12px;padding:12px}
+.stat span{font-size:.78rem;color:var(--muted)}
+.stat strong{display:block;font-size:1.15rem;color:var(--ink)}
+.card{padding:14px 0;border-bottom:8px solid var(--soft)}
+.card:last-child{border-bottom:0}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+h2{font-size:1rem;color:var(--ink)}
+.muted{color:var(--muted);font-size:.9rem}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:16px 8px;overflow-wrap:anywhere}
+.row>div:first-child{flex:1;min-width:55%}
+.row+.row{border-top:1px solid #F0F0F5}
+.title,.link{color:var(--ink);font-weight:500;font-size:1.05rem;text-decoration:none}
+.actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.in,.out{font-weight:600;font-size:1.05rem;white-space:nowrap}
+.in{color:var(--green)}
+.out{color:var(--red)}
+.btn{border:0;border-radius:99px;padding:10px 16px;font-weight:600;background:var(--brand);color:#fff}
+.btn.sm{padding:5px 11px;font-size:.8rem}
+.btn.outline{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.red{background:var(--red)}
-.btn.locked{opacity:.45;cursor:not-allowed}
-.btn:disabled{opacity:.5;cursor:wait}
-.in{color:var(--green);font-weight:800;white-space:nowrap}
-.out{color:var(--red);font-weight:800;white-space:nowrap}
-.track{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
-.fill{height:100%;background:var(--gold)}
+.btn.locked{opacity:.4;cursor:not-allowed}
+.track{height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.fill{height:100%;background:var(--brand)}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
 label{font-size:.8rem;font-weight:600}
-input,select{width:100%;margin-top:4px;padding:10px 12px;border:1px solid #CFCCC2;border-radius:10px;background:#fff}
+input,select{width:100%;margin-top:4px;padding:11px 12px;border:1px solid #CDCDDA;border-radius:10px;background:#fff}
 .modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px;z-index:40}
-.modal .card{width:100%;max-width:400px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:90vw;background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:.88rem;z-index:50}
-@media(max-width:820px){
-.side{transform:translateX(-100%);transition:transform .2s}
-.side.open{transform:none}
-.main{margin-left:0;padding:14px}
-.menu{display:block}
-}
+.modal .card{width:100%;max-width:400px;background:#fff;border-radius:16px;padding:18px;border:0}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);width:max-content;max-width:90vw;background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:.88rem;z-index:50}
 </style>
 </head>
 <body>
 <aside class="side" id="side">
-  <div class="brand">DIAMAGUENE<small>FAMILY</small></div>
+  <div class="brand">DIAMAGUENE FAMILY</div>
   <nav id="nav"></nav>
+  <button class="nav" data-action="exportCsv">↓ Exporter vers Excel</button>
   <button class="nav admin-btn" id="adminBtn" data-action="toggleAdmin"></button>
 </aside>
 <div class="shade hidden" id="shade" data-action="closeMenu"></div>
-<main class="main">
-  <div class="top">
-    <button class="menu" data-action="openMenu" aria-label="Menu">☰</button>
-    <h1 id="title"></h1>
-    <span class="badge" id="badge"></span>
-  </div>
-  <div id="app"></div>
-</main>
+<div class="app">
+  <header class="top">
+    <button class="icon" data-action="openMenu" aria-label="Menu">⚙&#xFE0E;</button>
+    <div class="center"><h1 id="title"></h1><button class="eye hidden" id="eye" data-action="toggleBalance" aria-label="Afficher ou masquer">👁</button></div>
+    <span></span>
+  </header>
+  <main class="content" id="app"></main>
+</div>
+<nav class="tabs" id="tabs"></nav>
 <div class="modal hidden" id="auth">
   <form class="card" id="authForm">
     <h2>Connexion Administrateur</h2>
@@ -106,14 +106,29 @@ const store = {
 };
 const text = v => String(v ?? '').trim().replace(/\s+/g, ' ');
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const money = v => Number(v || 0).toLocaleString('fr-FR') + ' FCFA';
-const date = v => { const d = new Date(v); return isNaN(d) ? '—' : d.toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }); };
+const money = v => Number(v || 0).toLocaleString('de-DE') + 'F';
+const date = v => {
+  const d = new Date(v);
+  if (isNaN(d)) return '—';
+  const day = d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' });
+  return `${day}, ${d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`;
+};
 const uid = prefix => prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const sum = list => list.reduce((s, x) => s + Number(x.amount || 0), 0);
 const byDate = list => [...list].sort((a, b) => new Date(b.recordedAt) - new Date(a.recordedAt));
 const find = (table, id) => db[table].find(x => x.id === id);
 const memberOf = id => find('members', id) || { name: 'Membre supprimé', phone: '' };
-const eventTitle = id => find('events', id)?.title || 'Général';
+const eventTitle = id => find('events', id)?.title || 'Caisse principale';
+const isClosed = id => Boolean(find('events', id)?.closedAt);
+const eventBalance = id => sum(db.contributions.filter(x => x.eventId === id)) - sum(db.expenses.filter(x => x.eventId === id));
+const closedEvents = () => db.events.filter(e => e.closedAt);
+const mainList = list => list.filter(x => !find('events', x.eventId));
+const mainBalance = () => sum(mainList(db.contributions)) - sum(mainList(db.expenses)) + closedEvents().reduce((s, e) => s + eventBalance(e.id), 0);
+const mainHistory = () => [
+  ...mainList(db.contributions),
+  ...mainList(db.expenses),
+  ...closedEvents().map(e => ({ transfer: true, eventId: e.id, amount: eventBalance(e.id), recordedAt: e.closedAt }))
+];
 const normalize = data => Object.fromEntries(TABLES.map(t => [t, Array.isArray(data?.[t]) ? data[t] : []]));
 
 const read = key => { try { return JSON.parse(store.get('localStorage', key)); } catch { return null; } };
@@ -126,10 +141,11 @@ let formOpen = false;
 let keep = {};
 let query = '';
 let busy = false;
+let hidden = store.get('localStorage', 'df_family_hidden') === '1';
 let version = 0;
 let toastTimer;
 
-const eventField = { name: 'eventId', label: 'Événement *', type: 'select', required: true };
+const eventField = { name: 'eventId', label: 'Compte', type: 'select' };
 const paymentFields = [
   eventField,
   { name: 'memberName', label: 'Prénom et Nom *', required: true, list: 'memberNames' },
@@ -166,6 +182,7 @@ const linked = (key, id, tables) => tables.flatMap(t => db[t].filter(x => x[key]
 const lock = () => token ? '' : 'locked';
 const button = (action, id, label, style = 'outline') => `<button class="btn sm ${style} ${lock()}" data-action="${action}" data-id="${esc(id)}">${token ? '' : '🔒 '}${label}</button>`;
 const editButtons = id => button('edit', id, 'Modifier') + button('remove', id, 'Supprimer', 'red');
+const itemButtons = item => isClosed(item.eventId) ? '<span class="muted">Clos</span>' : editButtons(item.id);
 const memberLink = id => `<a class="link" href="#member/${esc(id)}">${esc(memberOf(id).name)}</a>`;
 const row = (title, sub, right = '') => `<div class="row"><div>${title}<div class="muted">${sub}</div></div><div class="actions">${right}</div></div>`;
 const card = (title, body, extra = '') => `<section class="card"><div class="head"><h2>${title}</h2>${extra}</div>${body}</section>`;
@@ -179,11 +196,16 @@ const totalsBy = (list, key) => [...list.reduce((map, x) => map.set(x[key], (map
 const newest = list => [...list].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
 function operations(list) {
-  return byDate(list).map(x => row(
-    x.label ? `<strong>${esc(x.label)}</strong>` : memberLink(x.memberId),
-    `${esc(eventTitle(x.eventId))} · ${date(x.recordedAt)}`,
-    `<span class="${x.label ? 'out' : 'in'}">${x.label ? '−' : '+'}${money(x.amount)}</span>`
-  )).join('') || empty('Aucune opération.');
+  return byDate(list).map(x => {
+    const out = x.transfer ? x.amount < 0 : Boolean(x.label);
+    const member = x.memberId ? memberOf(x.memberId) : null;
+    const title = x.transfer
+      ? `<a class="title" href="#event/${esc(x.eventId)}">Clôture ${esc(eventTitle(x.eventId))}</a>`
+      : x.label
+        ? `<span class="title">${esc(x.label)}</span>`
+        : `<a class="title" href="#member/${esc(x.memberId)}">De ${esc(member.name)} ${esc(member.phone)}</a>`;
+    return row(title, date(x.recordedAt), `<span class="${out ? 'out' : 'in'}">${out ? '-' : ''}${money(Math.abs(x.amount))}</span>`);
+  }).join('') || empty('Aucune opération.');
 }
 
 function commentList(list) {
@@ -206,11 +228,8 @@ function commentForm(eventId) {
 
 const PAGES = {
   home: {
-    title: 'Tableau de bord', icon: '🏠',
-    render: () => `<img class="banner" src="logo.png" alt="DIAMAGUENE FAMILY" onerror="this.remove()">
-      <div class="stats">${stat('Solde global', money(sum(db.contributions) - sum(db.expenses)), 'hero')}${stat('Cotisations', money(sum(db.contributions)))}${stat('Dépenses', money(sum(db.expenses)))}${stat('Membres', db.members.length)}</div>
-      <div class="cols">${card('Dernières opérations', operations(byDate([...db.contributions, ...db.expenses]).slice(0, 10)), '<button class="btn sm outline" data-action="exportCsv">↓ Excel</button>')}
-      ${card('Derniers commentaires', commentList(newest(db.comments).slice(0, 5)), '<a class="link" href="#comments">Tout voir</a>')}</div>`
+    title: 'Accueil', icon: '🏠',
+    render: () => operations(mainHistory())
   },
   me: {
     title: 'Mon espace', icon: '👤',
@@ -235,10 +254,14 @@ const PAGES = {
       const expenses = db.expenses.filter(x => x.eventId === id);
       const total = sum(contributions);
       const ranking = totalsBy(contributions, 'memberId').map(([member, amount], i) => bar(`#${i + 1} ${memberLink(member)}`, amount, total)).join('');
-      return `<h2>${esc(event.title)}</h2><p class="muted" style="margin-bottom:12px">${esc(event.description)}</p>
-        <div class="stats">${stat('Collecté', money(total), 'hero')}${stat('Dépensé', money(sum(expenses)))}${stat('Promesses en attente', money(sum(db.promises.filter(x => x.eventId === id))))}</div>
-        <div class="cols">${card('Participants', ranking || empty('Aucune cotisation.'))}${card('Dépenses', operations(expenses))}</div>
-        ${card('Commentaires sur cet événement', commentForm(id) + commentList(db.comments.filter(x => x.eventId === id)))}`;
+      const closed = Boolean(event.closedAt);
+      return `<section class="card"><h2>${esc(event.title)}</h2><p class="muted">${esc(event.description)}</p>
+        <p class="muted">${closed ? `Clos le ${date(event.closedAt)} · reste versé à la caisse principale` : 'En cours'}</p>
+        <div class="stats">${stat(closed ? 'Reste transféré' : 'Compte de l’événement', money(total - sum(expenses)))}${stat('Cotisations', money(total))}${stat('Dépenses', money(sum(expenses)))}${stat('Promesses en attente', money(sum(db.promises.filter(x => x.eventId === id))))}</div>
+        ${button(closed ? 'reopen' : 'closeEvent', id, closed ? 'Rouvrir l’événement' : 'Clôturer l’événement', '')}</section>
+        ${card('Historique de l’événement', operations([...contributions, ...expenses]))}
+        ${card('Participants', ranking || empty('Aucune cotisation.'))}
+        ${card('Commentaires', commentForm(id) + commentList(db.comments.filter(x => x.eventId === id)))}`;
     }
   }
 };
@@ -259,8 +282,8 @@ function profile(id) {
   ].sort((a, b) => new Date(b.when) - new Date(a.when));
   return `<h2>${esc(member.name)}</h2><p class="muted" style="margin-bottom:12px">Tél : ${esc(phone || '—')}</p>
     <div class="stats">${stat('Total cotisé', money(total), 'hero')}${stat('Événements', events.size)}${stat('Promesses en attente', money(sum(promised)))}${stat('Commentaires', comments.length)}</div>
-    <div class="cols">${card('Cotisations par événement', totalsBy(paid, 'eventId').map(([event, amount]) => bar(`<a class="link" href="#event/${esc(event)}">${esc(eventTitle(event))}</a>`, amount, total)).join('') || empty('Aucune cotisation.'))}
-    ${card('Activité', activity.map(a => row(`<strong>${a.label}</strong>`, `${esc(a.detail)} · ${date(a.when)}`)).join('') || empty('Aucune activité.'))}</div>`;
+    ${card('Cotisations par événement', totalsBy(paid, 'eventId').map(([event, amount]) => bar(`<a class="link" href="#event/${esc(event)}">${esc(eventTitle(event))}</a>`, amount, total)).join('') || empty('Aucune cotisation.'))}
+    ${card('Activité', activity.map(a => row(`<strong>${a.label}</strong>`, `${esc(a.detail)} · ${date(a.when)}`)).join('') || empty('Aucune activité.'))}`;
 }
 
 const VIEWS = {
@@ -279,7 +302,7 @@ const VIEWS = {
     values: paymentValues,
     save: (v, cur) => savePayment('contributions', 'ct', v, cur),
     remove: id => [del('contributions', id)],
-    row: c => row(memberLink(c.memberId), `${esc(eventTitle(c.eventId))} · ${date(c.recordedAt)}`, `<span class="in">${money(c.amount)}</span>${editButtons(c.id)}`)
+    row: c => row(memberLink(c.memberId), `${esc(eventTitle(c.eventId))} · ${date(c.recordedAt)}`, `<span class="in">${money(c.amount)}</span>${itemButtons(c)}`)
   },
   promises: {
     title: 'Promesses', icon: '🤝', add: '+ Nouvelle promesse', fields: paymentFields,
@@ -288,35 +311,28 @@ const VIEWS = {
     values: paymentValues,
     save: (v, cur) => savePayment('promises', 'pr', v, cur),
     remove: id => [del('promises', id)],
-    row: p => row(memberLink(p.memberId), `${esc(eventTitle(p.eventId))} · ${date(p.recordedAt)}`, `<strong>${money(p.amount)}</strong>${button('cash', p.id, 'Encaisser', 'green')}${editButtons(p.id)}`)
+    row: p => row(memberLink(p.memberId), `${esc(eventTitle(p.eventId))} · ${date(p.recordedAt)}`, `<strong>${money(p.amount)}</strong>${isClosed(p.eventId) ? '' : button('cash', p.id, 'Encaisser', '')}${itemButtons(p)}`)
   },
   expenses: {
     title: 'Dépenses', icon: '🧾', add: '+ Nouvelle dépense',
     fields: [
       { name: 'label', label: 'Motif *', required: true },
-      { name: 'eventId', label: 'Événement associé', type: 'select' },
+      eventField,
       { name: 'amount', label: 'Montant (FCFA) *', type: 'number', required: true, min: 1 }
     ],
     items: () => byDate(db.expenses),
     total: () => money(sum(db.expenses)),
     save: (v, cur) => [put('expenses', { id: cur?.id || uid('ex'), eventId: v.eventId, label: text(v.label), amount: Number(v.amount), recordedAt: cur?.recordedAt || new Date().toISOString() })],
     remove: id => [del('expenses', id)],
-    row: x => row(`<strong>${esc(x.label)}</strong>`, `${esc(eventTitle(x.eventId))} · ${date(x.recordedAt)}`, `<span class="out">−${money(x.amount)}</span>${editButtons(x.id)}`)
+    row: x => row(`<strong>${esc(x.label)}</strong>`, `${esc(eventTitle(x.eventId))} · ${date(x.recordedAt)}`, `<span class="out">-${money(x.amount)}</span>${itemButtons(x)}`)
   },
   events: {
     title: 'Événements', icon: '📅', add: '+ Nouvel événement',
     fields: [{ name: 'title', label: "Nom de l'événement *", required: true }, { name: 'description', label: 'Description' }],
     items: () => [...db.events].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)),
-    save: (v, cur) => [put('events', { id: cur?.id || uid('ev'), title: text(v.title), description: text(v.description), createdAt: cur?.createdAt || new Date().toISOString() })],
-    remove: id => [
-      ...linked('eventId', id, ['contributions', 'promises', 'comments']),
-      ...db.expenses.filter(x => x.eventId === id).map(x => put('expenses', { ...x, eventId: '' })),
-      del('events', id)
-    ],
-    row: ev => {
-      const list = db.contributions.filter(c => c.eventId === ev.id);
-      return row(`<a class="link" href="#event/${esc(ev.id)}">${esc(ev.title)}</a>`, `${esc(ev.description)} · ${new Set(list.map(c => c.memberId)).size} cotisant(s) · ${db.comments.filter(c => c.eventId === ev.id).length} commentaire(s)`, `<span class="in">${money(sum(list))}</span>${editButtons(ev.id)}`);
-    }
+    save: (v, cur) => [put('events', { id: cur?.id || uid('ev'), title: text(v.title), description: text(v.description), createdAt: cur?.createdAt || new Date().toISOString(), closedAt: cur?.closedAt || '' })],
+    remove: id => [...linked('eventId', id, ['promises', 'comments']), del('events', id)],
+    row: ev => row(`<a class="link" href="#event/${esc(ev.id)}">${esc(ev.title)}</a>`, `${ev.closedAt ? 'Clos' : 'En cours'} · solde ${money(eventBalance(ev.id))}`, editButtons(ev.id))
   },
   years: {
     title: 'Années', icon: '🗓️', add: '+ Nouvelle année',
@@ -421,10 +437,9 @@ function withAdmin(action) {
 
 function fieldHtml(f, value) {
   if (f.type === 'select') {
-    const first = f.required ? (db.events.length ? '' : "Créez d'abord un événement") : 'Général';
-    const options = (first || !f.required ? `<option value="">${esc(first)}</option>` : '') +
-      db.events.map(e => `<option value="${esc(e.id)}" ${e.id === value ? 'selected' : ''}>${esc(e.title)}</option>`).join('');
-    return `<label>${f.label}<select name="${f.name}" ${f.required ? 'required' : ''}>${options}</select></label>`;
+    const options = '<option value="">Caisse principale</option>' +
+      db.events.filter(e => !e.closedAt).map(e => `<option value="${esc(e.id)}" ${e.id === value ? 'selected' : ''}>${esc(e.title)}</option>`).join('');
+    return `<label>${f.label}<select name="${f.name}">${options}</select></label>`;
   }
   const attrs = ['required', 'min', 'max', 'list'].filter(a => f[a] !== undefined).map(a => a === 'required' ? a : `${a}="${f[a]}"`).join(' ');
   return `<label>${f.label}<input name="${f.name}" type="${f.type || 'text'}" value="${esc(value)}" ${attrs}></label>`;
@@ -458,10 +473,13 @@ function render() {
   const config = VIEWS[name] || PAGES[name];
   const link = (key, v) => `<a class="nav ${key === name ? 'active' : ''}" href="#${key}">${v.icon} ${v.title}</a>`;
   $('nav').innerHTML = [['home', PAGES.home], ['me', PAGES.me], ...Object.entries(VIEWS), ['comments', PAGES.comments]].map(([k, v]) => link(k, v)).join('');
-  $('title').textContent = config.title;
-  $('badge').textContent = token ? 'Admin' : 'Visiteur';
-  $('badge').classList.toggle('on', !!token);
-  $('adminBtn').textContent = token ? '🚪 Déconnexion Admin' : '🔑 Connexion Admin';
+  const home = name === 'home';
+  $('title').textContent = home ? (hidden ? '••••••' : money(mainBalance())) : config.title;
+  $('title').classList.toggle('balance', home);
+  $('eye').classList.toggle('hidden', !home);
+  $('tabs').innerHTML = [['home', '🏠', 'Accueil'], ['events', '📅', 'Événements'], ['comments', '💬', 'Commentaires'], ['me', '👤', 'Mon espace']]
+    .map(([key, icon, label]) => `<a class="${key === name || (key === 'events' && name === 'event') ? 'active' : ''}" href="#${key}"><span>${icon}</span>${label}</a>`).join('');
+  $('adminBtn').textContent = token ? 'Déconnexion Admin' : 'Connexion Admin';
   $('memberNames').innerHTML = db.members.map(m => `<option value="${esc(m.name)}">`).join('');
   $('app').innerHTML = VIEWS[name] ? managePage(config) : config.render(id);
   draft.forEach(([form, field, value]) => { const el = document.getElementById(form)?.elements[field]; if (el) el.value = value; });
@@ -505,6 +523,17 @@ const actions = {
   openMenu: () => menu(true),
   closeMenu: () => menu(false),
   exportCsv,
+  toggleBalance: () => { hidden = !hidden; store.set('localStorage', 'df_family_hidden', hidden ? '1' : null); render(); },
+  closeEvent: id => withAdmin(async () => {
+    const rest = eventBalance(id);
+    if (!confirm(`Clôturer cet événement ? ${money(rest)} seront reportés sur la caisse principale.`)) return;
+    if (await commit([put('events', { ...find('events', id), closedAt: new Date().toISOString() })]) && !isClosed(id)) {
+      toast('Clôture non enregistrée : mettez à jour Code.gs.');
+    }
+  }),
+  reopen: id => withAdmin(() => {
+    if (confirm('Rouvrir cet événement ? Son solde sera retiré de la caisse principale.')) commit([put('events', { ...find('events', id), closedAt: '' })]);
+  }),
   toggleAdmin: () => {
     menu(false);
     if (token) {
@@ -527,6 +556,9 @@ const actions = {
     if (item) openForm(item);
   }),
   remove: id => withAdmin(() => {
+    const name = route().name;
+    if (name === 'events' && [...db.contributions, ...db.expenses].some(x => x.eventId === id)) return toast('Cet événement a des opérations : clôturez-le plutôt.');
+    if (name === 'members' && db.contributions.some(x => x.memberId === id && isClosed(x.eventId))) return toast('Ce membre figure dans un événement clos.');
     if (confirm('Confirmer la suppression (éléments liés inclus) ?')) commit(VIEWS[route().name].remove(id));
   }),
   removeComment: id => withAdmin(() => {
