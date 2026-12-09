@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
+<link rel="icon" href="logo.png">
 <meta name="theme-color" content="#4B43DB">
 <title>DIAMAGUENE FAMILY</title>
 <style>
@@ -20,6 +21,8 @@ button{cursor:pointer}
 h1{font-size:1.15rem;overflow-wrap:anywhere}
 h1.balance{font-size:2.2rem;font-weight:800}
 .eye{background:none;border:0;color:#fff;font-size:1.1rem}
+.logo{display:block;width:100%;height:auto;max-height:190px;object-fit:contain;background:#000;border-radius:16px;margin:14px 0 4px}
+.side .logo{max-height:120px;margin:0 0 10px}
 .content{padding:4px 18px 18px}
 .side{position:fixed;inset:0 auto 0 0;width:270px;max-width:84vw;background:#fff;padding:20px 12px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;z-index:30;transform:translateX(-100%);transition:transform .2s}
 .side.open{transform:none;box-shadow:4px 0 20px #0003}
@@ -30,7 +33,7 @@ h1.balance{font-size:2.2rem;font-weight:800}
 .admin-btn{background:var(--brand);color:#fff;justify-content:center;font-weight:700}
 .shade{position:fixed;inset:0;background:#0007;z-index:25}
 .tabs{position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);z-index:15}
-.tabs a{display:flex;flex-direction:column;align-items:center;padding:9px 2px;font-size:.74rem;color:var(--muted);text-decoration:none}
+.tabs a{text-align:center;padding:17px 2px;font-size:.8rem;color:var(--muted);text-decoration:none}
 .tabs a.active{color:var(--brand);font-weight:700}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .stat{background:var(--soft);border-radius:12px;padding:12px}
@@ -66,16 +69,17 @@ input,select{width:100%;margin-top:4px;padding:11px 12px;border:1px solid #CDCDD
 </head>
 <body>
 <aside class="side" id="side">
+  <img class="logo" src="logo.png" alt="" onerror="this.remove()">
   <div class="brand">DIAMAGUENE FAMILY</div>
   <nav id="nav"></nav>
-  <button class="nav" data-action="exportCsv">↓ Exporter vers Excel</button>
+  <button class="nav" data-action="exportCsv">Exporter vers Excel</button>
   <button class="nav admin-btn" id="adminBtn" data-action="toggleAdmin"></button>
 </aside>
 <div class="shade hidden" id="shade" data-action="closeMenu"></div>
 <div class="app">
   <header class="top">
-    <button class="icon" data-action="openMenu" aria-label="Menu">⚙&#xFE0E;</button>
-    <div class="center"><h1 id="title"></h1><button class="eye hidden" id="eye" data-action="toggleBalance" aria-label="Afficher ou masquer">👁</button></div>
+    <button class="icon" data-action="openMenu" aria-label="Menu"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></button>
+    <div class="center"><h1 id="title"></h1><button class="eye hidden" id="eye" data-action="toggleBalance" aria-label="Afficher ou masquer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <span></span>
   </header>
   <main class="content" id="app"></main>
@@ -180,7 +184,7 @@ const put = (table, item) => ({ type: 'put', table, item });
 const linked = (key, id, tables) => tables.flatMap(t => db[t].filter(x => x[key] === id).map(x => del(t, x.id)));
 
 const lock = () => token ? '' : 'locked';
-const button = (action, id, label, style = 'outline') => `<button class="btn sm ${style} ${lock()}" data-action="${action}" data-id="${esc(id)}">${token ? '' : '🔒 '}${label}</button>`;
+const button = (action, id, label, style = 'outline') => `<button class="btn sm ${style} ${lock()}" data-action="${action}" data-id="${esc(id)}">${label}</button>`;
 const editButtons = id => button('edit', id, 'Modifier') + button('remove', id, 'Supprimer', 'red');
 const itemButtons = item => isClosed(item.eventId) ? '<span class="muted">Clos</span>' : editButtons(item.id);
 const memberLink = id => `<a class="link" href="#member/${esc(id)}">${esc(memberOf(id).name)}</a>`;
@@ -228,17 +232,17 @@ function commentForm(eventId) {
 
 const PAGES = {
   home: {
-    title: 'Accueil', icon: '🏠',
-    render: () => operations(mainHistory())
+    title: 'Accueil',
+    render: () => '<img class="logo" src="logo.png" alt="Logo DIAMAGUENE FAMILY" onerror="this.remove()">' + operations(mainHistory())
   },
   me: {
-    title: 'Mon espace', icon: '👤',
+    title: 'Mon espace',
     render: () => me && find('members', me.id)
       ? profile(me.id) + '<button class="btn outline" data-action="forget">Changer de membre</button>'
       : card('Retrouver mon espace', `<form id="identifyForm"><div class="form"><label>Votre numéro de téléphone<input type="tel" name="phone" required></label></div><button class="btn">Voir mon espace</button></form>`)
   },
   comments: {
-    title: 'Commentaires', icon: '💬',
+    title: 'Commentaires',
     render: () => card('Laisser un commentaire', commentForm()) + card('Tous les commentaires', commentList(db.comments))
   },
   member: {
@@ -288,7 +292,7 @@ function profile(id) {
 
 const VIEWS = {
   members: {
-    title: 'Membres', icon: '👥', add: '+ Nouveau membre',
+    title: 'Membres', add: '+ Nouveau membre',
     fields: [{ name: 'name', label: 'Prénom et Nom *', required: true }, { name: 'phone', label: 'Téléphone *', type: 'tel', required: true }],
     items: () => [...db.members].sort((a, b) => text(a.name).localeCompare(text(b.name), 'fr')),
     save: (v, cur) => [put('members', { id: cur?.id || uid('mb'), name: text(v.name), phone: text(v.phone) })],
@@ -296,7 +300,7 @@ const VIEWS = {
     row: m => row(memberLink(m.id), `Tél : ${esc(m.phone || '—')}`, `<span class="in">${money(sum(db.contributions.filter(c => c.memberId === m.id)))}</span>${editButtons(m.id)}`)
   },
   contributions: {
-    title: 'Cotisations', icon: '💰', add: '+ Nouvelle opération', fields: paymentFields,
+    title: 'Cotisations', add: '+ Nouvelle opération', fields: paymentFields,
     items: () => byDate(db.contributions),
     total: () => money(sum(db.contributions)),
     values: paymentValues,
@@ -305,7 +309,7 @@ const VIEWS = {
     row: c => row(memberLink(c.memberId), `${esc(eventTitle(c.eventId))} · ${date(c.recordedAt)}`, `<span class="in">${money(c.amount)}</span>${itemButtons(c)}`)
   },
   promises: {
-    title: 'Promesses', icon: '🤝', add: '+ Nouvelle promesse', fields: paymentFields,
+    title: 'Promesses', add: '+ Nouvelle promesse', fields: paymentFields,
     items: () => byDate(db.promises),
     total: () => money(sum(db.promises)),
     values: paymentValues,
@@ -314,7 +318,7 @@ const VIEWS = {
     row: p => row(memberLink(p.memberId), `${esc(eventTitle(p.eventId))} · ${date(p.recordedAt)}`, `<strong>${money(p.amount)}</strong>${isClosed(p.eventId) ? '' : button('cash', p.id, 'Encaisser', '')}${itemButtons(p)}`)
   },
   expenses: {
-    title: 'Dépenses', icon: '🧾', add: '+ Nouvelle dépense',
+    title: 'Dépenses', add: '+ Nouvelle dépense',
     fields: [
       { name: 'label', label: 'Motif *', required: true },
       eventField,
@@ -327,7 +331,7 @@ const VIEWS = {
     row: x => row(`<strong>${esc(x.label)}</strong>`, `${esc(eventTitle(x.eventId))} · ${date(x.recordedAt)}`, `<span class="out">-${money(x.amount)}</span>${itemButtons(x)}`)
   },
   events: {
-    title: 'Événements', icon: '📅', add: '+ Nouvel événement',
+    title: 'Événements', add: '+ Nouvel événement',
     fields: [{ name: 'title', label: "Nom de l'événement *", required: true }, { name: 'description', label: 'Description' }],
     items: () => [...db.events].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)),
     save: (v, cur) => [put('events', { id: cur?.id || uid('ev'), title: text(v.title), description: text(v.description), createdAt: cur?.createdAt || new Date().toISOString(), closedAt: cur?.closedAt || '' })],
@@ -335,7 +339,7 @@ const VIEWS = {
     row: ev => row(`<a class="link" href="#event/${esc(ev.id)}">${esc(ev.title)}</a>`, `${ev.closedAt ? 'Clos' : 'En cours'} · solde ${money(eventBalance(ev.id))}`, editButtons(ev.id))
   },
   years: {
-    title: 'Années', icon: '🗓️', add: '+ Nouvelle année',
+    title: 'Années', add: '+ Nouvelle année',
     fields: [{ name: 'year', label: 'Année *', type: 'number', required: true, min: 2000, max: 2100 }, { name: 'note', label: 'Observation' }],
     items: () => {
       const years = new Set([...db.years.map(y => Number(y.year)), ...[...db.contributions, ...db.expenses].map(x => new Date(x.recordedAt).getFullYear())]);
@@ -427,7 +431,7 @@ const commit = ops => guard(async () => {
   }
   if (!result.ok) { toast(result.error); return false; }
   setData(result.data);
-  toast('Enregistré ✔');
+  toast('Enregistré');
   return true;
 });
 
@@ -471,14 +475,14 @@ function render() {
   const draft = [...$('app').querySelectorAll('form [name]')].map(f => [f.form.id, f.name, f.value]);
   const focused = document.activeElement?.form && [document.activeElement.form.id, document.activeElement.name];
   const config = VIEWS[name] || PAGES[name];
-  const link = (key, v) => `<a class="nav ${key === name ? 'active' : ''}" href="#${key}">${v.icon} ${v.title}</a>`;
+  const link = (key, v) => `<a class="nav ${key === name ? 'active' : ''}" href="#${key}">${v.title}</a>`;
   $('nav').innerHTML = [['home', PAGES.home], ['me', PAGES.me], ...Object.entries(VIEWS), ['comments', PAGES.comments]].map(([k, v]) => link(k, v)).join('');
   const home = name === 'home';
   $('title').textContent = home ? (hidden ? '••••••' : money(mainBalance())) : config.title;
   $('title').classList.toggle('balance', home);
   $('eye').classList.toggle('hidden', !home);
-  $('tabs').innerHTML = [['home', '🏠', 'Accueil'], ['events', '📅', 'Événements'], ['comments', '💬', 'Commentaires'], ['me', '👤', 'Mon espace']]
-    .map(([key, icon, label]) => `<a class="${key === name || (key === 'events' && name === 'event') ? 'active' : ''}" href="#${key}"><span>${icon}</span>${label}</a>`).join('');
+  $('tabs').innerHTML = [['home', 'Accueil'], ['events', 'Événements'], ['comments', 'Commentaires'], ['me', 'Mon espace']]
+    .map(([key, label]) => `<a class="${key === name || (key === 'events' && name === 'event') ? 'active' : ''}" href="#${key}">${label}</a>`).join('');
   $('adminBtn').textContent = token ? 'Déconnexion Admin' : 'Connexion Admin';
   $('memberNames').innerHTML = db.members.map(m => `<option value="${esc(m.name)}">`).join('');
   $('app').innerHTML = VIEWS[name] ? managePage(config) : config.render(id);
@@ -592,7 +596,7 @@ const submits = {
     form.elements.text.value = '';
     const fresh = await api(token ? { action: 'read', token } : undefined);
     if (fresh.ok) setData(fresh.data);
-    toast('Commentaire publié ✔');
+    toast('Commentaire publié');
   }),
   identifyForm: values => guard(async () => {
     const result = await api({ action: 'identify', phone: values.phone });
