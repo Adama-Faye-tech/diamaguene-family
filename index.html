@@ -29,7 +29,6 @@
       padding-bottom: 48px;
     }
 
-    /* Top Bar */
     .topbar {
       background-color: var(--bg);
       padding: 14px 16px;
@@ -67,7 +66,6 @@
       border-radius: 999px;
     }
 
-    /* Drawer Menu (Vert Sapin) */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -152,7 +150,6 @@
     }
     .nav-icon { width: 20px; text-align: center; font-size: 1rem; }
 
-    /* Container & Hero */
     .container { max-width: 740px; margin: 0 auto; padding: 0 16px; }
 
     .hero-blue {
@@ -193,7 +190,6 @@
       cursor: pointer;
     }
 
-    /* Bannière noire pleine largeur pour le logo */
     .hero-black {
       background-color: var(--black);
       border-radius: 22px;
@@ -382,7 +378,6 @@
 </head>
 <body>
 
-  <!-- TOPBAR -->
   <div class="topbar">
     <button class="menu-trigger" id="openDrawerBtn" aria-label="Menu">☰</button>
     <div class="topbar-title">DIAMAGUENE FAMILY</div>
@@ -391,7 +386,6 @@
     </div>
   </div>
 
-  <!-- MENU LATÉRAL VERT SAPIN -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="sideDrawer">
     <div class="drawer-header">
@@ -419,7 +413,7 @@
 
   <main class="container">
 
-    <!-- VUE : TABLEAU DE BORD -->
+    <!-- TABLEAU DE BORD -->
     <section id="view-dashboard">
       <div class="hero-blue">
         <div class="hero-label">SOLDE GLOBAL CUMULÉ</div>
@@ -429,7 +423,6 @@
         </div>
       </div>
 
-      <!-- BANNIÈRE NOIRE PLEINE LARGEUR LOGO (5 clics = accès Admin) -->
       <div class="hero-black" id="secretAdminTrigger" title="DIAMAGUENE FAMILY">
         <img src="logo.png" alt="Logo DIAMAGUENE FAMILY" class="banner-logo" />
       </div>
@@ -449,197 +442,218 @@
       <div class="card" id="historyListCard"></div>
     </section>
 
-    <!-- VUE : MEMBRES (TABLEAU DE BORD INDIVIDUEL PAR MEMBRE) -->
+    <!-- TABLE MEMBRES -->
     <section id="view-members" class="hidden">
-      <div class="card admin-only hidden">
-        <div class="card-header">
-          <h2>Ajouter / Modifier un membre</h2>
-          <button class="btn btn-outline btn-sm hidden" id="cancelMemberEditBtn">Annuler</button>
-        </div>
-        <form id="memberForm">
-          <input type="hidden" id="memberEditKey" />
-          <div class="grid-2">
-            <div>
-              <label for="memberNameInput">Prénom et Nom *</label>
-              <input type="text" id="memberNameInput" required placeholder="Ex. Amadou Faye" />
-            </div>
-            <div>
-              <label for="memberPhoneInput">Numéro de téléphone *</label>
-              <input type="tel" id="memberPhoneInput" required placeholder="Ex. 77 123 45 67" />
-            </div>
-          </div>
-          <div style="margin-top:12px;">
-            <button type="submit" class="btn btn-green" id="submitMemberBtn">Enregistrer le membre</button>
-          </div>
-        </form>
-      </div>
-
       <div class="card">
         <div class="card-header">
-          <h2>Tableau de bord des membres</h2>
-          <input type="text" id="memberSearchInput" placeholder="Rechercher un membre..." style="max-width:240px;" />
+          <h2>Membres</h2>
+          <button class="btn btn-green btn-sm admin-only hidden" id="btnNewMember" onclick="toggleFormCard('memberFormCard', 'memberNameInput')">+ Nouveau membre</button>
         </div>
-        <p class="muted" style="margin-bottom:10px;">Cliquez sur un membre pour ouvrir son tableau de bord (coordonnées, total par événement et historique).</p>
+
+        <div id="memberFormCard" class="hidden" style="margin-bottom:14px; padding:12px; background:#FAF9F5; border-radius:14px;">
+          <form id="memberForm">
+            <input type="hidden" id="memberEditKey" />
+            <div class="grid-2">
+              <div>
+                <label for="memberNameInput">Prénom et Nom *</label>
+                <input type="text" id="memberNameInput" required placeholder="Ex. Amadou Faye" />
+              </div>
+              <div>
+                <label for="memberPhoneInput">Numéro de téléphone *</label>
+                <input type="tel" id="memberPhoneInput" required placeholder="Ex. 77 123 45 67" />
+              </div>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:8px;">
+              <button type="submit" class="btn btn-green btn-sm" id="submitMemberBtn">Enregistrer</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetMemberForm()">Annuler</button>
+            </div>
+          </form>
+        </div>
+
+        <input type="text" id="memberSearchInput" placeholder="Rechercher un membre..." style="margin-bottom:10px;" />
         <div id="membersListContainer"></div>
       </div>
     </section>
 
-    <!-- VUE : COTISATIONS -->
+    <!-- TABLE COTISATIONS / OPÉRATIONS -->
     <section id="view-contributions" class="hidden">
-      <div class="card admin-only hidden">
-        <div class="card-header">
-          <h2 id="contribFormHeading">Ajouter une cotisation</h2>
-          <button class="btn btn-outline btn-sm hidden" id="cancelContribEditBtn">Annuler</button>
-        </div>
-        <form id="contribForm">
-          <input type="hidden" id="contribEditId" />
-          <div class="grid-2">
-            <div>
-              <label for="contribEventSelect">Événement *</label>
-              <select id="contribEventSelect" required></select>
-            </div>
-            <div>
-              <label for="contribMemberName">Prénom et Nom *</label>
-              <input type="text" id="contribMemberName" required placeholder="Ex. Moussa Diop" />
-            </div>
-            <div>
-              <label for="contribMemberPhone">Numéro de téléphone *</label>
-              <input type="tel" id="contribMemberPhone" required placeholder="Ex. 77 000 00 00" />
-            </div>
-            <div>
-              <label for="contribAmountInput">Montant cotisé (FCFA) *</label>
-              <input type="number" id="contribAmountInput" min="1" step="1" required placeholder="Ex. 10000" />
-            </div>
-          </div>
-          <div style="margin-top:12px;">
-            <button type="submit" class="btn btn-green" id="submitContribBtn">Enregistrer la cotisation</button>
-          </div>
-        </form>
-      </div>
-
       <div class="card">
         <div class="card-header">
-          <h2>Toutes les cotisations</h2>
-          <span class="muted" id="totalContribBadge">0 FCFA</span>
+          <h2>Cotisations & Opérations</h2>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="muted" id="totalContribBadge">0 FCFA</span>
+            <button class="btn btn-green btn-sm admin-only hidden" id="btnNewOperation" onclick="toggleFormCard('contribFormCard', 'contribMemberName')">+ Nouvelle opération</button>
+          </div>
         </div>
+
+        <div id="contribFormCard" class="hidden" style="margin-bottom:14px; padding:12px; background:#FAF9F5; border-radius:14px;">
+          <form id="contribForm">
+            <input type="hidden" id="contribEditId" />
+            <div class="grid-2">
+              <div>
+                <label for="contribEventSelect">Événement *</label>
+                <select id="contribEventSelect" required></select>
+              </div>
+              <div>
+                <label for="contribMemberName">Prénom et Nom *</label>
+                <input type="text" id="contribMemberName" required placeholder="Ex. Moussa Diop" />
+              </div>
+              <div>
+                <label for="contribMemberPhone">Numéro de téléphone *</label>
+                <input type="tel" id="contribMemberPhone" required placeholder="Ex. 77 000 00 00" />
+              </div>
+              <div>
+                <label for="contribAmountInput">Montant (FCFA) *</label>
+                <input type="number" id="contribAmountInput" min="1" step="1" required placeholder="Ex. 10000" />
+              </div>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:8px;">
+              <button type="submit" class="btn btn-green btn-sm" id="submitContribBtn">Enregistrer</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetContribForm()">Annuler</button>
+            </div>
+          </form>
+        </div>
+
         <div id="contributionsListContainer"></div>
       </div>
     </section>
 
-    <!-- VUE : PROMESSES -->
+    <!-- TABLE PROMESSES -->
     <section id="view-promises" class="hidden">
-      <div class="card admin-only hidden">
-        <div class="card-header">
-          <h2>Enregistrer une promesse</h2>
-        </div>
-        <form id="promiseForm">
-          <div class="grid-2">
-            <div>
-              <label for="promiseEventSelect">Événement *</label>
-              <select id="promiseEventSelect" required></select>
-            </div>
-            <div>
-              <label for="promiseName">Prénom et Nom *</label>
-              <input type="text" id="promiseName" required placeholder="Ex. Fatou Ndiaye" />
-            </div>
-            <div>
-              <label for="promisePhone">Téléphone</label>
-              <input type="tel" id="promisePhone" placeholder="Ex. 78 000 00 00" />
-            </div>
-            <div>
-              <label for="promiseAmount">Montant promis (FCFA) *</label>
-              <input type="number" id="promiseAmount" min="1" step="1" required placeholder="Ex. 15000" />
-            </div>
-          </div>
-          <div style="margin-top:12px;">
-            <button type="submit" class="btn btn-primary">Ajouter la promesse</button>
-          </div>
-        </form>
-      </div>
-
       <div class="card">
         <div class="card-header">
-          <h2>Promesses en attente</h2>
+          <h2>Promesses</h2>
+          <button class="btn btn-primary btn-sm admin-only hidden" id="btnNewPromise" onclick="toggleFormCard('promiseFormCard', 'promiseName')">+ Nouvelle promesse</button>
         </div>
+
+        <div id="promiseFormCard" class="hidden" style="margin-bottom:14px; padding:12px; background:#FAF9F5; border-radius:14px;">
+          <form id="promiseForm">
+            <div class="grid-2">
+              <div>
+                <label for="promiseEventSelect">Événement *</label>
+                <select id="promiseEventSelect" required></select>
+              </div>
+              <div>
+                <label for="promiseName">Prénom et Nom *</label>
+                <input type="text" id="promiseName" required placeholder="Ex. Fatou Ndiaye" />
+              </div>
+              <div>
+                <label for="promisePhone">Téléphone</label>
+                <input type="tel" id="promisePhone" placeholder="Ex. 78 000 00 00" />
+              </div>
+              <div>
+                <label for="promiseAmount">Montant promis (FCFA) *</label>
+                <input type="number" id="promiseAmount" min="1" step="1" required placeholder="Ex. 15000" />
+              </div>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:8px;">
+              <button type="submit" class="btn btn-primary btn-sm">Enregistrer</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="closeFormCard('promiseFormCard')">Annuler</button>
+            </div>
+          </form>
+        </div>
+
         <div id="promisesListContainer"></div>
       </div>
     </section>
 
-    <!-- VUE : DÉPENSES -->
+    <!-- TABLE DÉPENSES -->
     <section id="view-expenses" class="hidden">
-      <div class="card admin-only hidden">
-        <div class="card-header">
-          <h2>Enregistrer une dépense</h2>
-        </div>
-        <form id="expenseForm">
-          <div class="grid-2">
-            <div>
-              <label for="expenseLabel">Motif de la dépense *</label>
-              <input type="text" id="expenseLabel" required placeholder="Ex. Achat matériel / Organisation" />
-            </div>
-            <div>
-              <label for="expenseEventSelect">Événement associé</label>
-              <select id="expenseEventSelect"></select>
-            </div>
-            <div>
-              <label for="expenseAmount">Montant dépensé (FCFA) *</label>
-              <input type="number" id="expenseAmount" min="1" step="1" required placeholder="Ex. 25000" />
-            </div>
-          </div>
-          <div style="margin-top:12px;">
-            <button type="submit" class="btn btn-red">Enregistrer la dépense</button>
-          </div>
-        </form>
-      </div>
-
       <div class="card">
         <div class="card-header">
-          <h2>Liste des dépenses</h2>
-          <span class="muted" id="totalExpenseBadge">0 FCFA</span>
+          <h2>Dépenses</h2>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="muted" id="totalExpenseBadge">0 FCFA</span>
+            <button class="btn btn-red btn-sm admin-only hidden" id="btnNewExpense" onclick="toggleFormCard('expenseFormCard', 'expenseLabel')">+ Nouvelle dépense</button>
+          </div>
         </div>
+
+        <div id="expenseFormCard" class="hidden" style="margin-bottom:14px; padding:12px; background:#FAF9F5; border-radius:14px;">
+          <form id="expenseForm">
+            <div class="grid-2">
+              <div>
+                <label for="expenseLabel">Motif de la dépense *</label>
+                <input type="text" id="expenseLabel" required placeholder="Ex. Achat matériel" />
+              </div>
+              <div>
+                <label for="expenseEventSelect">Événement associé</label>
+                <select id="expenseEventSelect"></select>
+              </div>
+              <div>
+                <label for="expenseAmount">Montant dépensé (FCFA) *</label>
+                <input type="number" id="expenseAmount" min="1" step="1" required placeholder="Ex. 25000" />
+              </div>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:8px;">
+              <button type="submit" class="btn btn-red btn-sm">Enregistrer</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="closeFormCard('expenseFormCard')">Annuler</button>
+            </div>
+          </form>
+        </div>
+
         <div id="expensesListContainer"></div>
       </div>
     </section>
 
-    <!-- VUE : ÉVÉNEMENTS (AVEC CLASSEMENT & % PAR ÉVÉNEMENT) -->
+    <!-- TABLE ÉVÉNEMENTS -->
     <section id="view-events" class="hidden">
-      <div class="card admin-only hidden">
-        <div class="card-header">
-          <h2 id="eventFormHeading">Créer un événement</h2>
-          <button class="btn btn-outline btn-sm hidden" id="cancelEventEditBtn">Annuler</button>
-        </div>
-        <form id="eventForm">
-          <input type="hidden" id="eventEditId" />
-          <div class="grid-2">
-            <div>
-              <label for="eventTitleInput">Nom de l'événement *</label>
-              <input type="text" id="eventTitleInput" required placeholder="Ex. Cotisation Annuelle 2026" />
-            </div>
-            <div>
-              <label for="eventDescInput">Description</label>
-              <input type="text" id="eventDescInput" placeholder="Optionnel" />
-            </div>
-          </div>
-          <div style="margin-top:12px;">
-            <button type="submit" class="btn btn-green" id="submitEventBtn">Créer l'événement</button>
-          </div>
-        </form>
-      </div>
-
       <div class="card">
         <div class="card-header">
-          <h2>Événements, cotisants & pourcentages</h2>
+          <h2>Événements</h2>
+          <button class="btn btn-green btn-sm admin-only hidden" id="btnNewEvent" onclick="toggleFormCard('eventFormCard', 'eventTitleInput')">+ Nouvel événement</button>
         </div>
+
+        <div id="eventFormCard" class="hidden" style="margin-bottom:14px; padding:12px; background:#FAF9F5; border-radius:14px;">
+          <form id="eventForm">
+            <input type="hidden" id="eventEditId" />
+            <div class="grid-2">
+              <div>
+                <label for="eventTitleInput">Nom de l'événement *</label>
+                <input type="text" id="eventTitleInput" required placeholder="Ex. Cotisation Annuelle 2026" />
+              </div>
+              <div>
+                <label for="eventDescInput">Description</label>
+                <input type="text" id="eventDescInput" placeholder="Optionnel" />
+              </div>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:8px;">
+              <button type="submit" class="btn btn-green btn-sm" id="submitEventBtn">Enregistrer</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetEventForm()">Annuler</button>
+            </div>
+          </form>
+        </div>
+
         <div id="eventsListContainer"></div>
       </div>
     </section>
 
-    <!-- VUE : ANNÉES -->
+    <!-- TABLE ANNÉES -->
     <section id="view-years" class="hidden">
       <div class="card">
         <div class="card-header">
-          <h2>Bilan par année</h2>
+          <h2>Années</h2>
+          <button class="btn btn-dark btn-sm admin-only hidden" id="btnNewYear" onclick="toggleFormCard('yearFormCard', 'yearValueInput')">+ Nouvelle année</button>
         </div>
+
+        <div id="yearFormCard" class="hidden" style="margin-bottom:14px; padding:12px; background:#FAF9F5; border-radius:14px;">
+          <form id="yearForm">
+            <div class="grid-2">
+              <div>
+                <label for="yearValueInput">Année *</label>
+                <input type="number" id="yearValueInput" min="2000" max="2100" required placeholder="Ex. 2026" />
+              </div>
+              <div>
+                <label for="yearNoteInput">Observation</label>
+                <input type="text" id="yearNoteInput" placeholder="Ex. Exercice familial" />
+              </div>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:8px;">
+              <button type="submit" class="btn btn-dark btn-sm">Enregistrer</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="closeFormCard('yearFormCard')">Annuler</button>
+            </div>
+          </form>
+        </div>
+
         <div id="yearsListContainer"></div>
       </div>
     </section>
@@ -654,7 +668,7 @@
         <button class="btn btn-outline btn-sm" onclick="closeModal('authModal')">Fermer</button>
       </div>
       <form id="authForm">
-        <label for="adminPwdInput">Mot de passe administrateur</label>
+        <label for="adminPwdInput">Mot de passe</label>
         <input type="password" id="adminPwdInput" required placeholder="Entrez le mot de passe" />
         <p class="muted" id="authErrorMsg" style="color:var(--red); margin-top:6px;"></p>
         <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
@@ -665,7 +679,7 @@
     </div>
   </div>
 
-  <!-- MODAL TABLEAU DE BORD D'UN MEMBRE -->
+  <!-- MODAL TABLEAU DE BORD INDIVIDUEL MEMBRE -->
   <div class="modal-backdrop" id="memberDetailModal">
     <div class="modal" id="memberDetailBody"></div>
   </div>
@@ -673,7 +687,7 @@
   <script>
     const DRIVE_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz3N3B4gQEbPj1IYIsZVR5t-muUoXQxSXjiTBIYCUsNJqLWkhfn9YrVQy6bq2Z0dAnY/exec';
     const ADMIN_PASSWORD = 'Adama2003@@';
-    const LOCAL_CACHE_KEY = 'df_family_cache_v3';
+    const LOCAL_CACHE_KEY = 'df_family_cache_v4';
 
     let isAdmin = false;
     let hideBalance = false;
@@ -687,20 +701,32 @@
       return true;
     }
 
+    function toggleFormCard(cardId, focusId) {
+      if (!requireAdmin()) return;
+      const card = document.getElementById(cardId);
+      card.classList.remove('hidden');
+      if (focusId) document.getElementById(focusId).focus();
+    }
+
+    function closeFormCard(cardId) {
+      document.getElementById(cardId).classList.add('hidden');
+    }
+
     function loadCache() {
       try {
         const raw = localStorage.getItem(LOCAL_CACHE_KEY);
-        if (!raw) return { members: [], events: [], contributions: [], expenses: [], promises: [] };
+        if (!raw) return { members: [], contributions: [], promises: [], expenses: [], events: [], years: [] };
         const p = JSON.parse(raw);
         return {
           members: Array.isArray(p.members) ? p.members : [],
-          events: Array.isArray(p.events) ? p.events : [],
           contributions: Array.isArray(p.contributions) ? p.contributions : [],
+          promises: Array.isArray(p.promises) ? p.promises : [],
           expenses: Array.isArray(p.expenses) ? p.expenses : [],
-          promises: Array.isArray(p.promises) ? p.promises : []
+          events: Array.isArray(p.events) ? p.events : [],
+          years: Array.isArray(p.years) ? p.years : []
         };
       } catch {
-        return { members: [], events: [], contributions: [], expenses: [], promises: [] };
+        return { members: [], contributions: [], promises: [], expenses: [], events: [], years: [] };
       }
     }
 
@@ -715,10 +741,11 @@
         if (json && json.ok && json.data) {
           db = {
             members: Array.isArray(json.data.members) ? json.data.members : [],
-            events: Array.isArray(json.data.events) ? json.data.events : [],
             contributions: Array.isArray(json.data.contributions) ? json.data.contributions : [],
+            promises: Array.isArray(json.data.promises) ? json.data.promises : [],
             expenses: Array.isArray(json.data.expenses) ? json.data.expenses : [],
-            promises: Array.isArray(json.data.promises) ? json.data.promises : []
+            events: Array.isArray(json.data.events) ? json.data.events : [],
+            years: Array.isArray(json.data.years) ? json.data.years : []
           };
           saveCache();
           renderAll();
@@ -737,10 +764,11 @@
           body: JSON.stringify({
             password: ADMIN_PASSWORD,
             members: db.members,
-            events: db.events,
             contributions: db.contributions,
+            promises: db.promises,
             expenses: db.expenses,
-            promises: db.promises
+            events: db.events,
+            years: db.years
           })
         });
       } catch (e) {}
@@ -773,18 +801,11 @@
       return `${(name || '').trim().toLowerCase().replace(/\s+/g, ' ')}__${(phone || '').trim().replace(/\s+/g, '')}`;
     }
 
-    // Drawer & Navigation
     const drawer = document.getElementById('sideDrawer');
     const backdrop = document.getElementById('drawerBackdrop');
 
-    function openDrawer() {
-      drawer.classList.add('open');
-      backdrop.classList.add('open');
-    }
-    function closeDrawer() {
-      drawer.classList.remove('open');
-      backdrop.classList.remove('open');
-    }
+    function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); }
+    function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
 
     document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
     document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
@@ -804,7 +825,6 @@
       btn.addEventListener('click', () => navigateTo(btn.dataset.view));
     });
 
-    // Accès Admin : 5 clics rapides sur le logo/bannière noire ou ?admin=1
     let dfTapCount = 0;
     let dfTapTimer = null;
     document.getElementById('secretAdminTrigger').addEventListener('click', () => {
@@ -853,6 +873,10 @@
       });
       document.getElementById('adminIndicator').classList.toggle('hidden', !isAdmin);
       document.getElementById('drawerAdminFooter').classList.toggle('hidden', !isAdmin);
+      if (!isAdmin) {
+        ['memberFormCard', 'contribFormCard', 'promiseFormCard', 'expenseFormCard', 'eventFormCard', 'yearFormCard']
+          .forEach(closeFormCard);
+      }
     }
 
     document.getElementById('toggleBalanceBtn').addEventListener('click', () => {
@@ -864,7 +888,7 @@
       const rows = [['Type', 'Événement', 'Prénom & Nom', 'Téléphone', 'Montant (FCFA)', 'Date & Heure']];
       db.contributions.forEach(c => {
         const ev = db.events.find(e => e.id === c.eventId);
-        rows.push(['Cotisation', ev ? ev.title : '', c.memberName, c.phone || '', c.amount, formatDateTime(c.recordedAt)]);
+        rows.push(['Opération / Cotisation', ev ? ev.title : '', c.memberName, c.phone || '', c.amount, formatDateTime(c.recordedAt)]);
       });
       db.expenses.forEach(ex => {
         const ev = db.events.find(e => e.id === ex.eventId);
@@ -878,35 +902,18 @@
       a.click();
     });
 
-    // Agrégation complète par membre (incluant membres ajoutés manuellement + cotisants)
     function aggregateMembers() {
       const map = new Map();
-
       (db.members || []).forEach(m => {
         const key = memberKey(m.name, m.phone);
         if (!map.has(key)) {
-          map.set(key, {
-            key,
-            name: m.name,
-            phone: m.phone || '—',
-            total: 0,
-            records: [],
-            byEvent: new Map()
-          });
+          map.set(key, { key, name: m.name, phone: m.phone || '—', total: 0, records: [], byEvent: new Map() });
         }
       });
-
       db.contributions.forEach(c => {
         const key = memberKey(c.memberName, c.phone);
         if (!map.has(key)) {
-          map.set(key, {
-            key,
-            name: c.memberName,
-            phone: c.phone || '—',
-            total: 0,
-            records: [],
-            byEvent: new Map()
-          });
+          map.set(key, { key, name: c.memberName, phone: c.phone || '—', total: 0, records: [], byEvent: new Map() });
         }
         const m = map.get(key);
         const amt = Number(c.amount || 0);
@@ -914,15 +921,11 @@
         const ev = db.events.find(e => e.id === c.eventId);
         const evTitle = ev ? ev.title : 'Événement';
         m.records.push({ ...c, eventTitle: evTitle });
-
-        const prevEvAmt = m.byEvent.get(evTitle) || 0;
-        m.byEvent.set(evTitle, prevEvAmt + amt);
+        m.byEvent.set(evTitle, (m.byEvent.get(evTitle) || 0) + amt);
       });
-
       return Array.from(map.values()).sort((a, b) => b.total - a.total);
     }
 
-    // Tableau de bord individuel d'un membre
     window.showMemberDetail = function(key) {
       const member = aggregateMembers().find(m => m.key === key);
       const body = document.getElementById('memberDetailBody');
@@ -939,12 +942,10 @@
           </div>
           <button class="btn btn-outline btn-sm" onclick="closeModal('memberDetailModal')">Fermer</button>
         </div>
-
         <div class="card" style="background:#FAF9F5;">
           <div class="muted">Total global cotisé</div>
           <div class="amount-in" style="font-size:1.35rem;">${formatFcfa(member.total)}</div>
         </div>
-
         <h3 style="font-size:0.95rem; margin-bottom:8px;">Total cotisé par événement</h3>
         ${eventBreakdown.length ? eventBreakdown.map(([evName, evSum]) => `
           <div class="item-row">
@@ -952,8 +953,7 @@
             <span class="amount-in">${formatFcfa(evSum)}</span>
           </div>
         `).join('') : '<p class="muted" style="margin-bottom:10px;">Aucune cotisation enregistrée.</p>'}
-
-        <h3 style="font-size:0.95rem; margin:14px 0 8px;">Historique détaillé (date & heure)</h3>
+        <h3 style="font-size:0.95rem; margin:14px 0 8px;">Historique détaillé</h3>
         ${sortedRecords.length ? sortedRecords.map(r => `
           <div class="item-row">
             <div>
@@ -979,7 +979,7 @@
             type: 'in',
             title: c.memberName,
             key: memberKey(c.memberName, c.phone),
-            sub: `${ev ? ev.title : 'Cotisation'} · ${formatDateTime(c.recordedAt)}`,
+            sub: `${ev ? ev.title : 'Opération'} · ${formatDateTime(c.recordedAt)}`,
             amount: Number(c.amount || 0),
             date: c.recordedAt
           };
@@ -998,12 +998,7 @@
 
       const card = document.getElementById('historyListCard');
       if (!historyItems.length) {
-        card.innerHTML = `
-          <div style="text-align:center; padding:24px 8px;">
-            <strong>Aucune opération</strong>
-            <p class="muted" style="margin-top:6px;">Les cotisations et dépenses validées apparaîtront ici dès leur enregistrement.</p>
-          </div>
-        `;
+        card.innerHTML = `<div style="text-align:center; padding:24px 8px;"><strong>Aucune opération</strong><p class="muted" style="margin-top:6px;">Les cotisations et dépenses validées apparaîtront ici dès leur enregistrement.</p></div>`;
         return;
       }
 
@@ -1015,9 +1010,7 @@
               : `<strong>${escapeHtml(item.title)}</strong>`}
             <div class="muted">${escapeHtml(item.sub)}</div>
           </div>
-          <span class="${item.type === 'in' ? 'amount-in' : 'amount-out'}">
-            ${item.type === 'in' ? '+' : '−'}${formatFcfa(item.amount)}
-          </span>
+          <span class="${item.type === 'in' ? 'amount-in' : 'amount-out'}">${item.type === 'in' ? '+' : '−'}${formatFcfa(item.amount)}</span>
         </div>
       `).join('');
     }
@@ -1026,24 +1019,17 @@
       const options = db.events.length
         ? db.events.map(e => `<option value="${e.id}">${escapeHtml(e.title)}</option>`).join('')
         : '<option value="">-- Créez d\'abord un événement --</option>';
-
       document.getElementById('contribEventSelect').innerHTML = options;
       document.getElementById('promiseEventSelect').innerHTML = options;
       document.getElementById('expenseEventSelect').innerHTML =
-        '<option value="">Général (aucun événement précis)</option>' +
-        db.events.map(e => `<option value="${e.id}">${escapeHtml(e.title)}</option>`).join('');
+        '<option value="">Général</option>' + db.events.map(e => `<option value="${e.id}">${escapeHtml(e.title)}</option>`).join('');
     }
 
     function renderMembers() {
       const q = (document.getElementById('memberSearchInput').value || '').trim().toLowerCase();
-      const members = aggregateMembers().filter(m =>
-        !q || m.name.toLowerCase().includes(q) || m.phone.toLowerCase().includes(q)
-      );
+      const members = aggregateMembers().filter(m => !q || m.name.toLowerCase().includes(q) || m.phone.toLowerCase().includes(q));
       const box = document.getElementById('membersListContainer');
-      if (!members.length) {
-        box.innerHTML = '<p class="muted">Aucun membre enregistré pour le moment.</p>';
-        return;
-      }
+      if (!members.length) { box.innerHTML = '<p class="muted">Aucun membre enregistré.</p>'; return; }
       box.innerHTML = members.map(m => `
         <div class="item-row">
           <div>
@@ -1067,10 +1053,7 @@
       const total = db.contributions.reduce((s, c) => s + Number(c.amount || 0), 0);
       document.getElementById('totalContribBadge').textContent = formatFcfa(total);
       const box = document.getElementById('contributionsListContainer');
-      if (!db.contributions.length) {
-        box.innerHTML = '<p class="muted">Aucune cotisation enregistrée.</p>';
-        return;
-      }
+      if (!db.contributions.length) { box.innerHTML = '<p class="muted">Aucune opération enregistrée.</p>'; return; }
       box.innerHTML = db.contributions.map(c => {
         const ev = db.events.find(e => e.id === c.eventId);
         return `
@@ -1095,10 +1078,7 @@
 
     function renderPromises() {
       const box = document.getElementById('promisesListContainer');
-      if (!db.promises.length) {
-        box.innerHTML = '<p class="muted">Aucune promesse enregistrée.</p>';
-        return;
-      }
+      if (!db.promises.length) { box.innerHTML = '<p class="muted">Aucune promesse enregistrée.</p>'; return; }
       box.innerHTML = db.promises.map(p => {
         const ev = db.events.find(e => e.id === p.eventId);
         return `
@@ -1123,10 +1103,7 @@
       const total = db.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
       document.getElementById('totalExpenseBadge').textContent = formatFcfa(total);
       const box = document.getElementById('expensesListContainer');
-      if (!db.expenses.length) {
-        box.innerHTML = '<p class="muted">Aucune dépense enregistrée.</p>';
-        return;
-      }
+      if (!db.expenses.length) { box.innerHTML = '<p class="muted">Aucune dépense enregistrée.</p>'; return; }
       box.innerHTML = db.expenses.map(ex => {
         const ev = db.events.find(e => e.id === ex.eventId);
         return `
@@ -1144,38 +1121,22 @@
       }).join('');
     }
 
-    // Événements avec classement et % de chaque cotisant
     function renderEvents() {
       const box = document.getElementById('eventsListContainer');
-      if (!db.events.length) {
-        box.innerHTML = '<p class="muted">Aucun événement créé pour le moment.</p>';
-        return;
-      }
+      if (!db.events.length) { box.innerHTML = '<p class="muted">Aucun événement créé.</p>'; return; }
 
       box.innerHTML = db.events.map(ev => {
         const evContribs = db.contributions.filter(c => c.eventId === ev.id);
         const totalEvent = evContribs.reduce((s, c) => s + Number(c.amount || 0), 0);
-
-        const byPersonMap = new Map();
+        const byPerson = new Map();
         evContribs.forEach(c => {
           const k = memberKey(c.memberName, c.phone);
-          if (!byPersonMap.has(k)) {
-            byPersonMap.set(k, {
-              key: k,
-              name: c.memberName,
-              phone: c.phone || '—',
-              amount: 0,
-              lastDate: c.recordedAt
-            });
-          }
-          const entry = byPersonMap.get(k);
+          if (!byPerson.has(k)) byPerson.set(k, { key: k, name: c.memberName, phone: c.phone || '—', amount: 0, lastDate: c.recordedAt });
+          const entry = byPerson.get(k);
           entry.amount += Number(c.amount || 0);
-          if (new Date(c.recordedAt) > new Date(entry.lastDate)) {
-            entry.lastDate = c.recordedAt;
-          }
+          if (new Date(c.recordedAt) > new Date(entry.lastDate)) entry.lastDate = c.recordedAt;
         });
-
-        const ranked = Array.from(byPersonMap.values()).sort((a, b) => b.amount - a.amount);
+        const ranked = Array.from(byPerson.values()).sort((a, b) => b.amount - a.amount);
 
         return `
           <div class="card" style="background:#FAF9F5;">
@@ -1192,21 +1153,18 @@
                 ` : ''}
               </div>
             </div>
-
-            ${ranked.length ? ranked.map((person, idx) => {
-              const pct = totalEvent > 0 ? ((person.amount / totalEvent) * 100) : 0;
+            ${ranked.length ? ranked.map((p, idx) => {
+              const pct = totalEvent > 0 ? ((p.amount / totalEvent) * 100) : 0;
               return `
                 <div class="item-row">
                   <div style="flex:1; min-width:200px;">
                     <strong>#${idx + 1} · </strong>
-                    <button class="link-name" onclick="showMemberDetail('${escapeHtml(person.key)}')">${escapeHtml(person.name)}</button>
-                    <div class="muted">Tél : ${escapeHtml(person.phone)} · ${formatDateTime(person.lastDate)}</div>
-                    <div class="progress-track">
-                      <div class="progress-fill" style="width:${Math.min(100, pct.toFixed(1))}%;"></div>
-                    </div>
+                    <button class="link-name" onclick="showMemberDetail('${escapeHtml(p.key)}')">${escapeHtml(p.name)}</button>
+                    <div class="muted">Tél : ${escapeHtml(p.phone)} · ${formatDateTime(p.lastDate)}</div>
+                    <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, pct.toFixed(1))}%;"></div></div>
                   </div>
                   <div style="text-align:right;">
-                    <div class="amount-in">${formatFcfa(person.amount)}</div>
+                    <div class="amount-in">${formatFcfa(p.amount)}</div>
                     <span class="pct-badge">${pct.toFixed(1)}%</span>
                   </div>
                 </div>
@@ -1219,35 +1177,41 @@
 
     function renderYears() {
       const yearsMap = new Map();
+      (db.years || []).forEach(yObj => {
+        const y = Number(yObj.year);
+        if (!yearsMap.has(y)) yearsMap.set(y, { in: 0, out: 0, note: yObj.note || '' });
+        else if (yObj.note) yearsMap.get(y).note = yObj.note;
+      });
       db.contributions.forEach(c => {
         const y = new Date(c.recordedAt || Date.now()).getFullYear();
-        if (!yearsMap.has(y)) yearsMap.set(y, { in: 0, out: 0 });
+        if (!yearsMap.has(y)) yearsMap.set(y, { in: 0, out: 0, note: '' });
         yearsMap.get(y).in += Number(c.amount || 0);
       });
       db.expenses.forEach(e => {
         const y = new Date(e.recordedAt || Date.now()).getFullYear();
-        if (!yearsMap.has(y)) yearsMap.set(y, { in: 0, out: 0 });
+        if (!yearsMap.has(y)) yearsMap.set(y, { in: 0, out: 0, note: '' });
         yearsMap.get(y).out += Number(e.amount || 0);
       });
+
       const box = document.getElementById('yearsListContainer');
-      if (!yearsMap.size) {
-        box.innerHTML = '<p class="muted">Aucune donnée annuelle disponible.</p>';
-        return;
-      }
+      if (!yearsMap.size) { box.innerHTML = '<p class="muted">Aucune année enregistrée.</p>'; return; }
       box.innerHTML = Array.from(yearsMap.entries())
         .sort((a, b) => b[0] - a[0])
         .map(([year, val]) => `
           <div class="item-row">
             <div>
               <strong>Année ${year}</strong>
-              <div class="muted">Cotisations : ${formatFcfa(val.in)} · Dépenses : ${formatFcfa(val.out)}</div>
+              <div class="muted">${escapeHtml(val.note ? val.note + ' · ' : '')}Cotisations : ${formatFcfa(val.in)} · Dépenses : ${formatFcfa(val.out)}</div>
             </div>
-            <span class="amount-in">${formatFcfa(val.in - val.out)}</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="amount-in">${formatFcfa(val.in - val.out)}</span>
+              ${isAdmin && (db.years || []).some(y => Number(y.year) === year) ? `<button class="btn btn-red btn-sm" onclick="removeYear(${year})">Supprimer</button>` : ''}
+            </div>
           </div>
         `).join('');
     }
 
-    // CRUD Membres (Admin uniquement)
+    // CRUD Membres
     document.getElementById('memberForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!requireAdmin()) return;
@@ -1260,16 +1224,11 @@
         db.members = db.members.filter(m => memberKey(m.name, m.phone) !== editKey);
         db.members.unshift({ name, phone });
         db.contributions.forEach(c => {
-          if (memberKey(c.memberName, c.phone) === editKey) {
-            c.memberName = name;
-            c.phone = phone;
-          }
+          if (memberKey(c.memberName, c.phone) === editKey) { c.memberName = name; c.phone = phone; }
         });
       } else {
-        const newK = memberKey(name, phone);
-        if (!db.members.some(m => memberKey(m.name, m.phone) === newK)) {
-          db.members.unshift({ name, phone });
-        }
+        const k = memberKey(name, phone);
+        if (!db.members.some(m => memberKey(m.name, m.phone) === k)) db.members.unshift({ name, phone });
       }
       resetMemberForm();
       await saveToDriveSilently();
@@ -1279,16 +1238,15 @@
       if (!requireAdmin()) return;
       const m = aggregateMembers().find(x => x.key === key);
       if (!m) return;
+      toggleFormCard('memberFormCard', 'memberNameInput');
       document.getElementById('memberEditKey').value = m.key;
       document.getElementById('memberNameInput').value = m.name;
       document.getElementById('memberPhoneInput').value = m.phone === '—' ? '' : m.phone;
-      document.getElementById('submitMemberBtn').textContent = 'Mettre à jour le membre';
-      document.getElementById('cancelMemberEditBtn').classList.remove('hidden');
+      document.getElementById('submitMemberBtn').textContent = 'Mettre à jour';
     };
 
     window.deleteMember = async function(key) {
-      if (!requireAdmin()) return;
-      if (!confirm('Supprimer ce membre et ses cotisations associées ?')) return;
+      if (!requireAdmin() || !confirm('Supprimer ce membre et ses opérations ?')) return;
       db.members = db.members.filter(m => memberKey(m.name, m.phone) !== key);
       db.contributions = db.contributions.filter(c => memberKey(c.memberName, c.phone) !== key);
       await saveToDriveSilently();
@@ -1297,12 +1255,11 @@
     function resetMemberForm() {
       document.getElementById('memberEditKey').value = '';
       document.getElementById('memberForm').reset();
-      document.getElementById('submitMemberBtn').textContent = 'Enregistrer le membre';
-      document.getElementById('cancelMemberEditBtn').classList.add('hidden');
+      document.getElementById('submitMemberBtn').textContent = 'Enregistrer';
+      closeFormCard('memberFormCard');
     }
-    document.getElementById('cancelMemberEditBtn').addEventListener('click', resetMemberForm);
 
-    // CRUD Événements (Admin uniquement)
+    // CRUD Événements
     document.getElementById('eventForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!requireAdmin()) return;
@@ -1315,12 +1272,7 @@
         const ev = db.events.find(x => x.id === editId);
         if (ev) { ev.title = title; ev.description = description; }
       } else {
-        db.events.unshift({
-          id: 'ev_' + Date.now(),
-          title,
-          description,
-          createdAt: new Date().toISOString()
-        });
+        db.events.unshift({ id: 'ev_' + Date.now(), title, description, createdAt: new Date().toISOString() });
       }
       resetEventForm();
       await saveToDriveSilently();
@@ -1330,32 +1282,28 @@
       if (!requireAdmin()) return;
       const ev = db.events.find(x => x.id === id);
       if (!ev) return;
+      toggleFormCard('eventFormCard', 'eventTitleInput');
       document.getElementById('eventEditId').value = ev.id;
       document.getElementById('eventTitleInput').value = ev.title;
       document.getElementById('eventDescInput').value = ev.description || '';
-      document.getElementById('eventFormHeading').textContent = 'Modifier l\'événement';
       document.getElementById('submitEventBtn').textContent = 'Mettre à jour';
-      document.getElementById('cancelEventEditBtn').classList.remove('hidden');
     };
 
     function resetEventForm() {
       document.getElementById('eventEditId').value = '';
       document.getElementById('eventForm').reset();
-      document.getElementById('eventFormHeading').textContent = 'Créer un événement';
-      document.getElementById('submitEventBtn').textContent = 'Créer l\'événement';
-      document.getElementById('cancelEventEditBtn').classList.add('hidden');
+      document.getElementById('submitEventBtn').textContent = 'Enregistrer';
+      closeFormCard('eventFormCard');
     }
-    document.getElementById('cancelEventEditBtn').addEventListener('click', resetEventForm);
 
     window.removeEvent = async function(id) {
-      if (!requireAdmin()) return;
-      if (!confirm('Supprimer cet événement et ses cotisations ?')) return;
+      if (!requireAdmin() || !confirm('Supprimer cet événement ?')) return;
       db.events = db.events.filter(x => x.id !== id);
       db.contributions = db.contributions.filter(c => c.eventId !== id);
       await saveToDriveSilently();
     };
 
-    // CRUD Cotisations (Admin uniquement)
+    // CRUD Cotisations / Opérations
     document.getElementById('contribForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!requireAdmin()) return;
@@ -1367,28 +1315,13 @@
       if (!eventId || !memberName || amount <= 0) return;
 
       const k = memberKey(memberName, phone);
-      if (!db.members.some(m => memberKey(m.name, m.phone) === k)) {
-        db.members.unshift({ name: memberName, phone });
-      }
+      if (!db.members.some(m => memberKey(m.name, m.phone) === k)) db.members.unshift({ name: memberName, phone });
 
       if (editId) {
         const c = db.contributions.find(x => x.id === editId);
-        if (c) {
-          c.eventId = eventId;
-          c.memberName = memberName;
-          c.phone = phone;
-          c.amount = amount;
-          c.recordedAt = new Date().toISOString();
-        }
+        if (c) { c.eventId = eventId; c.memberName = memberName; c.phone = phone; c.amount = amount; c.recordedAt = new Date().toISOString(); }
       } else {
-        db.contributions.unshift({
-          id: 'ct_' + Date.now(),
-          eventId,
-          memberName,
-          phone,
-          amount,
-          recordedAt: new Date().toISOString()
-        });
+        db.contributions.unshift({ id: 'ct_' + Date.now(), eventId, memberName, phone, amount, recordedAt: new Date().toISOString() });
       }
       resetContribForm();
       await saveToDriveSilently();
@@ -1398,34 +1331,30 @@
       if (!requireAdmin()) return;
       const c = db.contributions.find(x => x.id === id);
       if (!c) return;
+      toggleFormCard('contribFormCard', 'contribMemberName');
       document.getElementById('contribEditId').value = c.id;
       document.getElementById('contribEventSelect').value = c.eventId;
       document.getElementById('contribMemberName').value = c.memberName;
       document.getElementById('contribMemberPhone').value = c.phone || '';
       document.getElementById('contribAmountInput').value = c.amount;
-      document.getElementById('contribFormHeading').textContent = 'Modifier la cotisation';
       document.getElementById('submitContribBtn').textContent = 'Mettre à jour';
-      document.getElementById('cancelContribEditBtn').classList.remove('hidden');
     };
 
     function resetContribForm() {
       document.getElementById('contribEditId').value = '';
       document.getElementById('contribForm').reset();
       renderEventSelectors();
-      document.getElementById('contribFormHeading').textContent = 'Ajouter une cotisation';
-      document.getElementById('submitContribBtn').textContent = 'Enregistrer la cotisation';
-      document.getElementById('cancelContribEditBtn').classList.add('hidden');
+      document.getElementById('submitContribBtn').textContent = 'Enregistrer';
+      closeFormCard('contribFormCard');
     }
-    document.getElementById('cancelContribEditBtn').addEventListener('click', resetContribForm);
 
     window.removeContrib = async function(id) {
-      if (!requireAdmin()) return;
-      if (!confirm('Supprimer cette cotisation ?')) return;
+      if (!requireAdmin() || !confirm('Supprimer cette opération ?')) return;
       db.contributions = db.contributions.filter(x => x.id !== id);
       await saveToDriveSilently();
     };
 
-    // Promesses (Admin uniquement)
+    // CRUD Promesses
     document.getElementById('promiseForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!requireAdmin()) return;
@@ -1435,15 +1364,9 @@
       const amount = Number(document.getElementById('promiseAmount').value);
       if (!eventId || !memberName || amount <= 0) return;
 
-      db.promises.unshift({
-        id: 'pr_' + Date.now(),
-        eventId,
-        memberName,
-        phone,
-        amount,
-        recordedAt: new Date().toISOString()
-      });
+      db.promises.unshift({ id: 'pr_' + Date.now(), eventId, memberName, phone, amount, recordedAt: new Date().toISOString() });
       document.getElementById('promiseForm').reset();
+      closeFormCard('promiseFormCard');
       await saveToDriveSilently();
     });
 
@@ -1451,14 +1374,7 @@
       if (!requireAdmin()) return;
       const p = db.promises.find(x => x.id === id);
       if (!p) return;
-      db.contributions.unshift({
-        id: 'ct_' + Date.now(),
-        eventId: p.eventId,
-        memberName: p.memberName,
-        phone: p.phone,
-        amount: p.amount,
-        recordedAt: new Date().toISOString()
-      });
+      db.contributions.unshift({ id: 'ct_' + Date.now(), eventId: p.eventId, memberName: p.memberName, phone: p.phone, amount: p.amount, recordedAt: new Date().toISOString() });
       db.promises = db.promises.filter(x => x.id !== id);
       await saveToDriveSilently();
     };
@@ -1469,7 +1385,7 @@
       await saveToDriveSilently();
     };
 
-    // Dépenses (Admin uniquement)
+    // CRUD Dépenses
     document.getElementById('expenseForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!requireAdmin()) return;
@@ -1478,20 +1394,36 @@
       const amount = Number(document.getElementById('expenseAmount').value);
       if (!label || amount <= 0) return;
 
-      db.expenses.unshift({
-        id: 'ex_' + Date.now(),
-        label,
-        eventId,
-        amount,
-        recordedAt: new Date().toISOString()
-      });
+      db.expenses.unshift({ id: 'ex_' + Date.now(), label, eventId, amount, recordedAt: new Date().toISOString() });
       document.getElementById('expenseForm').reset();
+      closeFormCard('expenseFormCard');
       await saveToDriveSilently();
     });
 
     window.removeExpense = async function(id) {
-      if (!requireAdmin()) return;
+      if (!requireAdmin() || !confirm('Supprimer cette dépense ?')) return;
       db.expenses = db.expenses.filter(x => x.id !== id);
+      await saveToDriveSilently();
+    };
+
+    // CRUD Années
+    document.getElementById('yearForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!requireAdmin()) return;
+      const year = Number(document.getElementById('yearValueInput').value);
+      const note = document.getElementById('yearNoteInput').value.trim();
+      if (!year) return;
+
+      db.years = (db.years || []).filter(y => Number(y.year) !== year);
+      db.years.unshift({ year, note });
+      document.getElementById('yearForm').reset();
+      closeFormCard('yearFormCard');
+      await saveToDriveSilently();
+    });
+
+    window.removeYear = async function(year) {
+      if (!requireAdmin()) return;
+      db.years = (db.years || []).filter(y => Number(y.year) !== Number(year));
       await saveToDriveSilently();
     };
 
