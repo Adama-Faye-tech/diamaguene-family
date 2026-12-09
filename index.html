@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DIAMAGUENE FAMILY — Cotisations & Événements</title>
+  <meta name="color-scheme" content="light" />
+  <title>DIAMAGUENE FAMILY</title>
   <style>
     :root {
+      color-scheme: light;
       --bg: #F5F3EB;
       --surface: #FFFFFF;
       --forest: #123524;
+      --forest-active: #1D4D36;
       --blue: #0038D8;
       --black: #0A0A0A;
       --green: #16803C;
-      --red: #C81E1E;
+      --red: #DC2626;
       --text: #111827;
       --muted: #6B7280;
       --border: #E5E7EB;
@@ -20,115 +23,264 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.45;
       padding-bottom: 48px;
     }
-    header {
-      background: var(--forest);
-      color: #fff;
-      padding: 14px 18px;
+
+    /* Top Bar */
+    .topbar {
+      background-color: var(--bg);
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
       position: sticky;
       top: 0;
       z-index: 20;
     }
-    .brand { font-weight: 800; letter-spacing: 0.04em; font-size: 1rem; }
-    .brand span { display: block; font-size: 0.7rem; opacity: 0.8; font-weight: 500; }
-    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-weight: 600;
-      transition: opacity 0.15s ease, transform 0.1s ease;
-    }
-    button:hover { opacity: 0.92; }
-    button:active { transform: scale(0.99); }
-    .btn-light { background: rgba(255,255,255,0.14); color: #fff; }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-green { background: var(--green); color: #fff; }
-    .btn-red { background: var(--red); color: #fff; }
-    .btn-dark { background: var(--black); color: #fff; }
-    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
-    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
-
-    .container { max-width: 920px; margin: 18px auto; padding: 0 14px; }
-    .status-bar {
-      background: #fff;
+    .menu-trigger {
+      background: #FFFFFF;
       border: 1px solid var(--border);
+      color: var(--text);
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.84rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      cursor: pointer;
     }
-    .badge-admin {
+    .topbar-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      color: var(--text);
+    }
+    .admin-pill {
       background: #DCFCE7;
       color: #166534;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 700;
-    }
-    .badge-public {
-      background: #F3F4F6;
-      color: #374151;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
     }
 
-    .summary-card {
-      background: var(--blue);
-      color: #fff;
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 14px;
+    /* Drawer Menu (Vert Sapin fidèle à la capture) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 40;
+      display: none;
     }
-    .summary-label { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
-    .summary-amount { font-size: 2rem; font-weight: 800; margin-top: 6px; }
-    .summary-sub { font-size: 0.82rem; opacity: 0.85; margin-top: 6px; }
-
-    .family-card {
-      background: var(--black);
-      color: #fff;
-      border-radius: 18px;
-      padding: 18px;
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 82vw;
+      background-color: var(--forest);
+      color: #FFFFFF;
+      z-index: 50;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 28px;
+      padding: 0 8px;
+    }
+    .drawer-brand-main {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #FFFFFF;
+    }
+    .drawer-brand-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #D4AF37;
+      margin-top: 2px;
+    }
+    .drawer-close {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .nav-item {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.96rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
     }
-    .df-avatar {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: #fff; color: var(--black);
-      display: grid; place-items: center; font-weight: 800;
+    .nav-item:hover { background: rgba(255, 255, 255, 0.08); }
+    .nav-item.active {
+      background-color: var(--forest-active);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .nav-icon { width: 20px; text-align: center; font-size: 1rem; }
+
+    /* Container & Cards */
+    .container { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+    .hero-blue {
+      background-color: var(--blue);
+      color: #FFFFFF;
+      border-radius: 22px 22px 0 0;
+      padding: 24px 20px 28px;
+      text-align: center;
+    }
+    .hero-label {
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      font-weight: 600;
+    }
+    .hero-amount-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .hero-amount {
+      font-family: Georgia, serif;
+      font-size: 2.15rem;
+      font-weight: 800;
+    }
+    .eye-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: transparent;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
     }
 
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .tab-btn { background: #fff; color: var(--text); border: 1px solid var(--border); }
-    .tab-btn.active { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .hero-black {
+      background-color: var(--black);
+      color: #FFFFFF;
+      border-radius: 22px;
+      margin-top: -12px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    .df-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--black);
+      font-family: Georgia, serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+      user-select: none;
+      cursor: pointer;
+    }
+    .hero-family-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .action-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .pill-red, .pill-green {
+      padding: 13px 16px;
+      border-radius: 999px;
+      border: none;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .pill-red { background-color: var(--red); }
+    .pill-green { background-color: var(--green); }
+
+    .caption-center {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin: 14px 0 18px;
+    }
+
+    .history-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .history-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .btn-excel {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 16px;
       margin-bottom: 14px;
     }
@@ -141,18 +293,35 @@
       margin-bottom: 12px;
     }
     h2 { font-size: 1.05rem; font-weight: 700; }
-    .muted { color: var(--muted); font-size: 0.86rem; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
     label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: #374151; }
-    input, select, textarea {
+    input, select {
       width: 100%;
-      padding: 9px 11px;
+      padding: 10px 12px;
       border: 1px solid #D1D5DB;
       border-radius: 10px;
-      background: #fff;
+      background: #FFFFFF;
       color: var(--text);
+      font-size: 0.92rem;
     }
+
+    button { font-family: inherit; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--blue); color: #FFFFFF; }
+    .btn-green { background: var(--green); color: #FFFFFF; }
+    .btn-red { background: var(--red); color: #FFFFFF; }
+    .btn-dark { background: var(--black); color: #FFFFFF; }
+    .btn-outline { background: #FFFFFF; color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
 
     .item-row {
       border-top: 1px solid var(--border);
@@ -165,36 +334,36 @@
     }
     .item-row:first-child { border-top: none; padding-top: 4px; }
     .link-name {
+      background: none;
+      border: none;
       color: var(--blue);
       font-weight: 700;
+      font-size: 0.96rem;
       text-decoration: underline;
-      background: none;
+      cursor: pointer;
       padding: 0;
-      border-radius: 0;
       text-align: left;
     }
-    .amount-pill {
-      font-weight: 800;
-      color: var(--green);
-      white-space: nowrap;
-    }
+    .amount-in { font-weight: 800; color: var(--green); white-space: nowrap; }
+    .amount-out { font-weight: 800; color: var(--red); white-space: nowrap; }
     .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0;
-      background: rgba(0,0,0,0.5);
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 60;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #fff;
+      background: #FFFFFF;
       border-radius: 18px;
-      max-width: 560px;
+      max-width: 540px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
@@ -204,206 +373,351 @@
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      DIAMAGUENE FAMILY
-      <span>Suivi des événements & cotisations</span>
-    </div>
-    <div class="header-actions">
-      <button class="btn-light btn-sm" id="btnSyncNow" title="Synchroniser avec Google Drive">↻ Sync Drive</button>
-      <button class="btn-light btn-sm" id="btnAuthToggle">Connexion Admin</button>
-    </div>
-  </header>
 
-  <div class="container">
-    <div class="status-bar">
+  <!-- TOPBAR ÉPURÉE -->
+  <div class="topbar">
+    <button class="menu-trigger" id="openDrawerBtn" aria-label="Menu">☰</button>
+    <div class="topbar-title">DIAMAGUENE FAMILY</div>
+    <div style="min-width:42px; text-align:right;">
+      <span id="adminIndicator" class="admin-pill hidden">Admin</span>
+    </div>
+  </div>
+
+  <!-- MENU LATÉRAL VERT SAPIN -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="sideDrawer">
+    <div class="drawer-header">
       <div>
-        <span id="roleBadge" class="badge-public">Mode consultation</span>
-        <span id="syncStatus" class="muted" style="margin-left:8px;">Prêt</span>
+        <div class="drawer-brand-main">DIAMAGUENE</div>
+        <div class="drawer-brand-sub">FAMILY</div>
       </div>
-      <div class="muted" id="lastUpdated">Dernière mise à jour : —</div>
+      <button class="drawer-close" id="closeDrawerBtn">✕</button>
     </div>
 
-    <div class="summary-card">
-      <div class="summary-label">Total des cotisations enregistrées</div>
-      <div class="summary-amount" id="totalAmount">0 FCFA</div>
-      <div class="summary-sub" id="summaryCounts">0 événement · 0 cotisation</div>
-    </div>
+    <nav class="nav-list">
+      <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⊞</span> Tableau de bord</button>
+      <button class="nav-item" data-view="members"><span class="nav-icon">👥</span> Membres</button>
+      <button class="nav-item" data-view="contributions"><span class="nav-icon">💰</span> Cotisations</button>
+      <button class="nav-item" data-view="promises"><span class="nav-icon">🤝</span> Promesses</button>
+      <button class="nav-item" data-view="expenses"><span class="nav-icon">🧾</span> Dépenses</button>
+      <button class="nav-item" data-view="events"><span class="nav-icon">📅</span> Événements</button>
+      <button class="nav-item" data-view="years"><span class="nav-icon">🗓️</span> Années</button>
+    </nav>
 
-    <div class="family-card">
-      <div class="df-avatar">DF</div>
-      <div>
-        <div style="font-weight:800; font-size:1.05rem;">DIAMAGUENE FAMILY</div>
-        <div style="font-size:0.84rem; opacity:0.82;">Cliquez sur un événement ou sur un nom de cotisant pour voir le détail complet.</div>
-      </div>
+    <div id="drawerAdminFooter" class="hidden" style="border-top:1px solid rgba(255,255,255,0.15); padding-top:12px;">
+      <button class="nav-item" id="logoutBtn" style="color:#FCA5A5;"><span class="nav-icon">🚪</span> Déconnexion Admin</button>
     </div>
+  </aside>
 
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="events">Événements</button>
-      <button class="tab-btn" data-tab="members">Cotisants & Détails</button>
-      <button class="tab-btn admin-only hidden" data-tab="drive">Base Google Drive</button>
-    </div>
+  <main class="container">
 
-    <!-- ONGLET ÉVÉNEMENTS -->
-    <section id="tab-events">
-      <div class="card admin-only hidden" id="eventFormCard">
-        <div class="card-header">
-          <h2 id="eventFormTitle">Créer un événement</h2>
-          <button class="btn-outline btn-sm hidden" id="cancelEventEdit">Annuler modification</button>
+    <!-- VUE : TABLEAU DE BORD -->
+    <section id="view-dashboard">
+      <div class="hero-blue">
+        <div class="hero-label">SOLDE GLOBAL CUMULÉ</div>
+        <div class="hero-amount-row">
+          <div class="hero-amount" id="globalBalance">0 FCFA</div>
+          <button class="eye-btn" id="toggleBalanceBtn" title="Afficher/Masquer">👁</button>
         </div>
-        <form id="eventForm">
-          <input type="hidden" id="eventEditId" />
-          <div class="grid-2">
-            <div>
-              <label for="eventTitle">Nom de l'événement *</label>
-              <input type="text" id="eventTitle" required placeholder="Ex. Cérémonie / Entraide 2026" />
-            </div>
-            <div>
-              <label for="eventDesc">Description / précision</label>
-              <input type="text" id="eventDesc" placeholder="Optionnel" />
-            </div>
-          </div>
-          <div style="margin-top:12px;">
-            <button type="submit" class="btn-green" id="submitEventBtn">Enregistrer l'événement</button>
-          </div>
-        </form>
       </div>
 
-      <div class="card admin-only hidden" id="contribFormCard">
+      <div class="hero-black">
+        <div class="df-circle" id="secretAdminTrigger" title="DIAMAGUENE FAMILY">DF</div>
+        <div class="hero-family-name">DIAMAGUENE FAMILY</div>
+      </div>
+
+      <div class="action-pills">
+        <button class="pill-red" onclick="navigateTo('expenses')">↗ Dépenses</button>
+        <button class="pill-green" onclick="navigateTo('contributions')">↙ Cotisations</button>
+      </div>
+
+      <div class="caption-center">Toutes années · réceptions validées − dépenses validées</div>
+
+      <div class="history-bar">
+        <div class="history-title">HISTORIQUE</div>
+        <button class="btn-excel" id="exportExcelBtn">↓ Excel</button>
+      </div>
+
+      <div class="card" id="historyListCard"></div>
+    </section>
+
+    <!-- VUE : MEMBRES (FICHES DÉTAILLÉES) -->
+    <section id="view-members" class="hidden">
+      <div class="card">
         <div class="card-header">
-          <h2 id="contribFormTitle">Enregistrer une cotisation</h2>
-          <button class="btn-outline btn-sm hidden" id="cancelContribEdit">Annuler modification</button>
+          <h2>Membres & Cotisants</h2>
+          <input type="text" id="memberSearchInput" placeholder="Rechercher un nom ou téléphone..." style="max-width:250px;" />
+        </div>
+        <p class="muted" style="margin-bottom:10px;">Cliquez sur un membre pour voir ses coordonnées, ses versements (date/heure) et tous ses événements.</p>
+        <div id="membersListContainer"></div>
+      </div>
+    </section>
+
+    <!-- VUE : COTISATIONS -->
+    <section id="view-contributions" class="hidden">
+      <div class="card admin-only hidden">
+        <div class="card-header">
+          <h2 id="contribFormHeading">Ajouter une cotisation</h2>
+          <button class="btn btn-outline btn-sm hidden" id="cancelContribEditBtn">Annuler</button>
         </div>
         <form id="contribForm">
           <input type="hidden" id="contribEditId" />
           <div class="grid-2">
             <div>
-              <label for="contribEvent">Événement *</label>
-              <select id="contribEvent" required></select>
+              <label for="contribEventSelect">Événement *</label>
+              <select id="contribEventSelect" required></select>
             </div>
             <div>
-              <label for="contribName">Prénom et Nom *</label>
-              <input type="text" id="contribName" required placeholder="Ex. Moussa Diop" />
+              <label for="contribMemberName">Prénom et Nom *</label>
+              <input type="text" id="contribMemberName" required placeholder="Ex. Moussa Diop" />
             </div>
             <div>
-              <label for="contribPhone">Numéro de téléphone *</label>
-              <input type="tel" id="contribPhone" required placeholder="Ex. 77 000 00 00" />
+              <label for="contribMemberPhone">Numéro de téléphone *</label>
+              <input type="tel" id="contribMemberPhone" required placeholder="Ex. 77 000 00 00" />
             </div>
             <div>
-              <label for="contribAmount">Montant cotisé (FCFA) *</label>
-              <input type="number" id="contribAmount" min="1" step="1" required placeholder="Ex. 10000" />
+              <label for="contribAmountInput">Montant cotisé (FCFA) *</label>
+              <input type="number" id="contribAmountInput" min="1" step="1" required placeholder="Ex. 10000" />
             </div>
           </div>
           <div style="margin-top:12px;">
-            <button type="submit" class="btn-primary" id="submitContribBtn">Ajouter la cotisation</button>
+            <button type="submit" class="btn btn-green" id="submitContribBtn">Enregistrer la cotisation</button>
           </div>
         </form>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <h2>Événements et personnes ayant cotisé</h2>
-          <input type="text" id="searchInput" placeholder="Rechercher un événement ou une personne..." style="max-width:270px;" />
+          <h2>Toutes les cotisations</h2>
+          <span class="muted" id="totalContribBadge">0 FCFA</span>
         </div>
-        <div id="eventsList"></div>
+        <div id="contributionsListContainer"></div>
       </div>
     </section>
 
-    <!-- ONGLET COTISANTS & DÉTAILS -->
-    <section id="tab-members" class="hidden">
+    <!-- VUE : PROMESSES -->
+    <section id="view-promises" class="hidden">
+      <div class="card admin-only hidden">
+        <div class="card-header">
+          <h2>Enregistrer une promesse</h2>
+        </div>
+        <form id="promiseForm">
+          <div class="grid-2">
+            <div>
+              <label for="promiseEventSelect">Événement *</label>
+              <select id="promiseEventSelect" required></select>
+            </div>
+            <div>
+              <label for="promiseName">Prénom et Nom *</label>
+              <input type="text" id="promiseName" required placeholder="Ex. Fatou Ndiaye" />
+            </div>
+            <div>
+              <label for="promisePhone">Téléphone</label>
+              <input type="tel" id="promisePhone" placeholder="Ex. 78 000 00 00" />
+            </div>
+            <div>
+              <label for="promiseAmount">Montant promis (FCFA) *</label>
+              <input type="number" id="promiseAmount" min="1" step="1" required placeholder="Ex. 15000" />
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button type="submit" class="btn btn-primary">Ajouter la promesse</button>
+          </div>
+        </form>
+      </div>
+
       <div class="card">
         <div class="card-header">
-          <h2>Liste des personnes ayant cotisé</h2>
-          <span class="muted">Cliquez sur un nom pour voir coordonnées, historique et événements</span>
+          <h2>Promesses en attente</h2>
         </div>
-        <div id="membersList"></div>
+        <div id="promisesListContainer"></div>
       </div>
     </section>
 
-    <!-- ONGLET BASE GOOGLE DRIVE (ADMIN) -->
-    <section id="tab-drive" class="hidden admin-only">
-      <div class="card">
-        <h2>Connexion de la base de données Google Drive</h2>
-        <p class="muted" style="margin:6px 0 12px;">
-          Collez ici l'URL de votre Web App Google Apps Script. Chaque ajout, modification ou suppression par l'admin met à jour le fichier <code>diamaguene-family-db.json</code> sur votre Drive et reste visible lors des prochaines ouvertures.
-        </p>
-        <div class="grid-2">
-          <div>
-            <label for="driveScriptUrl">URL Web App Google Apps Script</label>
-            <input type="url" id="driveScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+    <!-- VUE : DÉPENSES -->
+    <section id="view-expenses" class="hidden">
+      <div class="card admin-only hidden">
+        <div class="card-header">
+          <h2>Enregistrer une dépense</h2>
+        </div>
+        <form id="expenseForm">
+          <div class="grid-2">
+            <div>
+              <label for="expenseLabel">Motif de la dépense *</label>
+              <input type="text" id="expenseLabel" required placeholder="Ex. Achat matériel / Organisation" />
+            </div>
+            <div>
+              <label for="expenseEventSelect">Événement associé</label>
+              <select id="expenseEventSelect"></select>
+            </div>
+            <div>
+              <label for="expenseAmount">Montant dépensé (FCFA) *</label>
+              <input type="number" id="expenseAmount" min="1" step="1" required placeholder="Ex. 25000" />
+            </div>
           </div>
+          <div style="margin-top:12px;">
+            <button type="submit" class="btn btn-red">Enregistrer la dépense</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Liste des dépenses</h2>
+          <span class="muted" id="totalExpenseBadge">0 FCFA</span>
         </div>
-        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn-primary" id="saveDriveUrlBtn">Enregistrer l'URL</button>
-          <button class="btn-outline" id="pullDriveBtn">Charger depuis Drive</button>
-          <button class="btn-green" id="pushDriveBtn">Envoyer vers Drive maintenant</button>
-        </div>
+        <div id="expensesListContainer"></div>
       </div>
     </section>
-  </div>
+
+    <!-- VUE : ÉVÉNEMENTS -->
+    <section id="view-events" class="hidden">
+      <div class="card admin-only hidden">
+        <div class="card-header">
+          <h2 id="eventFormHeading">Créer un événement</h2>
+          <button class="btn btn-outline btn-sm hidden" id="cancelEventEditBtn">Annuler</button>
+        </div>
+        <form id="eventForm">
+          <input type="hidden" id="eventEditId" />
+          <div class="grid-2">
+            <div>
+              <label for="eventTitleInput">Nom de l'événement *</label>
+              <input type="text" id="eventTitleInput" required placeholder="Ex. Cotisation Annuelle 2026" />
+            </div>
+            <div>
+              <label for="eventDescInput">Description</label>
+              <input type="text" id="eventDescInput" placeholder="Optionnel" />
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button type="submit" class="btn btn-green" id="submitEventBtn">Créer l'événement</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Événements & cotisants par événement</h2>
+        </div>
+        <div id="eventsListContainer"></div>
+      </div>
+    </section>
+
+    <!-- VUE : ANNÉES -->
+    <section id="view-years" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <h2>Bilan par année</h2>
+        </div>
+        <div id="yearsListContainer"></div>
+      </div>
+    </section>
+
+  </main>
 
   <!-- MODAL CONNEXION ADMIN -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal">
       <div class="card-header">
-        <h2>Connexion Administrateur</h2>
-        <button class="btn-outline btn-sm" data-close="authModal">Fermer</button>
+        <h2>Accès Administrateur</h2>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('authModal')">Fermer</button>
       </div>
       <form id="authForm">
-        <label for="adminPassword">Mot de passe administrateur</label>
-        <input type="password" id="adminPassword" required placeholder="Entrez le mot de passe" />
-        <p class="muted" id="authError" style="color:var(--red); margin-top:6px;"></p>
-        <div style="margin-top:14px; display:flex; gap:8px; justify-content:flex-end;">
-          <button type="button" class="btn-outline" data-close="authModal">Annuler</button>
-          <button type="submit" class="btn-dark">Se connecter</button>
+        <label for="adminPwdInput">Mot de passe</label>
+        <input type="password" id="adminPwdInput" required placeholder="••••••••••" />
+        <p class="muted" id="authErrorMsg" style="color:var(--red); margin-top:6px;"></p>
+        <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('authModal')">Annuler</button>
+          <button type="submit" class="btn btn-dark">Valider</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL FICHE DÉTAILLÉE D'UN MEMBRE -->
-  <div class="modal-backdrop" id="memberModal">
-    <div class="modal" id="memberModalBody"></div>
+  <!-- MODAL FICHE DÉTAILLÉE MEMBRE -->
+  <div class="modal-backdrop" id="memberDetailModal">
+    <div class="modal" id="memberDetailBody"></div>
   </div>
 
   <script>
+    // URL Google Apps Script pré-connectée automatiquement
+    const DRIVE_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz3N3B4gQEbPj1IYIsZVR5t-muUoXQxSXjiTBIYCUsNJqLWkhfn9YrVQy6bq2Z0dAnY/exec';
     const ADMIN_PASSWORD = 'Adama2003@@';
-    const STORAGE_DB_KEY = 'df_db_v1';
-    const STORAGE_DRIVE_URL_KEY = 'df_drive_script_url_v1';
+    const LOCAL_CACHE_KEY = 'df_family_cache_v2';
 
     let isAdmin = false;
-    let state = loadLocalDb();
+    let hideBalance = false;
+    let currentView = 'dashboard';
 
-    function loadLocalDb() {
+    let db = loadCache();
+
+    function loadCache() {
       try {
-        const raw = localStorage.getItem(STORAGE_DB_KEY);
-        if (!raw) return { events: [], contributions: [], updatedAt: null };
-        const parsed = JSON.parse(raw);
+        const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+        if (!raw) return { events: [], contributions: [], expenses: [], promises: [] };
+        const p = JSON.parse(raw);
         return {
-          events: Array.isArray(parsed.events) ? parsed.events : [],
-          contributions: Array.isArray(parsed.contributions) ? parsed.contributions : [],
-          updatedAt: parsed.updatedAt || null
+          events: Array.isArray(p.events) ? p.events : [],
+          contributions: Array.isArray(p.contributions) ? p.contributions : [],
+          expenses: Array.isArray(p.expenses) ? p.expenses : [],
+          promises: Array.isArray(p.promises) ? p.promises : []
         };
       } catch {
-        return { events: [], contributions: [], updatedAt: null };
+        return { events: [], contributions: [], expenses: [], promises: [] };
       }
     }
 
-    function saveLocalDb() {
-      state.updatedAt = new Date().toISOString();
-      localStorage.setItem(STORAGE_DB_KEY, JSON.stringify(state));
+    function saveCache() {
+      localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(db));
     }
 
-    function getDriveUrl() {
-      return (localStorage.getItem(STORAGE_DRIVE_URL_KEY) || '').trim();
+    // Synchronisation silencieuse en arrière-plan avec Google Drive
+    async function loadFromDriveSilently() {
+      try {
+        const res = await fetch(DRIVE_WEBAPP_URL, { method: 'GET' });
+        const json = await res.json();
+        if (json && json.ok && json.data) {
+          db = {
+            events: Array.isArray(json.data.events) ? json.data.events : [],
+            contributions: Array.isArray(json.data.contributions) ? json.data.contributions : [],
+            expenses: Array.isArray(json.data.expenses) ? json.data.expenses : [],
+            promises: Array.isArray(json.data.promises) ? json.data.promises : []
+          };
+          saveCache();
+          renderAll();
+        }
+      } catch (e) {
+        // Silencieux : garde le cache local si hors-ligne
+      }
     }
 
-    function formatFcfa(n) {
-      return Number(n || 0).toLocaleString('fr-FR') + ' FCFA';
+    async function saveToDriveSilently() {
+      saveCache();
+      renderAll();
+      if (!isAdmin) return;
+      try {
+        await fetch(DRIVE_WEBAPP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            password: ADMIN_PASSWORD,
+            events: db.events,
+            contributions: db.contributions,
+            expenses: db.expenses,
+            promises: db.promises
+          })
+        });
+      } catch (e) {
+        // Silencieux
+      }
+    }
+
+    function formatFcfa(val) {
+      return Number(val || 0).toLocaleString('fr-FR') + ' FCFA';
     }
 
     function formatDateTime(iso) {
-      if (!iso) return 'Date inconnue';
+      if (!iso) return '—';
       const d = new Date(iso);
       if (Number.isNaN(d.getTime())) return iso;
       return d.toLocaleString('fr-FR', {
@@ -415,377 +729,486 @@
       });
     }
 
-    function makeMemberKey(name, phone) {
-      const cleanName = (name || '').trim().toLowerCase().replace(/\s+/g, ' ');
-      const cleanPhone = (phone || '').trim().replace(/\s+/g, '');
-      return `${cleanName}__${cleanPhone}`;
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
     }
 
-    function setSyncMessage(msg, isError = false) {
-      const el = document.getElementById('syncStatus');
-      el.textContent = msg;
-      el.style.color = isError ? 'var(--red)' : 'var(--muted)';
+    function memberKey(name, phone) {
+      return `${(name || '').trim().toLowerCase().replace(/\s+/g, ' ')}__${(phone || '').trim().replace(/\s+/g, '')}`;
     }
 
-    async function pullFromDrive(silent = false) {
-      const url = getDriveUrl();
-      if (!url) {
-        if (!silent) setSyncMessage('Aucune URL Google Drive configurée (cache local actif).');
-        return;
-      }
-      try {
-        setSyncMessage('Chargement depuis Google Drive...');
-        const res = await fetch(url, { method: 'GET' });
-        const json = await res.json();
-        if (json.ok && json.data) {
-          state = {
-            events: Array.isArray(json.data.events) ? json.data.events : [],
-            contributions: Array.isArray(json.data.contributions) ? json.data.contributions : [],
-            updatedAt: json.data.updatedAt || new Date().toISOString()
-          };
-          localStorage.setItem(STORAGE_DB_KEY, JSON.stringify(state));
-          renderAll();
-          setSyncMessage('Synchronisé avec Google Drive.');
-        } else {
-          setSyncMessage('Erreur lecture Drive : ' + (json.error || 'réponse invalide'), true);
-        }
-      } catch (err) {
-        setSyncMessage('Impossible de lire Google Drive (vérifiez le déploiement Apps Script).', true);
-      }
+    // Navigation & Drawer
+    const drawer = document.getElementById('sideDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+
+    function openDrawer() {
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+    }
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
     }
 
-    async function pushToDrive() {
-      const url = getDriveUrl();
-      if (!url) {
-        setSyncMessage('Enregistré localement. Ajoutez l\'URL Apps Script dans "Base Google Drive" pour écrire sur Drive.');
-        return;
+    document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    window.navigateTo = function(viewName) {
+      currentView = viewName;
+      document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+      ['dashboard', 'members', 'contributions', 'promises', 'expenses', 'events', 'years'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== viewName);
+      });
+      closeDrawer();
+    };
+
+    document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => navigateTo(btn.dataset.view));
+    });
+
+    // Accès Admin discret : 5 clics rapides sur "DF" ou ?admin=1 dans l'URL
+    let dfTapCount = 0;
+    let dfTapTimer = null;
+    document.getElementById('secretAdminTrigger').addEventListener('click', () => {
+      if (isAdmin) return;
+      dfTapCount++;
+      clearTimeout(dfTapTimer);
+      dfTapTimer = setTimeout(() => { dfTapCount = 0; }, 1500);
+      if (dfTapCount >= 5) {
+        dfTapCount = 0;
+        openAuthModal();
       }
-      if (!isAdmin) return;
-      try {
-        setSyncMessage('Enregistrement sur Google Drive...');
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            password: ADMIN_PASSWORD,
-            events: state.events,
-            contributions: state.contributions
-          })
-        });
-        const json = await res.json();
-        if (json.ok) {
-          state.updatedAt = json.updatedAt || state.updatedAt;
-          localStorage.setItem(STORAGE_DB_KEY, JSON.stringify(state));
-          renderLastUpdated();
-          setSyncMessage('Sauvegardé sur Google Drive.');
-        } else {
-          setSyncMessage('Erreur écriture Drive : ' + (json.error || 'échec'), true);
-        }
-      } catch (err) {
-        setSyncMessage('Échec de l\'envoi vers Google Drive.', true);
-      }
+    });
+
+    function openAuthModal() {
+      document.getElementById('authErrorMsg').textContent = '';
+      document.getElementById('adminPwdInput').value = '';
+      document.getElementById('authModal').classList.add('open');
     }
 
-    async function persistChanges() {
-      saveLocalDb();
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.remove('open');
+    };
+
+    document.getElementById('authForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (document.getElementById('adminPwdInput').value === ADMIN_PASSWORD) {
+        isAdmin = true;
+        closeModal('authModal');
+        applyRoleUI();
+        renderAll();
+      } else {
+        document.getElementById('authErrorMsg').textContent = 'Mot de passe incorrect.';
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      isAdmin = false;
+      closeDrawer();
+      applyRoleUI();
       renderAll();
-      if (isAdmin) {
-        await pushToDrive();
-      }
-    }
+    });
 
-    function updateAdminUI() {
+    function applyRoleUI() {
       document.querySelectorAll('.admin-only').forEach(el => {
         el.classList.toggle('hidden', !isAdmin);
       });
-      const badge = document.getElementById('roleBadge');
-      const authBtn = document.getElementById('btnAuthToggle');
-      if (isAdmin) {
-        badge.textContent = 'Mode Admin actif';
-        badge.className = 'badge-admin';
-        authBtn.textContent = 'Déconnexion';
-      } else {
-        badge.textContent = 'Mode consultation';
-        badge.className = 'badge-public';
-        authBtn.textContent = 'Connexion Admin';
-        const activeTab = document.querySelector('.tab-btn.active');
-        if (activeTab && activeTab.dataset.tab === 'drive') {
-          switchTab('events');
-        }
-      }
+      document.getElementById('adminIndicator').classList.toggle('hidden', !isAdmin);
+      document.getElementById('drawerAdminFooter').classList.toggle('hidden', !isAdmin);
     }
 
-    function renderLastUpdated() {
-      const el = document.getElementById('lastUpdated');
-      el.textContent = 'Dernière mise à jour : ' + (state.updatedAt ? formatDateTime(state.updatedAt) : '—');
-    }
+    // Masquer / afficher le solde
+    document.getElementById('toggleBalanceBtn').addEventListener('click', () => {
+      hideBalance = !hideBalance;
+      renderDashboard();
+    });
 
-    function renderSummary() {
-      const total = state.contributions.reduce((acc, c) => acc + Number(c.amount || 0), 0);
-      document.getElementById('totalAmount').textContent = formatFcfa(total);
-      document.getElementById('summaryCounts').textContent =
-        `${state.events.length} événement${state.events.length > 1 ? 's' : ''} · ${state.contributions.length} cotisation${state.contributions.length > 1 ? 's' : ''}`;
-    }
-
-    function renderEventSelect() {
-      const select = document.getElementById('contribEvent');
-      const currentVal = select.value;
-      if (!state.events.length) {
-        select.innerHTML = '<option value="">-- Créez d\'abord un événement --</option>';
-        return;
-      }
-      select.innerHTML = state.events
-        .map(ev => `<option value="${ev.id}">${escapeHtml(ev.title)}</option>`)
-        .join('');
-      if (currentVal && state.events.some(e => e.id === currentVal)) {
-        select.value = currentVal;
-      }
-    }
-
-    function renderEventsList() {
-      const container = document.getElementById('eventsList');
-      const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-
-      const filteredEvents = state.events.filter(ev => {
-        if (!query) return true;
-        const matchEvent = (ev.title || '').toLowerCase().includes(query) ||
-                           (ev.description || '').toLowerCase().includes(query);
-        const matchContrib = state.contributions.some(c =>
-          c.eventId === ev.id &&
-          ((c.memberName || '').toLowerCase().includes(query) || (c.phone || '').toLowerCase().includes(query))
-        );
-        return matchEvent || matchContrib;
+    // Export Excel (CSV compatible Excel)
+    document.getElementById('exportExcelBtn').addEventListener('click', () => {
+      const rows = [['Type', 'Événement', 'Prénom & Nom', 'Téléphone', 'Montant (FCFA)', 'Date & Heure']];
+      db.contributions.forEach(c => {
+        const ev = db.events.find(e => e.id === c.eventId);
+        rows.push(['Cotisation', ev ? ev.title : '', c.memberName, c.phone || '', c.amount, formatDateTime(c.recordedAt)]);
       });
+      db.expenses.forEach(ex => {
+        const ev = db.events.find(e => e.id === ex.eventId);
+        rows.push(['Dépense', ev ? ev.title : '', ex.label, '', -Number(ex.amount || 0), formatDateTime(ex.recordedAt)]);
+      });
+      const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'diamaguene-family-bilan.csv';
+      a.click();
+    });
 
-      if (!filteredEvents.length) {
-        container.innerHTML = '<p class="muted">Aucun événement à afficher pour le moment.</p>';
-        return;
-      }
-
-      container.innerHTML = filteredEvents.map(ev => {
-        const evContribs = state.contributions
-          .filter(c => c.eventId === ev.id)
-          .filter(c => {
-            if (!query) return true;
-            const matchEvent = (ev.title || '').toLowerCase().includes(query);
-            if (matchEvent) return true;
-            return (c.memberName || '').toLowerCase().includes(query) || (c.phone || '').toLowerCase().includes(query);
-          });
-
-        const evTotal = evContribs.reduce((s, c) => s + Number(c.amount || 0), 0);
-
-        const contribsHtml = evContribs.length
-          ? evContribs.map(c => `
-              <div class="item-row">
-                <div>
-                  <button class="link-name" onclick="openMemberDetail('${escapeAttr(makeMemberKey(c.memberName, c.phone))}')">
-                    ${escapeHtml(c.memberName)}
-                  </button>
-                  <div class="muted">Tél : ${escapeHtml(c.phone || '—')} · ${formatDateTime(c.recordedAt)}</div>
-                </div>
-                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                  <span class="amount-pill">${formatFcfa(c.amount)}</span>
-                  ${isAdmin ? `
-                    <div class="row-actions">
-                      <button class="btn-outline btn-sm" onclick="startEditContrib('${c.id}')">Modifier</button>
-                      <button class="btn-red btn-sm" onclick="deleteContrib('${c.id}')">Supprimer</button>
-                    </div>
-                  ` : ''}
-                </div>
-              </div>
-            `).join('')
-          : '<p class="muted" style="margin-top:8px;">Aucune cotisation enregistrée pour cet événement.</p>';
-
-        return `
-          <div class="card" style="background:#FAF9F5; margin-bottom:12px;">
-            <div class="card-header">
-              <div>
-                <h2>${escapeHtml(ev.title)}</h2>
-                <div class="muted">${escapeHtml(ev.description || '')}${ev.description ? ' · ' : ''}Créé le ${formatDateTime(ev.createdAt)}</div>
-              </div>
-              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                <span class="amount-pill">${formatFcfa(evTotal)}</span>
-                ${isAdmin ? `
-                  <div class="row-actions">
-                    <button class="btn-outline btn-sm" onclick="startEditEvent('${ev.id}')">Modifier</button>
-                    <button class="btn-red btn-sm" onclick="deleteEvent('${ev.id}')">Supprimer</button>
-                  </div>
-                ` : ''}
-              </div>
-            </div>
-            <div>${contribsHtml}</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function buildMembersSummary() {
+    // Fiche détaillée d'un membre
+    function aggregateMembers() {
       const map = new Map();
-      for (const c of state.contributions) {
-        const key = makeMemberKey(c.memberName, c.phone);
+      db.contributions.forEach(c => {
+        const key = memberKey(c.memberName, c.phone);
         if (!map.has(key)) {
           map.set(key, {
             key,
-            memberName: c.memberName,
+            name: c.memberName,
             phone: c.phone || '—',
             total: 0,
-            items: []
+            records: []
           });
         }
-        const entry = map.get(key);
-        entry.total += Number(c.amount || 0);
-        const ev = state.events.find(e => e.id === c.eventId);
-        entry.items.push({
+        const m = map.get(key);
+        m.total += Number(c.amount || 0);
+        const ev = db.events.find(e => e.id === c.eventId);
+        m.records.push({
           ...c,
-          eventTitle: ev ? ev.title : 'Événement supprimé'
+          eventTitle: ev ? ev.title : 'Événement'
         });
-      }
+      });
       return Array.from(map.values()).sort((a, b) => b.total - a.total);
     }
 
-    function renderMembersList() {
-      const container = document.getElementById('membersList');
-      const members = buildMembersSummary();
-      if (!members.length) {
-        container.innerHTML = '<p class="muted">Aucun cotisant enregistré pour le moment.</p>';
+    window.showMemberDetail = function(key) {
+      const member = aggregateMembers().find(m => m.key === key);
+      const body = document.getElementById('memberDetailBody');
+      if (!member) return;
+
+      const sorted = [...member.records].sort((a, b) => new Date(b.recordedAt) - new Date(a.recordedAt));
+      body.innerHTML = `
+        <div class="card-header">
+          <div>
+            <h2>${escapeHtml(member.name)}</h2>
+            <div class="muted">Téléphone : ${escapeHtml(member.phone)}</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="closeModal('memberDetailModal')">Fermer</button>
+        </div>
+        <div class="card" style="background:#FAF9F5;">
+          <div class="muted">Total cotisé tous événements confondus</div>
+          <div class="amount-in" style="font-size:1.3rem;">${formatFcfa(member.total)}</div>
+        </div>
+        <h3 style="font-size:0.95rem; margin-bottom:8px;">Événements cotisés & historique</h3>
+        ${sorted.map(r => `
+          <div class="item-row">
+            <div>
+              <strong>${escapeHtml(r.eventTitle)}</strong>
+              <div class="muted">${formatDateTime(r.recordedAt)}</div>
+            </div>
+            <span class="amount-in">${formatFcfa(r.amount)}</span>
+          </div>
+        `).join('')}
+      `;
+      document.getElementById('memberDetailModal').classList.add('open');
+    };
+
+    // Renders
+    function renderDashboard() {
+      const totalIn = db.contributions.reduce((s, c) => s + Number(c.amount || 0), 0);
+      const totalOut = db.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const balance = totalIn - totalOut;
+      document.getElementById('globalBalance').textContent = hideBalance ? '•••••• FCFA' : formatFcfa(balance);
+
+      const historyItems = [
+        ...db.contributions.map(c => {
+          const ev = db.events.find(e => e.id === c.eventId);
+          return {
+            type: 'in',
+            title: c.memberName,
+            key: memberKey(c.memberName, c.phone),
+            sub: `${ev ? ev.title : 'Cotisation'} · ${formatDateTime(c.recordedAt)}`,
+            amount: Number(c.amount || 0),
+            date: c.recordedAt
+          };
+        }),
+        ...db.expenses.map(ex => {
+          const ev = db.events.find(e => e.id === ex.eventId);
+          return {
+            type: 'out',
+            title: ex.label,
+            sub: `${ev ? ev.title + ' · ' : ''}${formatDateTime(ex.recordedAt)}`,
+            amount: Number(ex.amount || 0),
+            date: ex.recordedAt
+          };
+        })
+      ].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      const card = document.getElementById('historyListCard');
+      if (!historyItems.length) {
+        card.innerHTML = `
+          <div style="text-align:center; padding:24px 8px;">
+            <strong>Aucune opération</strong>
+            <p class="muted" style="margin-top:6px;">Les cotisations et dépenses validées apparaîtront ici dès leur enregistrement.</p>
+          </div>
+        `;
         return;
       }
 
-      container.innerHTML = members.map(m => {
-        const uniqueEvents = [...new Set(m.items.map(i => i.eventTitle))];
+      card.innerHTML = historyItems.slice(0, 20).map(item => `
+        <div class="item-row">
+          <div>
+            ${item.type === 'in'
+              ? `<button class="link-name" onclick="showMemberDetail('${escapeHtml(item.key)}')">${escapeHtml(item.title)}</button>`
+              : `<strong>${escapeHtml(item.title)}</strong>`}
+            <div class="muted">${escapeHtml(item.sub)}</div>
+          </div>
+          <span class="${item.type === 'in' ? 'amount-in' : 'amount-out'}">
+            ${item.type === 'in' ? '+' : '−'}${formatFcfa(item.amount)}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function renderEventSelectors() {
+      const options = db.events.length
+        ? db.events.map(e => `<option value="${e.id}">${escapeHtml(e.title)}</option>`).join('')
+        : '<option value="">-- Créez d\'abord un événement --</option>';
+
+      document.getElementById('contribEventSelect').innerHTML = options;
+      document.getElementById('promiseEventSelect').innerHTML = options;
+      document.getElementById('expenseEventSelect').innerHTML =
+        '<option value="">Général (aucun événement précis)</option>' +
+        db.events.map(e => `<option value="${e.id}">${escapeHtml(e.title)}</option>`).join('');
+    }
+
+    function renderMembers() {
+      const q = (document.getElementById('memberSearchInput').value || '').trim().toLowerCase();
+      const members = aggregateMembers().filter(m =>
+        !q || m.name.toLowerCase().includes(q) || m.phone.toLowerCase().includes(q)
+      );
+      const box = document.getElementById('membersListContainer');
+      if (!members.length) {
+        box.innerHTML = '<p class="muted">Aucun membre enregistré pour le moment.</p>';
+        return;
+      }
+      box.innerHTML = members.map(m => `
+        <div class="item-row">
+          <div>
+            <button class="link-name" onclick="showMemberDetail('${escapeHtml(m.key)}')">${escapeHtml(m.name)}</button>
+            <div class="muted">Tél : ${escapeHtml(m.phone)} · ${m.records.length} cotisation(s)</div>
+          </div>
+          <span class="amount-in">${formatFcfa(m.total)}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderContributions() {
+      const total = db.contributions.reduce((s, c) => s + Number(c.amount || 0), 0);
+      document.getElementById('totalContribBadge').textContent = formatFcfa(total);
+      const box = document.getElementById('contributionsListContainer');
+      if (!db.contributions.length) {
+        box.innerHTML = '<p class="muted">Aucune cotisation enregistrée.</p>';
+        return;
+      }
+      box.innerHTML = db.contributions.map(c => {
+        const ev = db.events.find(e => e.id === c.eventId);
         return `
           <div class="item-row">
             <div>
-              <button class="link-name" onclick="openMemberDetail('${escapeAttr(m.key)}')">
-                ${escapeHtml(m.memberName)}
-              </button>
-              <div class="muted">Tél : ${escapeHtml(m.phone)} · ${m.items.length} versement(s)</div>
-              <div class="muted">Événements : ${uniqueEvents.map(escapeHtml).join(', ')}</div>
+              <button class="link-name" onclick="showMemberDetail('${escapeHtml(memberKey(c.memberName, c.phone))}')">${escapeHtml(c.memberName)}</button>
+              <div class="muted">${escapeHtml(ev ? ev.title : 'Événement')} · Tél : ${escapeHtml(c.phone || '—')} · ${formatDateTime(c.recordedAt)}</div>
             </div>
-            <span class="amount-pill">${formatFcfa(m.total)}</span>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="amount-in">${formatFcfa(c.amount)}</span>
+              ${isAdmin ? `
+                <div class="row-actions">
+                  <button class="btn btn-outline btn-sm" onclick="editContrib('${c.id}')">Modifier</button>
+                  <button class="btn btn-red btn-sm" onclick="removeContrib('${c.id}')">Supprimer</button>
+                </div>
+              ` : ''}
+            </div>
           </div>
         `;
       }).join('');
     }
 
-    window.openMemberDetail = function(memberKey) {
-      const members = buildMembersSummary();
-      const member = members.find(m => m.key === memberKey);
-      const modal = document.getElementById('memberModal');
-      const body = document.getElementById('memberModalBody');
-
-      if (!member) {
-        body.innerHTML = `<p>Membre introuvable.</p><button class="btn-outline btn-sm" onclick="closeMemberModal()">Fermer</button>`;
-        modal.classList.add('open');
+    function renderPromises() {
+      const box = document.getElementById('promisesListContainer');
+      if (!db.promises.length) {
+        box.innerHTML = '<p class="muted">Aucune promesse enregistrée.</p>';
         return;
       }
-
-      const sortedItems = [...member.items].sort((a, b) => new Date(b.recordedAt) - new Date(a.recordedAt));
-      body.innerHTML = `
-        <div class="card-header">
-          <div>
-            <h2>${escapeHtml(member.memberName)}</h2>
-            <div class="muted">Téléphone : ${escapeHtml(member.phone)}</div>
-          </div>
-          <button class="btn-outline btn-sm" onclick="closeMemberModal()">Fermer</button>
-        </div>
-        <div class="card" style="background:#FAF9F5; margin-bottom:12px;">
-          <div class="muted">Total cotisé</div>
-          <div class="amount-pill" style="font-size:1.3rem;">${formatFcfa(member.total)}</div>
-        </div>
-        <h3 style="font-size:0.95rem; margin-bottom:8px;">Historique des cotisations & événements</h3>
-        ${sortedItems.map(it => `
+      box.innerHTML = db.promises.map(p => {
+        const ev = db.events.find(e => e.id === p.eventId);
+        return `
           <div class="item-row">
             <div>
-              <strong>${escapeHtml(it.eventTitle)}</strong>
-              <div class="muted">Date & heure : ${formatDateTime(it.recordedAt)}</div>
+              <strong>${escapeHtml(p.memberName)}</strong>
+              <div class="muted">${escapeHtml(ev ? ev.title : 'Événement')} · Tél : ${escapeHtml(p.phone || '—')} · ${formatDateTime(p.recordedAt)}</div>
             </div>
-            <span class="amount-pill">${formatFcfa(it.amount)}</span>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span style="font-weight:700; color:var(--blue);">${formatFcfa(p.amount)}</span>
+              ${isAdmin ? `
+                <button class="btn btn-green btn-sm" onclick="validatePromise('${p.id}')">Encaisser</button>
+                <button class="btn btn-red btn-sm" onclick="removePromise('${p.id}')">Supprimer</button>
+              ` : ''}
+            </div>
           </div>
-        `).join('')}
-      `;
-      modal.classList.add('open');
-    };
+        `;
+      }).join('');
+    }
 
-    window.closeMemberModal = function() {
-      document.getElementById('memberModal').classList.remove('open');
-    };
+    function renderExpenses() {
+      const total = db.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+      document.getElementById('totalExpenseBadge').textContent = formatFcfa(total);
+      const box = document.getElementById('expensesListContainer');
+      if (!db.expenses.length) {
+        box.innerHTML = '<p class="muted">Aucune dépense enregistrée.</p>';
+        return;
+      }
+      box.innerHTML = db.expenses.map(ex => {
+        const ev = db.events.find(e => e.id === ex.eventId);
+        return `
+          <div class="item-row">
+            <div>
+              <strong>${escapeHtml(ex.label)}</strong>
+              <div class="muted">${ev ? escapeHtml(ev.title) + ' · ' : ''}${formatDateTime(ex.recordedAt)}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="amount-out">−${formatFcfa(ex.amount)}</span>
+              ${isAdmin ? `<button class="btn btn-red btn-sm" onclick="removeExpense('${ex.id}')">Supprimer</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
 
-    // CRUD Événements
+    function renderEvents() {
+      const box = document.getElementById('eventsListContainer');
+      if (!db.events.length) {
+        box.innerHTML = '<p class="muted">Aucun événement créé pour le moment.</p>';
+        return;
+      }
+      box.innerHTML = db.events.map(ev => {
+        const list = db.contributions.filter(c => c.eventId === ev.id);
+        const sum = list.reduce((s, c) => s + Number(c.amount || 0), 0);
+        return `
+          <div class="card" style="background:#FAF9F5;">
+            <div class="card-header">
+              <div>
+                <h2>${escapeHtml(ev.title)}</h2>
+                <div class="muted">${escapeHtml(ev.description || '')}${ev.description ? ' · ' : ''}${list.length} cotisant(s)</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="amount-in">${formatFcfa(sum)}</span>
+                ${isAdmin ? `
+                  <button class="btn btn-outline btn-sm" onclick="editEvent('${ev.id}')">Modifier</button>
+                  <button class="btn btn-red btn-sm" onclick="removeEvent('${ev.id}')">Supprimer</button>
+                ` : ''}
+              </div>
+            </div>
+            ${list.length ? list.map(c => `
+              <div class="item-row">
+                <div>
+                  <button class="link-name" onclick="showMemberDetail('${escapeHtml(memberKey(c.memberName, c.phone))}')">${escapeHtml(c.memberName)}</button>
+                  <div class="muted">Tél : ${escapeHtml(c.phone || '—')} · ${formatDateTime(c.recordedAt)}</div>
+                </div>
+                <span class="amount-in">${formatFcfa(c.amount)}</span>
+              </div>
+            `).join('') : '<p class="muted">Aucune cotisation pour cet événement.</p>'}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderYears() {
+      const yearsMap = new Map();
+      db.contributions.forEach(c => {
+        const y = new Date(c.recordedAt || Date.now()).getFullYear();
+        if (!yearsMap.has(y)) yearsMap.set(y, { in: 0, out: 0 });
+        yearsMap.get(y).in += Number(c.amount || 0);
+      });
+      db.expenses.forEach(e => {
+        const y = new Date(e.recordedAt || Date.now()).getFullYear();
+        if (!yearsMap.has(y)) yearsMap.set(y, { in: 0, out: 0 });
+        yearsMap.get(y).out += Number(e.amount || 0);
+      });
+      const box = document.getElementById('yearsListContainer');
+      if (!yearsMap.size) {
+        box.innerHTML = '<p class="muted">Aucune donnée annuelle disponible.</p>';
+        return;
+      }
+      box.innerHTML = Array.from(yearsMap.entries())
+        .sort((a, b) => b[0] - a[0])
+        .map(([year, val]) => `
+          <div class="item-row">
+            <div>
+              <strong>Année ${year}</strong>
+              <div class="muted">Cotisations : ${formatFcfa(val.in)} · Dépenses : ${formatFcfa(val.out)}</div>
+            </div>
+            <span class="amount-in">${formatFcfa(val.in - val.out)}</span>
+          </div>
+        `).join('');
+    }
+
+    // CRUD Handlers
     document.getElementById('eventForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!isAdmin) return;
       const editId = document.getElementById('eventEditId').value;
-      const title = document.getElementById('eventTitle').value.trim();
-      const description = document.getElementById('eventDesc').value.trim();
+      const title = document.getElementById('eventTitleInput').value.trim();
+      const description = document.getElementById('eventDescInput').value.trim();
       if (!title) return;
 
       if (editId) {
-        const ev = state.events.find(x => x.id === editId);
-        if (ev) {
-          ev.title = title;
-          ev.description = description;
-        }
+        const ev = db.events.find(x => x.id === editId);
+        if (ev) { ev.title = title; ev.description = description; }
       } else {
-        state.events.unshift({
-          id: 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        db.events.unshift({
+          id: 'ev_' + Date.now(),
           title,
           description,
           createdAt: new Date().toISOString()
         });
       }
-      resetEventForm();
-      await persistChanges();
-    });
-
-    window.startEditEvent = function(id) {
-      if (!isAdmin) return;
-      const ev = state.events.find(x => x.id === id);
-      if (!ev) return;
-      document.getElementById('eventEditId').value = ev.id;
-      document.getElementById('eventTitle').value = ev.title;
-      document.getElementById('eventDesc').value = ev.description || '';
-      document.getElementById('eventFormTitle').textContent = 'Modifier l\'événement';
-      document.getElementById('submitEventBtn').textContent = 'Mettre à jour';
-      document.getElementById('cancelEventEdit').classList.remove('hidden');
-      document.getElementById('eventTitle').focus();
-    };
-
-    window.deleteEvent = async function(id) {
-      if (!isAdmin) return;
-      if (!confirm('Supprimer cet événement et toutes les cotisations qui lui sont liées ?')) return;
-      state.events = state.events.filter(x => x.id !== id);
-      state.contributions = state.contributions.filter(c => c.eventId !== id);
-      await persistChanges();
-    };
-
-    function resetEventForm() {
       document.getElementById('eventEditId').value = '';
       document.getElementById('eventForm').reset();
-      document.getElementById('eventFormTitle').textContent = 'Créer un événement';
-      document.getElementById('submitEventBtn').textContent = 'Enregistrer l\'événement';
-      document.getElementById('cancelEventEdit').classList.add('hidden');
-    }
-    document.getElementById('cancelEventEdit').addEventListener('click', resetEventForm);
+      document.getElementById('eventFormHeading').textContent = 'Créer un événement';
+      document.getElementById('submitEventBtn').textContent = 'Créer l\'événement';
+      document.getElementById('cancelEventEditBtn').classList.add('hidden');
+      await saveToDriveSilently();
+    });
 
-    // CRUD Cotisations
+    window.editEvent = function(id) {
+      const ev = db.events.find(x => x.id === id);
+      if (!ev) return;
+      document.getElementById('eventEditId').value = ev.id;
+      document.getElementById('eventTitleInput').value = ev.title;
+      document.getElementById('eventDescInput').value = ev.description || '';
+      document.getElementById('eventFormHeading').textContent = 'Modifier l\'événement';
+      document.getElementById('submitEventBtn').textContent = 'Mettre à jour';
+      document.getElementById('cancelEventEditBtn').classList.remove('hidden');
+    };
+
+    document.getElementById('cancelEventEditBtn').addEventListener('click', () => {
+      document.getElementById('eventEditId').value = '';
+      document.getElementById('eventForm').reset();
+      document.getElementById('eventFormHeading').textContent = 'Créer un événement';
+      document.getElementById('submitEventBtn').textContent = 'Créer l\'événement';
+      document.getElementById('cancelEventEditBtn').classList.add('hidden');
+    });
+
+    window.removeEvent = async function(id) {
+      if (!isAdmin || !confirm('Supprimer cet événement ?')) return;
+      db.events = db.events.filter(x => x.id !== id);
+      db.contributions = db.contributions.filter(c => c.eventId !== id);
+      await saveToDriveSilently();
+    };
+
     document.getElementById('contribForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!isAdmin) return;
       const editId = document.getElementById('contribEditId').value;
-      const eventId = document.getElementById('contribEvent').value;
-      const memberName = document.getElementById('contribName').value.trim();
-      const phone = document.getElementById('contribPhone').value.trim();
-      const amount = Number(document.getElementById('contribAmount').value);
-
-      if (!eventId) {
-        alert('Veuillez sélectionner ou créer un événement.');
-        return;
-      }
-      if (!memberName || !amount || amount <= 0) return;
+      const eventId = document.getElementById('contribEventSelect').value;
+      const memberName = document.getElementById('contribMemberName').value.trim();
+      const phone = document.getElementById('contribMemberPhone').value.trim();
+      const amount = Number(document.getElementById('contribAmountInput').value);
+      if (!eventId || !memberName || amount <= 0) return;
 
       if (editId) {
-        const c = state.contributions.find(x => x.id === editId);
+        const c = db.contributions.find(x => x.id === editId);
         if (c) {
           c.eventId = eventId;
           c.memberName = memberName;
@@ -794,8 +1217,8 @@
           c.recordedAt = new Date().toISOString();
         }
       } else {
-        state.contributions.unshift({
-          id: 'ct_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        db.contributions.unshift({
+          id: 'ct_' + Date.now(),
           eventId,
           memberName,
           phone,
@@ -803,120 +1226,130 @@
           recordedAt: new Date().toISOString()
         });
       }
-      resetContribForm();
-      await persistChanges();
-    });
-
-    window.startEditContrib = function(id) {
-      if (!isAdmin) return;
-      const c = state.contributions.find(x => x.id === id);
-      if (!c) return;
-      document.getElementById('contribEditId').value = c.id;
-      document.getElementById('contribEvent').value = c.eventId;
-      document.getElementById('contribName').value = c.memberName;
-      document.getElementById('contribPhone').value = c.phone || '';
-      document.getElementById('contribAmount').value = c.amount;
-      document.getElementById('contribFormTitle').textContent = 'Modifier la cotisation';
-      document.getElementById('submitContribBtn').textContent = 'Enregistrer les modifications';
-      document.getElementById('cancelContribEdit').classList.remove('hidden');
-      document.getElementById('contribName').focus();
-    };
-
-    window.deleteContrib = async function(id) {
-      if (!isAdmin) return;
-      if (!confirm('Supprimer cette cotisation ?')) return;
-      state.contributions = state.contributions.filter(x => x.id !== id);
-      await persistChanges();
-    };
-
-    function resetContribForm() {
       document.getElementById('contribEditId').value = '';
       document.getElementById('contribForm').reset();
-      renderEventSelect();
-      document.getElementById('contribFormTitle').textContent = 'Enregistrer une cotisation';
-      document.getElementById('submitContribBtn').textContent = 'Ajouter la cotisation';
-      document.getElementById('cancelContribEdit').classList.add('hidden');
-    }
-    document.getElementById('cancelContribEdit').addEventListener('click', resetContribForm);
-
-    // Onglets & Auth
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === tabName);
-      });
-      document.getElementById('tab-events').classList.toggle('hidden', tabName !== 'events');
-      document.getElementById('tab-members').classList.toggle('hidden', tabName !== 'members');
-      document.getElementById('tab-drive').classList.toggle('hidden', tabName !== 'drive' || !isAdmin);
-    }
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      document.getElementById('contribFormHeading').textContent = 'Ajouter une cotisation';
+      document.getElementById('submitContribBtn').textContent = 'Enregistrer la cotisation';
+      document.getElementById('cancelContribEditBtn').classList.add('hidden');
+      await saveToDriveSilently();
     });
 
-    document.getElementById('btnAuthToggle').addEventListener('click', () => {
-      if (isAdmin) {
-        isAdmin = false;
-        updateAdminUI();
-        renderAll();
-      } else {
-        document.getElementById('authError').textContent = '';
-        document.getElementById('adminPassword').value = '';
-        document.getElementById('authModal').classList.add('open');
-      }
+    window.editContrib = function(id) {
+      const c = db.contributions.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('contribEditId').value = c.id;
+      document.getElementById('contribEventSelect').value = c.eventId;
+      document.getElementById('contribMemberName').value = c.memberName;
+      document.getElementById('contribMemberPhone').value = c.phone || '';
+      document.getElementById('contribAmountInput').value = c.amount;
+      document.getElementById('contribFormHeading').textContent = 'Modifier la cotisation';
+      document.getElementById('submitContribBtn').textContent = 'Mettre à jour';
+      document.getElementById('cancelContribEditBtn').classList.remove('hidden');
+    };
+
+    document.getElementById('cancelContribEditBtn').addEventListener('click', () => {
+      document.getElementById('contribEditId').value = '';
+      document.getElementById('contribForm').reset();
+      document.getElementById('contribFormHeading').textContent = 'Ajouter une cotisation';
+      document.getElementById('submitContribBtn').textContent = 'Enregistrer la cotisation';
+      document.getElementById('cancelContribEditBtn').classList.add('hidden');
     });
 
-    document.getElementById('authForm').addEventListener('submit', (e) => {
+    window.removeContrib = async function(id) {
+      if (!isAdmin || !confirm('Supprimer cette cotisation ?')) return;
+      db.contributions = db.contributions.filter(x => x.id !== id);
+      await saveToDriveSilently();
+    };
+
+    document.getElementById('promiseForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const pwd = document.getElementById('adminPassword').value;
-      if (pwd === ADMIN_PASSWORD) {
-        isAdmin = true;
-        document.getElementById('authModal').classList.remove('open');
-        updateAdminUI();
-        renderAll();
-      } else {
-        document.getElementById('authError').textContent = 'Mot de passe incorrect.';
-      }
-    });
+      if (!isAdmin) return;
+      const eventId = document.getElementById('promiseEventSelect').value;
+      const memberName = document.getElementById('promiseName').value.trim();
+      const phone = document.getElementById('promisePhone').value.trim();
+      const amount = Number(document.getElementById('promiseAmount').value);
+      if (!eventId || !memberName || amount <= 0) return;
 
-    document.querySelectorAll('[data-close]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.getElementById(btn.dataset.close).classList.remove('open');
+      db.promises.unshift({
+        id: 'pr_' + Date.now(),
+        eventId,
+        memberName,
+        phone,
+        amount,
+        recordedAt: new Date().toISOString()
       });
+      document.getElementById('promiseForm').reset();
+      await saveToDriveSilently();
     });
 
-    document.getElementById('searchInput').addEventListener('input', renderEventsList);
-    document.getElementById('btnSyncNow').addEventListener('click', () => pullFromDrive(false));
+    window.validatePromise = async function(id) {
+      if (!isAdmin) return;
+      const p = db.promises.find(x => x.id === id);
+      if (!p) return;
+      db.contributions.unshift({
+        id: 'ct_' + Date.now(),
+        eventId: p.eventId,
+        memberName: p.memberName,
+        phone: p.phone,
+        amount: p.amount,
+        recordedAt: new Date().toISOString()
+      });
+      db.promises = db.promises.filter(x => x.id !== id);
+      await saveToDriveSilently();
+    };
 
-    document.getElementById('driveScriptUrl').value = getDriveUrl();
-    document.getElementById('saveDriveUrlBtn').addEventListener('click', () => {
-      const val = document.getElementById('driveScriptUrl').value.trim();
-      localStorage.setItem(STORAGE_DRIVE_URL_KEY, val);
-      setSyncMessage(val ? 'URL Google Drive enregistrée.' : 'URL effacée.');
+    window.removePromise = async function(id) {
+      if (!isAdmin) return;
+      db.promises = db.promises.filter(x => x.id !== id);
+      await saveToDriveSilently();
+    };
+
+    document.getElementById('expenseForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const label = document.getElementById('expenseLabel').value.trim();
+      const eventId = document.getElementById('expenseEventSelect').value;
+      const amount = Number(document.getElementById('expenseAmount').value);
+      if (!label || amount <= 0) return;
+
+      db.expenses.unshift({
+        id: 'ex_' + Date.now(),
+        label,
+        eventId,
+        amount,
+        recordedAt: new Date().toISOString()
+      });
+      document.getElementById('expenseForm').reset();
+      await saveToDriveSilently();
     });
-    document.getElementById('pullDriveBtn').addEventListener('click', () => pullFromDrive(false));
-    document.getElementById('pushDriveBtn').addEventListener('click', pushToDrive);
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[s]));
-    }
+    window.removeExpense = async function(id) {
+      if (!isAdmin) return;
+      db.expenses = db.expenses.filter(x => x.id !== id);
+      await saveToDriveSilently();
+    };
 
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/`/g, '&#96;');
-    }
+    document.getElementById('memberSearchInput').addEventListener('input', renderMembers);
 
     function renderAll() {
-      renderLastUpdated();
-      renderSummary();
-      renderEventSelect();
-      renderEventsList();
-      renderMembersList();
+      renderDashboard();
+      renderEventSelectors();
+      renderMembers();
+      renderContributions();
+      renderPromises();
+      renderExpenses();
+      renderEvents();
+      renderYears();
     }
 
-    updateAdminUI();
+    // Initialisation
+    applyRoleUI();
     renderAll();
-    pullFromDrive(true);
+    loadFromDriveSilently();
+
+    if (new URLSearchParams(window.location.search).get('admin') === '1') {
+      openAuthModal();
+    }
   </script>
 </body>
 </html>
