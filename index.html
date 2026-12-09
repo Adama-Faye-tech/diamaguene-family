@@ -1,1452 +1,556 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light" />
-  <title>DIAMAGUENE FAMILY</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #F5F3EB;
-      --surface: #FFFFFF;
-      --forest: #123524;
-      --forest-active: #1D4D36;
-      --blue: #0038D8;
-      --black: #0A0A0A;
-      --green: #16803C;
-      --red: #DC2626;
-      --text: #111827;
-      --muted: #6B7280;
-      --border: #E5E7EB;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      padding-bottom: 48px;
-    }
-
-    .topbar {
-      background-color: var(--bg);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .menu-trigger {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-      cursor: pointer;
-    }
-    .topbar-title {
-      font-weight: 800;
-      font-size: 0.95rem;
-      letter-spacing: 0.05em;
-      color: var(--text);
-    }
-    .admin-pill {
-      background: #DCFCE7;
-      color: #166534;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 40;
-      display: none;
-    }
-    .drawer-backdrop.open { display: block; }
-    .drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 280px;
-      max-width: 82vw;
-      background-color: var(--forest);
-      color: #FFFFFF;
-      z-index: 50;
-      padding: 24px 16px;
-      display: flex;
-      flex-direction: column;
-      transform: translateX(-100%);
-      transition: transform 0.22s ease;
-    }
-    .drawer.open { transform: translateX(0); }
-    .drawer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 28px;
-      padding: 0 8px;
-    }
-    .drawer-brand-main {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      color: #FFFFFF;
-    }
-    .drawer-brand-sub {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: #D4AF37;
-      margin-top: 2px;
-    }
-    .drawer-close {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #FFFFFF;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: transparent;
-      border: none;
-      color: rgba(255, 255, 255, 0.85);
-      font-size: 0.96rem;
-      font-weight: 500;
-      text-align: left;
-      cursor: pointer;
-      width: 100%;
-    }
-    .nav-item:hover { background: rgba(255, 255, 255, 0.08); }
-    .nav-item.active {
-      background-color: var(--forest-active);
-      color: #FFFFFF;
-      font-weight: 700;
-    }
-    .nav-icon { width: 20px; text-align: center; font-size: 1rem; }
-
-    .container { max-width: 740px; margin: 0 auto; padding: 0 16px; }
-
-    .hero-blue {
-      background-color: var(--blue);
-      color: #FFFFFF;
-      border-radius: 22px 22px 0 0;
-      padding: 24px 20px 28px;
-      text-align: center;
-    }
-    .hero-label {
-      font-size: 0.76rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      opacity: 0.9;
-      font-weight: 600;
-    }
-    .hero-amount-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 8px;
-    }
-    .hero-amount {
-      font-family: Georgia, serif;
-      font-size: 2.15rem;
-      font-weight: 800;
-    }
-    .eye-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: transparent;
-      color: #FFFFFF;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-    }
-
-    .hero-black {
-      background-color: var(--black);
-      border-radius: 22px;
-      margin-top: -12px;
-      overflow: hidden;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-      cursor: pointer;
-    }
-    .banner-logo {
-      display: block;
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      user-select: none;
-    }
-
-    .action-pills {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 16px;
-    }
-    .pill-red, .pill-green {
-      padding: 13px 16px;
-      border-radius: 999px;
-      border: none;
-      color: #FFFFFF;
-      font-weight: 700;
-      font-size: 0.98rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .pill-red { background-color: var(--red); }
-    .pill-green { background-color: var(--green); }
-
-    .caption-center {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.8rem;
-      margin: 14px 0 18px;
-    }
-
-    .history-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      gap: 8px;
-    }
-    .history-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-    .btn-excel {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    h2 { font-size: 1.05rem; font-weight: 700; }
-    .muted { color: var(--muted); font-size: 0.85rem; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: #374151; }
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #D1D5DB;
-      border-radius: 10px;
-      background: #FFFFFF;
-      color: var(--text);
-      font-size: 0.92rem;
-    }
-
-    button { font-family: inherit; }
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .btn-primary { background: var(--blue); color: #FFFFFF; }
-    .btn-green { background: var(--green); color: #FFFFFF; }
-    .btn-red { background: var(--red); color: #FFFFFF; }
-    .btn-dark { background: var(--black); color: #FFFFFF; }
-    .btn-outline { background: #FFFFFF; color: var(--text); border: 1px solid var(--border); }
-    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
-
-    .item-row {
-      border-top: 1px solid var(--border);
-      padding: 12px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .item-row:first-child { border-top: none; padding-top: 4px; }
-    .link-name {
-      background: none;
-      border: none;
-      color: var(--blue);
-      font-weight: 700;
-      font-size: 0.96rem;
-      text-decoration: underline;
-      cursor: pointer;
-      padding: 0;
-      text-align: left;
-    }
-    .amount-in { font-weight: 800; color: var(--green); white-space: nowrap; }
-    .amount-out { font-weight: 800; color: var(--red); white-space: nowrap; }
-    .pct-badge {
-      background: #EEF2FF;
-      color: var(--blue);
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      background: #E5E7EB;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--blue);
-      border-radius: 999px;
-    }
-    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #FFFFFF;
-      border-radius: 18px;
-      max-width: 560px;
-      width: 100%;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 20px;
-    }
-    .hidden { display: none !important; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>DIAMAGUENE FAMILY</title>
+<style>
+:root{color-scheme:light;--bg:#F5F3EB;--forest:#123524;--forest-active:#1D4D36;--blue:#0038D8;--black:#0A0A0A;--green:#16803C;--red:#DC2626;--text:#111827;--muted:#6B7280;--border:#E5E7EB}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;padding-bottom:48px}
+button,input,select{font-family:inherit}
+.hidden{display:none!important}
+.topbar{background:var(--bg);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+.menu-trigger{background:#fff;border:1px solid var(--border);width:42px;height:42px;border-radius:12px;font-size:1.25rem;cursor:pointer}
+.topbar-title{font-weight:800;font-size:.95rem;letter-spacing:.05em}
+.admin-pill{background:#DCFCE7;color:#166534;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none}
+.drawer-backdrop.open{display:block}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:280px;max-width:82vw;background:var(--forest);color:#fff;z-index:50;padding:24px 16px;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .22s}
+.drawer.open{transform:none}
+.drawer-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;padding:0 8px}
+.brand{font-family:Georgia,serif;font-size:1.35rem;font-weight:700}
+.brand-sub{font-size:.78rem;font-weight:700;letter-spacing:.16em;color:#D4AF37}
+.drawer-close{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer}
+#nav{display:flex;flex-direction:column;gap:6px;flex:1}
+.nav-item{display:flex;gap:12px;padding:12px 14px;border-radius:12px;background:transparent;border:none;color:rgba(255,255,255,.85);font-size:.96rem;text-align:left;cursor:pointer;width:100%}
+.nav-item.active{background:var(--forest-active);color:#fff;font-weight:700}
+.container{max-width:740px;margin:0 auto;padding:0 16px}
+.hero-blue{background:var(--blue);color:#fff;border-radius:22px 22px 0 0;padding:24px 20px 28px;text-align:center}
+.hero-label{font-size:.76rem;letter-spacing:.12em;font-weight:600}
+.hero-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.hero-amount{font-family:Georgia,serif;font-size:2.15rem;font-weight:800}
+.eye-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
+.hero-black{background:var(--black);border-radius:22px;margin-top:-12px;overflow:hidden;cursor:pointer}
+.banner-logo{display:block;width:100%;height:180px;object-fit:cover;user-select:none}
+.action-pills{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.pill{padding:13px 16px;border-radius:999px;border:none;color:#fff;font-weight:700;cursor:pointer}
+.caption{text-align:center;color:var(--muted);font-size:.8rem;margin:14px 0 18px}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:14px}
+.soft{background:#FAF9F5}
+.card-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+h2{font-size:1.05rem}
+h3{font-size:.95rem;margin:12px 0 8px}
+.muted{color:var(--muted);font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+label{display:block;font-size:.8rem;font-weight:600;color:#374151}
+input,select{width:100%;margin-top:4px;padding:10px 12px;border:1px solid #D1D5DB;border-radius:10px;background:#fff;color:var(--text);font-size:.92rem}
+.btn{border:none;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:wait}
+.sm{padding:6px 10px;font-size:.8rem;border-radius:8px}
+.blue{background:var(--blue);color:#fff}
+.green{background:var(--green);color:#fff}
+.red{background:var(--red);color:#fff}
+.dark{background:var(--black);color:#fff}
+.outline{background:#fff;color:var(--text);border:1px solid var(--border)}
+.item-row{border-top:1px solid var(--border);padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.link{background:none;border:none;color:var(--blue);font-weight:700;font-size:.96rem;text-decoration:underline;cursor:pointer;text-align:left}
+.in{font-weight:800;color:var(--green);white-space:nowrap}
+.out{font-weight:800;color:var(--red);white-space:nowrap}
+.track{height:6px;background:var(--border);border-radius:999px;overflow:hidden;margin-top:6px}
+.fill{height:100%;background:var(--blue)}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+.modal-backdrop.open{display:flex}
+.modal{background:#fff;border-radius:18px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:20px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--black);color:#fff;padding:10px 16px;border-radius:12px;font-size:.88rem;z-index:70;max-width:90vw}
+</style>
 </head>
 <body>
-
-  <div class="topbar">
-    <button class="menu-trigger" id="openDrawerBtn" aria-label="Menu">☰</button>
-    <div class="topbar-title">DIAMAGUENE FAMILY</div>
-    <div style="min-width:42px; text-align:right;">
-      <span id="adminIndicator" class="admin-pill hidden">Admin</span>
-    </div>
+<div class="topbar">
+  <button class="menu-trigger" data-action="openDrawer" aria-label="Menu">☰</button>
+  <div class="topbar-title">DIAMAGUENE FAMILY</div>
+  <div style="min-width:42px"><span id="adminPill" class="admin-pill hidden">Admin</span></div>
+</div>
+<div class="drawer-backdrop" id="backdrop" data-action="closeDrawer"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <div><div class="brand">DIAMAGUENE</div><div class="brand-sub">FAMILY</div></div>
+    <button class="drawer-close" data-action="closeDrawer">✕</button>
   </div>
+  <nav id="nav"></nav>
+  <button class="nav-item hidden" id="logoutBtn" data-action="logout" style="color:#FCA5A5">🚪 Déconnexion Admin</button>
+</aside>
 
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="drawer" id="sideDrawer">
-    <div class="drawer-header">
-      <div>
-        <div class="drawer-brand-main">DIAMAGUENE</div>
-        <div class="drawer-brand-sub">FAMILY</div>
+<main class="container">
+  <section id="dashboard">
+    <div class="hero-blue">
+      <div class="hero-label">SOLDE GLOBAL CUMULÉ</div>
+      <div class="hero-row">
+        <div class="hero-amount" id="balance">0 FCFA</div>
+        <button class="eye-btn" data-action="toggleBalance" title="Afficher/Masquer">👁</button>
       </div>
-      <button class="drawer-close" id="closeDrawerBtn">✕</button>
     </div>
-
-    <nav class="nav-list">
-      <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⊞</span> Tableau de bord</button>
-      <button class="nav-item" data-view="members"><span class="nav-icon">👥</span> Membres</button>
-      <button class="nav-item" data-view="contributions"><span class="nav-icon">💰</span> Cotisations</button>
-      <button class="nav-item" data-view="promises"><span class="nav-icon">🤝</span> Promesses</button>
-      <button class="nav-item" data-view="expenses"><span class="nav-icon">🧾</span> Dépenses</button>
-      <button class="nav-item" data-view="events"><span class="nav-icon">📅</span> Événements</button>
-      <button class="nav-item" data-view="years"><span class="nav-icon">🗓️</span> Années</button>
-    </nav>
-
-    <div id="drawerAdminFooter" class="hidden" style="border-top:1px solid rgba(255,255,255,0.15); padding-top:12px;">
-      <button class="nav-item" id="logoutBtn" style="color:#FCA5A5;"><span class="nav-icon">🚪</span> Déconnexion Admin</button>
+    <div class="hero-black" data-action="secretTap"><img src="logo.png" alt="Logo DIAMAGUENE FAMILY" class="banner-logo"></div>
+    <div class="action-pills">
+      <button class="pill red" data-action="go" data-id="expenses">↗ Dépenses</button>
+      <button class="pill green" data-action="go" data-id="contributions">↙ Cotisations</button>
     </div>
-  </aside>
+    <div class="caption">Toutes années · réceptions validées − dépenses validées</div>
+    <div class="card-header">
+      <div class="muted">HISTORIQUE</div>
+      <button class="btn outline sm" data-action="exportCsv">↓ Excel</button>
+    </div>
+    <div class="card" id="history"></div>
+  </section>
 
-  <main class="container">
-
-    <!-- TABLEAU DE BORD -->
-    <section id="view-dashboard">
-      <div class="hero-blue">
-        <div class="hero-label">SOLDE GLOBAL CUMULÉ</div>
-        <div class="hero-amount-row">
-          <div class="hero-amount" id="globalBalance">0 FCFA</div>
-          <button class="eye-btn" id="toggleBalanceBtn" title="Afficher/Masquer">👁</button>
-        </div>
-      </div>
-
-      <div class="hero-black" id="secretAdminTrigger" title="DIAMAGUENE FAMILY">
-        <img src="logo.png" alt="Logo DIAMAGUENE FAMILY" class="banner-logo" />
-      </div>
-
-      <div class="action-pills">
-        <button class="pill-red" onclick="navigateTo('expenses')">↗ Dépenses</button>
-        <button class="pill-green" onclick="navigateTo('contributions')">↙ Cotisations</button>
-      </div>
-
-      <div class="caption-center">Toutes années · réceptions validées − dépenses validées</div>
-
-      <div class="history-bar">
-        <div class="history-title">HISTORIQUE</div>
-        <button class="btn-excel" id="exportExcelBtn">↓ Excel</button>
-      </div>
-
-      <div class="card" id="historyListCard"></div>
-    </section>
-
-    <!-- TABLE MEMBRES -->
-    <section id="view-members" class="hidden">
-      <div class="card">
-        <div class="card-header">
-          <h2>Membres</h2>
-          <button class="btn btn-green btn-sm admin-only hidden" id="btnNewMember" onclick="toggleFormCard('memberFormCard', 'memberNameInput')">+ Nouveau membre</button>
-        </div>
-
-        <div id="memberFormCard" class="hidden" style="margin-bottom:14px; padding:12px; background:#FAF9F5; border-radius:14px;">
-          <form id="memberForm">
-            <input type="hidden" id="memberEditKey" />
-            <div class="grid-2">
-              <div>
-                <label for="memberNameInput">Prénom et Nom *</label>
-                <input type="text" id="memberNameInput" required placeholder="Ex. Amadou Faye" />
-              </div>
-              <div>
-                <label for="memberPhoneInput">Numéro de téléphone *</label>
-                <input type="tel" id="memberPhoneInput" required placeholder="Ex. 77 123 45 67" />
-              </div>
-            </div>
-            <div style="margin-top:12px; display:flex; gap:8px;">
-              <button type="submit" class="btn btn-green btn-sm" id="submitMemberBtn">Enregistrer</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="resetMemberForm()">Annuler</button>
-            </div>
-          </form>
-        </div>
-
-        <input type="text" id="memberSearchInput" placeholder="Rechercher un membre..." style="margin-bottom:10px;" />
-        <div id="membersListContainer"></div>
-      </div>
-    </section>
-
-    <!-- TABLE COTISATIONS / OPÉRATIONS -->
-    <section id="view-contributions" class="hidden">
-      <div class="card">
-        <div class="card-header">
-          <h2>Cotisations & Opérations</h2>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span class="muted" id="totalContribBadge">0 FCFA</span>
-            <button class="btn btn-green btn-sm admin-only hidden" id="btnNewOperation" onclick="toggleFormCard('contribFormCard', 'contribMemberName')">+ Nouvelle opération</button>
-          </div>
-        </div>
-
-        <div id="contribFormCard" class="hidden" style="margin-bottom:14px; padding:12px; background:#FAF9F5; border-radius:14px;">
-          <form id="contribForm">
-            <input type="hidden" id="contribEditId" />
-            <div class="grid-2">
-              <div>
-                <label for="contribEventSelect">Événement *</label>
-                <select id="contribEventSelect" required></select>
-              </div>
-              <div>
-                <label for="contribMemberName">Prénom et Nom *</label>
-                <input type="text" id="contribMemberName" required placeholder="Ex. Moussa Diop" />
-              </div>
-              <div>
-                <label for="contribMemberPhone">Numéro de téléphone *</label>
-                <input type="tel" id="contribMemberPhone" required placeholder="Ex. 77 000 00 00" />
-              </div>
-              <div>
-                <label for="contribAmountInput">Montant (FCFA) *</label>
-                <input type="number" id="contribAmountInput" min="1" step="1" required placeholder="Ex. 10000" />
-              </div>
-            </div>
-            <div style="margin-top:12px; display:flex; gap:8px;">
-              <button type="submit" class="btn btn-green btn-sm" id="submitContribBtn">Enregistrer</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="resetContribForm()">Annuler</button>
-            </div>
-          </form>
-        </div>
-
-        <div id="contributionsListContainer"></div>
-      </div>
-    </section>
-
-    <!-- TABLE PROMESSES -->
-    <section id="view-promises" class="hidden">
-      <div class="card">
-        <div class="card-header">
-          <h2>Promesses</h2>
-          <button class="btn btn-primary btn-sm admin-only hidden" id="btnNewPromise" onclick="toggleFormCard('promiseFormCard', 'promiseName')">+ Nouvelle promesse</button>
-        </div>
-
-        <div id="promiseFormCard" class="hidden" style="margin-bottom:14px; padding:12px; background:#FAF9F5; border-radius:14px;">
-          <form id="promiseForm">
-            <div class="grid-2">
-              <div>
-                <label for="promiseEventSelect">Événement *</label>
-                <select id="promiseEventSelect" required></select>
-              </div>
-              <div>
-                <label for="promiseName">Prénom et Nom *</label>
-                <input type="text" id="promiseName" required placeholder="Ex. Fatou Ndiaye" />
-              </div>
-              <div>
-                <label for="promisePhone">Téléphone</label>
-                <input type="tel" id="promisePhone" placeholder="Ex. 78 000 00 00" />
-              </div>
-              <div>
-                <label for="promiseAmount">Montant promis (FCFA) *</label>
-                <input type="number" id="promiseAmount" min="1" step="1" required placeholder="Ex. 15000" />
-              </div>
-            </div>
-            <div style="margin-top:12px; display:flex; gap:8px;">
-              <button type="submit" class="btn btn-primary btn-sm">Enregistrer</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="closeFormCard('promiseFormCard')">Annuler</button>
-            </div>
-          </form>
-        </div>
-
-        <div id="promisesListContainer"></div>
-      </div>
-    </section>
-
-    <!-- TABLE DÉPENSES -->
-    <section id="view-expenses" class="hidden">
-      <div class="card">
-        <div class="card-header">
-          <h2>Dépenses</h2>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span class="muted" id="totalExpenseBadge">0 FCFA</span>
-            <button class="btn btn-red btn-sm admin-only hidden" id="btnNewExpense" onclick="toggleFormCard('expenseFormCard', 'expenseLabel')">+ Nouvelle dépense</button>
-          </div>
-        </div>
-
-        <div id="expenseFormCard" class="hidden" style="margin-bottom:14px; padding:12px; background:#FAF9F5; border-radius:14px;">
-          <form id="expenseForm">
-            <div class="grid-2">
-              <div>
-                <label for="expenseLabel">Motif de la dépense *</label>
-                <input type="text" id="expenseLabel" required placeholder="Ex. Achat matériel" />
-              </div>
-              <div>
-                <label for="expenseEventSelect">Événement associé</label>
-                <select id="expenseEventSelect"></select>
-              </div>
-              <div>
-                <label for="expenseAmount">Montant dépensé (FCFA) *</label>
-                <input type="number" id="expenseAmount" min="1" step="1" required placeholder="Ex. 25000" />
-              </div>
-            </div>
-            <div style="margin-top:12px; display:flex; gap:8px;">
-              <button type="submit" class="btn btn-red btn-sm">Enregistrer</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="closeFormCard('expenseFormCard')">Annuler</button>
-            </div>
-          </form>
-        </div>
-
-        <div id="expensesListContainer"></div>
-      </div>
-    </section>
-
-    <!-- TABLE ÉVÉNEMENTS -->
-    <section id="view-events" class="hidden">
-      <div class="card">
-        <div class="card-header">
-          <h2>Événements</h2>
-          <button class="btn btn-green btn-sm admin-only hidden" id="btnNewEvent" onclick="toggleFormCard('eventFormCard', 'eventTitleInput')">+ Nouvel événement</button>
-        </div>
-
-        <div id="eventFormCard" class="hidden" style="margin-bottom:14px; padding:12px; background:#FAF9F5; border-radius:14px;">
-          <form id="eventForm">
-            <input type="hidden" id="eventEditId" />
-            <div class="grid-2">
-              <div>
-                <label for="eventTitleInput">Nom de l'événement *</label>
-                <input type="text" id="eventTitleInput" required placeholder="Ex. Cotisation Annuelle 2026" />
-              </div>
-              <div>
-                <label for="eventDescInput">Description</label>
-                <input type="text" id="eventDescInput" placeholder="Optionnel" />
-              </div>
-            </div>
-            <div style="margin-top:12px; display:flex; gap:8px;">
-              <button type="submit" class="btn btn-green btn-sm" id="submitEventBtn">Enregistrer</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="resetEventForm()">Annuler</button>
-            </div>
-          </form>
-        </div>
-
-        <div id="eventsListContainer"></div>
-      </div>
-    </section>
-
-    <!-- TABLE ANNÉES -->
-    <section id="view-years" class="hidden">
-      <div class="card">
-        <div class="card-header">
-          <h2>Années</h2>
-          <button class="btn btn-dark btn-sm admin-only hidden" id="btnNewYear" onclick="toggleFormCard('yearFormCard', 'yearValueInput')">+ Nouvelle année</button>
-        </div>
-
-        <div id="yearFormCard" class="hidden" style="margin-bottom:14px; padding:12px; background:#FAF9F5; border-radius:14px;">
-          <form id="yearForm">
-            <div class="grid-2">
-              <div>
-                <label for="yearValueInput">Année *</label>
-                <input type="number" id="yearValueInput" min="2000" max="2100" required placeholder="Ex. 2026" />
-              </div>
-              <div>
-                <label for="yearNoteInput">Observation</label>
-                <input type="text" id="yearNoteInput" placeholder="Ex. Exercice familial" />
-              </div>
-            </div>
-            <div style="margin-top:12px; display:flex; gap:8px;">
-              <button type="submit" class="btn btn-dark btn-sm">Enregistrer</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="closeFormCard('yearFormCard')">Annuler</button>
-            </div>
-          </form>
-        </div>
-
-        <div id="yearsListContainer"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- MODAL CONNEXION ADMIN -->
-  <div class="modal-backdrop" id="authModal">
-    <div class="modal">
+  <section id="page" class="hidden">
+    <div class="card">
       <div class="card-header">
-        <h2>Connexion Administrateur</h2>
-        <button class="btn btn-outline btn-sm" onclick="closeModal('authModal')">Fermer</button>
+        <h2 id="pageTitle"></h2>
+        <div class="actions">
+          <span class="muted" id="pageTotal"></span>
+          <button class="btn sm" id="newBtn" data-action="create"></button>
+        </div>
       </div>
-      <form id="authForm">
-        <label for="adminPwdInput">Mot de passe</label>
-        <input type="password" id="adminPwdInput" required placeholder="Entrez le mot de passe" />
-        <p class="muted" id="authErrorMsg" style="color:var(--red); margin-top:6px;"></p>
-        <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('authModal')">Annuler</button>
-          <button type="submit" class="btn btn-dark">Se connecter</button>
-        </div>
-      </form>
+      <form id="entityForm" class="card soft hidden" autocomplete="off"></form>
+      <input id="search" placeholder="Rechercher..." style="margin-bottom:10px">
+      <div id="list"></div>
     </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="authModal">
+  <div class="modal">
+    <h2>Connexion Administrateur</h2>
+    <form id="authForm" style="margin-top:12px">
+      <label>Mot de passe<input type="password" id="password" required autocomplete="current-password"></label>
+      <p class="muted" id="authError" style="color:var(--red);margin-top:6px"></p>
+      <div class="actions" style="margin-top:14px;justify-content:flex-end">
+        <button type="button" class="btn outline" data-action="closeModal">Annuler</button>
+        <button type="submit" class="btn dark">Se connecter</button>
+      </div>
+    </form>
   </div>
+</div>
+<div class="modal-backdrop" id="detailModal"><div class="modal" id="detail"></div></div>
+<datalist id="memberNames"></datalist>
+<div class="toast hidden" id="toast"></div>
 
-  <!-- MODAL TABLEAU DE BORD INDIVIDUEL MEMBRE -->
-  <div class="modal-backdrop" id="memberDetailModal">
-    <div class="modal" id="memberDetailBody"></div>
-  </div>
+<script>
+const API_URL = 'COLLEZ_ICI_VOTRE_NOUVELLE_URL';
+const CACHE_KEY = 'df_family_cache_v5';
+const TOKEN_KEY = 'df_family_token';
+const TABLES = ['members', 'events', 'contributions', 'promises', 'expenses', 'years'];
 
-  <script>
-    const DRIVE_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz3N3B4gQEbPj1IYIsZVR5t-muUoXQxSXjiTBIYCUsNJqLWkhfn9YrVQy6bq2Z0dAnY/exec';
-    const ADMIN_PASSWORD = 'Adama2003@@';
-    const LOCAL_CACHE_KEY = 'df_family_cache_v4';
+const $ = id => document.getElementById(id);
+const store = {
+  get(area, key) { try { return window[area].getItem(key); } catch { return null; } },
+  set(area, key, value) { try { value === null ? window[area].removeItem(key) : window[area].setItem(key, value); } catch {} }
+};
+const text = v => String(v ?? '').trim().replace(/\s+/g, ' ');
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = v => Number(v || 0).toLocaleString('fr-FR') + ' FCFA';
+const date = v => { const d = new Date(v); return isNaN(d) ? '—' : d.toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }); };
+const uid = prefix => prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const sum = list => list.reduce((s, x) => s + Number(x.amount || 0), 0);
+const byDate = list => [...list].sort((a, b) => new Date(b.recordedAt) - new Date(a.recordedAt));
+const find = (table, id) => db[table].find(x => x.id === id);
+const memberOf = id => find('members', id) || { name: 'Membre supprimé', phone: '' };
+const eventTitle = id => find('events', id)?.title || 'Général';
+const normalize = data => Object.fromEntries(TABLES.map(t => [t, Array.isArray(data?.[t]) ? data[t] : []]));
 
-    let isAdmin = false;
-    let hideBalance = false;
-    let db = loadCache();
+let db = normalize(JSON.parse(store.get('localStorage', CACHE_KEY) || 'null'));
+let token = store.get('sessionStorage', TOKEN_KEY);
+let view = 'dashboard';
+let editing = null;
+let pending = null;
+let hideBalance = false;
+let busy = false;
+let taps = 0;
+let tapTimer;
+let toastTimer;
 
-    function requireAdmin() {
-      if (!isAdmin) {
-        openAuthModal();
-        return false;
-      }
-      return true;
-    }
+const eventField = { name: 'eventId', label: 'Événement *', type: 'select', required: true };
+const paymentFields = [
+  eventField,
+  { name: 'memberName', label: 'Prénom et Nom *', required: true, list: 'memberNames' },
+  { name: 'phone', label: 'Téléphone', type: 'tel' },
+  { name: 'amount', label: 'Montant (FCFA) *', type: 'number', required: true, min: 1 }
+];
 
-    function toggleFormCard(cardId, focusId) {
-      if (!requireAdmin()) return;
-      const card = document.getElementById(cardId);
-      card.classList.remove('hidden');
-      if (focusId) document.getElementById(focusId).focus();
-    }
+function findOrCreateMember(values, ops) {
+  const name = text(values.memberName);
+  const phone = text(values.phone);
+  const compact = v => text(v).replace(/\s/g, '');
+  const found = db.members.find(m => text(m.name).toLowerCase() === name.toLowerCase() && (!phone || compact(m.phone) === compact(phone)));
+  if (found) return found.id;
+  const item = { id: uid('mb'), name, phone };
+  ops.push({ type: 'put', table: 'members', item });
+  return item.id;
+}
 
-    function closeFormCard(cardId) {
-      document.getElementById(cardId).classList.add('hidden');
-    }
+function savePayment(table, prefix, values, current) {
+  const ops = [];
+  const memberId = findOrCreateMember(values, ops);
+  ops.push({ type: 'put', table, item: {
+    id: current?.id || uid(prefix), eventId: values.eventId, memberId,
+    amount: Number(values.amount), recordedAt: current?.recordedAt || new Date().toISOString()
+  } });
+  return ops;
+}
 
-    function loadCache() {
-      try {
-        const raw = localStorage.getItem(LOCAL_CACHE_KEY);
-        if (!raw) return { members: [], contributions: [], promises: [], expenses: [], events: [], years: [] };
-        const p = JSON.parse(raw);
-        return {
-          members: Array.isArray(p.members) ? p.members : [],
-          contributions: Array.isArray(p.contributions) ? p.contributions : [],
-          promises: Array.isArray(p.promises) ? p.promises : [],
-          expenses: Array.isArray(p.expenses) ? p.expenses : [],
-          events: Array.isArray(p.events) ? p.events : [],
-          years: Array.isArray(p.years) ? p.years : []
-        };
-      } catch {
-        return { members: [], contributions: [], promises: [], expenses: [], events: [], years: [] };
-      }
-    }
+const paymentValues = item => ({ ...item, memberName: memberOf(item.memberId).name, phone: memberOf(item.memberId).phone });
+const del = (table, id) => ({ type: 'del', table, id });
+const put = (table, item) => ({ type: 'put', table, item });
+const linked = (key, id, tables) => tables.flatMap(t => db[t].filter(x => x[key] === id).map(x => del(t, x.id)));
 
-    function saveCache() {
-      localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(db));
-    }
+const button = (action, id, label, style = 'outline') => `<button class="btn sm ${style}" data-action="${action}" data-id="${esc(id)}">${label}</button>`;
+const editButtons = id => button('edit', id, 'Modifier') + button('remove', id, 'Supprimer', 'red');
+const memberLink = id => `<button class="link" data-action="member" data-id="${esc(id)}">${esc(memberOf(id).name)}</button>`;
+const row = (title, sub, right) => `<div class="item-row"><div>${title}<div class="muted">${sub}</div></div><div class="actions">${right}</div></div>`;
 
-    async function loadFromDriveSilently() {
-      try {
-        const res = await fetch(DRIVE_WEBAPP_URL, { method: 'GET' });
-        const json = await res.json();
-        if (json && json.ok && json.data) {
-          db = {
-            members: Array.isArray(json.data.members) ? json.data.members : [],
-            contributions: Array.isArray(json.data.contributions) ? json.data.contributions : [],
-            promises: Array.isArray(json.data.promises) ? json.data.promises : [],
-            expenses: Array.isArray(json.data.expenses) ? json.data.expenses : [],
-            events: Array.isArray(json.data.events) ? json.data.events : [],
-            years: Array.isArray(json.data.years) ? json.data.years : []
-          };
-          saveCache();
-          renderAll();
-        }
-      } catch (e) {}
-    }
-
-    async function saveToDriveSilently() {
-      saveCache();
-      renderAll();
-      if (!isAdmin) return;
-      try {
-        await fetch(DRIVE_WEBAPP_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            password: ADMIN_PASSWORD,
-            members: db.members,
-            contributions: db.contributions,
-            promises: db.promises,
-            expenses: db.expenses,
-            events: db.events,
-            years: db.years
-          })
-        });
-      } catch (e) {}
-    }
-
-    function formatFcfa(val) {
-      return Number(val || 0).toLocaleString('fr-FR') + ' FCFA';
-    }
-
-    function formatDateTime(iso) {
-      if (!iso) return '—';
-      const d = new Date(iso);
-      if (Number.isNaN(d.getTime())) return iso;
-      return d.toLocaleString('fr-FR', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-      });
-    }
-
-    function escapeHtml(s) {
-      return String(s || '').replace(/[&<>"']/g, ch => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[ch]));
-    }
-
-    function memberKey(name, phone) {
-      return `${(name || '').trim().toLowerCase().replace(/\s+/g, ' ')}__${(phone || '').trim().replace(/\s+/g, '')}`;
-    }
-
-    const drawer = document.getElementById('sideDrawer');
-    const backdrop = document.getElementById('drawerBackdrop');
-
-    function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); }
-    function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
-
-    document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
-    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
-    backdrop.addEventListener('click', closeDrawer);
-
-    window.navigateTo = function(viewName) {
-      document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.view === viewName);
-      });
-      ['dashboard', 'members', 'contributions', 'promises', 'expenses', 'events', 'years'].forEach(v => {
-        document.getElementById('view-' + v).classList.toggle('hidden', v !== viewName);
-      });
-      closeDrawer();
-    };
-
-    document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
-      btn.addEventListener('click', () => navigateTo(btn.dataset.view));
-    });
-
-    let dfTapCount = 0;
-    let dfTapTimer = null;
-    document.getElementById('secretAdminTrigger').addEventListener('click', () => {
-      if (isAdmin) return;
-      dfTapCount++;
-      clearTimeout(dfTapTimer);
-      dfTapTimer = setTimeout(() => { dfTapCount = 0; }, 1500);
-      if (dfTapCount >= 5) {
-        dfTapCount = 0;
-        openAuthModal();
-      }
-    });
-
-    function openAuthModal() {
-      document.getElementById('authErrorMsg').textContent = '';
-      document.getElementById('adminPwdInput').value = '';
-      document.getElementById('authModal').classList.add('open');
-    }
-
-    window.closeModal = function(id) {
-      document.getElementById(id).classList.remove('open');
-    };
-
-    document.getElementById('authForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (document.getElementById('adminPwdInput').value === ADMIN_PASSWORD) {
-        isAdmin = true;
-        closeModal('authModal');
-        applyRoleUI();
-        renderAll();
-      } else {
-        document.getElementById('authErrorMsg').textContent = 'Mot de passe incorrect.';
-      }
-    });
-
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      isAdmin = false;
-      closeDrawer();
-      applyRoleUI();
-      renderAll();
-    });
-
-    function applyRoleUI() {
-      document.querySelectorAll('.admin-only').forEach(el => {
-        el.classList.toggle('hidden', !isAdmin);
-      });
-      document.getElementById('adminIndicator').classList.toggle('hidden', !isAdmin);
-      document.getElementById('drawerAdminFooter').classList.toggle('hidden', !isAdmin);
-      if (!isAdmin) {
-        ['memberFormCard', 'contribFormCard', 'promiseFormCard', 'expenseFormCard', 'eventFormCard', 'yearFormCard']
-          .forEach(closeFormCard);
-      }
-    }
-
-    document.getElementById('toggleBalanceBtn').addEventListener('click', () => {
-      hideBalance = !hideBalance;
-      renderDashboard();
-    });
-
-    document.getElementById('exportExcelBtn').addEventListener('click', () => {
-      const rows = [['Type', 'Événement', 'Prénom & Nom', 'Téléphone', 'Montant (FCFA)', 'Date & Heure']];
-      db.contributions.forEach(c => {
-        const ev = db.events.find(e => e.id === c.eventId);
-        rows.push(['Opération / Cotisation', ev ? ev.title : '', c.memberName, c.phone || '', c.amount, formatDateTime(c.recordedAt)]);
-      });
-      db.expenses.forEach(ex => {
-        const ev = db.events.find(e => e.id === ex.eventId);
-        rows.push(['Dépense', ev ? ev.title : '', ex.label, '', -Number(ex.amount || 0), formatDateTime(ex.recordedAt)]);
-      });
-      const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'diamaguene-family-bilan.csv';
-      a.click();
-    });
-
-    function aggregateMembers() {
-      const map = new Map();
-      (db.members || []).forEach(m => {
-        const key = memberKey(m.name, m.phone);
-        if (!map.has(key)) {
-          map.set(key, { key, name: m.name, phone: m.phone || '—', total: 0, records: [], byEvent: new Map() });
-        }
-      });
-      db.contributions.forEach(c => {
-        const key = memberKey(c.memberName, c.phone);
-        if (!map.has(key)) {
-          map.set(key, { key, name: c.memberName, phone: c.phone || '—', total: 0, records: [], byEvent: new Map() });
-        }
-        const m = map.get(key);
-        const amt = Number(c.amount || 0);
-        m.total += amt;
-        const ev = db.events.find(e => e.id === c.eventId);
-        const evTitle = ev ? ev.title : 'Événement';
-        m.records.push({ ...c, eventTitle: evTitle });
-        m.byEvent.set(evTitle, (m.byEvent.get(evTitle) || 0) + amt);
-      });
-      return Array.from(map.values()).sort((a, b) => b.total - a.total);
-    }
-
-    window.showMemberDetail = function(key) {
-      const member = aggregateMembers().find(m => m.key === key);
-      const body = document.getElementById('memberDetailBody');
-      if (!member) return;
-
-      const sortedRecords = [...member.records].sort((a, b) => new Date(b.recordedAt) - new Date(a.recordedAt));
-      const eventBreakdown = Array.from(member.byEvent.entries()).sort((a, b) => b[1] - a[1]);
-
-      body.innerHTML = `
-        <div class="card-header">
-          <div>
-            <h2>${escapeHtml(member.name)}</h2>
-            <div class="muted">Téléphone : ${escapeHtml(member.phone)}</div>
-          </div>
-          <button class="btn btn-outline btn-sm" onclick="closeModal('memberDetailModal')">Fermer</button>
-        </div>
-        <div class="card" style="background:#FAF9F5;">
-          <div class="muted">Total global cotisé</div>
-          <div class="amount-in" style="font-size:1.35rem;">${formatFcfa(member.total)}</div>
-        </div>
-        <h3 style="font-size:0.95rem; margin-bottom:8px;">Total cotisé par événement</h3>
-        ${eventBreakdown.length ? eventBreakdown.map(([evName, evSum]) => `
-          <div class="item-row">
-            <strong>${escapeHtml(evName)}</strong>
-            <span class="amount-in">${formatFcfa(evSum)}</span>
-          </div>
-        `).join('') : '<p class="muted" style="margin-bottom:10px;">Aucune cotisation enregistrée.</p>'}
-        <h3 style="font-size:0.95rem; margin:14px 0 8px;">Historique détaillé</h3>
-        ${sortedRecords.length ? sortedRecords.map(r => `
-          <div class="item-row">
-            <div>
-              <strong>${escapeHtml(r.eventTitle)}</strong>
-              <div class="muted">${formatDateTime(r.recordedAt)}</div>
-            </div>
-            <span class="amount-in">${formatFcfa(r.amount)}</span>
-          </div>
-        `).join('') : '<p class="muted">Aucun versement.</p>'}
-      `;
-      document.getElementById('memberDetailModal').classList.add('open');
-    };
-
-    function renderDashboard() {
-      const totalIn = db.contributions.reduce((s, c) => s + Number(c.amount || 0), 0);
-      const totalOut = db.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
-      document.getElementById('globalBalance').textContent = hideBalance ? '•••••• FCFA' : formatFcfa(totalIn - totalOut);
-
-      const historyItems = [
-        ...db.contributions.map(c => {
-          const ev = db.events.find(e => e.id === c.eventId);
-          return {
-            type: 'in',
-            title: c.memberName,
-            key: memberKey(c.memberName, c.phone),
-            sub: `${ev ? ev.title : 'Opération'} · ${formatDateTime(c.recordedAt)}`,
-            amount: Number(c.amount || 0),
-            date: c.recordedAt
-          };
-        }),
-        ...db.expenses.map(ex => {
-          const ev = db.events.find(e => e.id === ex.eventId);
-          return {
-            type: 'out',
-            title: ex.label,
-            sub: `${ev ? ev.title + ' · ' : ''}${formatDateTime(ex.recordedAt)}`,
-            amount: Number(ex.amount || 0),
-            date: ex.recordedAt
-          };
-        })
-      ].sort((a, b) => new Date(b.date) - new Date(a.date));
-
-      const card = document.getElementById('historyListCard');
-      if (!historyItems.length) {
-        card.innerHTML = `<div style="text-align:center; padding:24px 8px;"><strong>Aucune opération</strong><p class="muted" style="margin-top:6px;">Les cotisations et dépenses validées apparaîtront ici dès leur enregistrement.</p></div>`;
-        return;
-      }
-
-      card.innerHTML = historyItems.slice(0, 20).map(item => `
-        <div class="item-row">
-          <div>
-            ${item.type === 'in'
-              ? `<button class="link-name" onclick="showMemberDetail('${escapeHtml(item.key)}')">${escapeHtml(item.title)}</button>`
-              : `<strong>${escapeHtml(item.title)}</strong>`}
-            <div class="muted">${escapeHtml(item.sub)}</div>
-          </div>
-          <span class="${item.type === 'in' ? 'amount-in' : 'amount-out'}">${item.type === 'in' ? '+' : '−'}${formatFcfa(item.amount)}</span>
-        </div>
-      `).join('');
-    }
-
-    function renderEventSelectors() {
-      const options = db.events.length
-        ? db.events.map(e => `<option value="${e.id}">${escapeHtml(e.title)}</option>`).join('')
-        : '<option value="">-- Créez d\'abord un événement --</option>';
-      document.getElementById('contribEventSelect').innerHTML = options;
-      document.getElementById('promiseEventSelect').innerHTML = options;
-      document.getElementById('expenseEventSelect').innerHTML =
-        '<option value="">Général</option>' + db.events.map(e => `<option value="${e.id}">${escapeHtml(e.title)}</option>`).join('');
-    }
-
-    function renderMembers() {
-      const q = (document.getElementById('memberSearchInput').value || '').trim().toLowerCase();
-      const members = aggregateMembers().filter(m => !q || m.name.toLowerCase().includes(q) || m.phone.toLowerCase().includes(q));
-      const box = document.getElementById('membersListContainer');
-      if (!members.length) { box.innerHTML = '<p class="muted">Aucun membre enregistré.</p>'; return; }
-      box.innerHTML = members.map(m => `
-        <div class="item-row">
-          <div>
-            <button class="link-name" onclick="showMemberDetail('${escapeHtml(m.key)}')">${escapeHtml(m.name)}</button>
-            <div class="muted">Tél : ${escapeHtml(m.phone)} · ${m.byEvent.size} événement(s)</div>
-          </div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="amount-in">${formatFcfa(m.total)}</span>
-            ${isAdmin ? `
-              <div class="row-actions">
-                <button class="btn btn-outline btn-sm" onclick="startEditMember('${escapeHtml(m.key)}')">Modifier</button>
-                <button class="btn btn-red btn-sm" onclick="deleteMember('${escapeHtml(m.key)}')">Supprimer</button>
-              </div>
-            ` : ''}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderContributions() {
-      const total = db.contributions.reduce((s, c) => s + Number(c.amount || 0), 0);
-      document.getElementById('totalContribBadge').textContent = formatFcfa(total);
-      const box = document.getElementById('contributionsListContainer');
-      if (!db.contributions.length) { box.innerHTML = '<p class="muted">Aucune opération enregistrée.</p>'; return; }
-      box.innerHTML = db.contributions.map(c => {
-        const ev = db.events.find(e => e.id === c.eventId);
-        return `
-          <div class="item-row">
-            <div>
-              <button class="link-name" onclick="showMemberDetail('${escapeHtml(memberKey(c.memberName, c.phone))}')">${escapeHtml(c.memberName)}</button>
-              <div class="muted">${escapeHtml(ev ? ev.title : 'Événement')} · Tél : ${escapeHtml(c.phone || '—')} · ${formatDateTime(c.recordedAt)}</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span class="amount-in">${formatFcfa(c.amount)}</span>
-              ${isAdmin ? `
-                <div class="row-actions">
-                  <button class="btn btn-outline btn-sm" onclick="editContrib('${c.id}')">Modifier</button>
-                  <button class="btn btn-red btn-sm" onclick="removeContrib('${c.id}')">Supprimer</button>
-                </div>
-              ` : ''}
-            </div>
-          </div>
-        `;
+const VIEWS = {
+  members: {
+    title: 'Membres', icon: '👥', add: '+ Nouveau membre', color: 'green',
+    fields: [{ name: 'name', label: 'Prénom et Nom *', required: true }, { name: 'phone', label: 'Téléphone *', type: 'tel', required: true }],
+    items: () => [...db.members].sort((a, b) => text(a.name).localeCompare(text(b.name), 'fr')),
+    save: (v, cur) => [put('members', { id: cur?.id || uid('mb'), name: text(v.name), phone: text(v.phone) })],
+    remove: id => [...linked('memberId', id, ['contributions', 'promises']), del('members', id)],
+    row: m => row(memberLink(m.id), `Tél : ${esc(m.phone || '—')}`, `<span class="in">${money(sum(db.contributions.filter(c => c.memberId === m.id)))}</span>${editButtons(m.id)}`)
+  },
+  contributions: {
+    title: 'Cotisations', icon: '💰', add: '+ Nouvelle opération', color: 'green', fields: paymentFields,
+    items: () => byDate(db.contributions),
+    total: () => money(sum(db.contributions)),
+    values: paymentValues,
+    save: (v, cur) => savePayment('contributions', 'ct', v, cur),
+    remove: id => [del('contributions', id)],
+    row: c => row(memberLink(c.memberId), `${esc(eventTitle(c.eventId))} · ${date(c.recordedAt)}`, `<span class="in">${money(c.amount)}</span>${editButtons(c.id)}`)
+  },
+  promises: {
+    title: 'Promesses', icon: '🤝', add: '+ Nouvelle promesse', color: 'blue', fields: paymentFields,
+    items: () => byDate(db.promises),
+    total: () => money(sum(db.promises)),
+    values: paymentValues,
+    save: (v, cur) => savePayment('promises', 'pr', v, cur),
+    remove: id => [del('promises', id)],
+    row: p => row(memberLink(p.memberId), `${esc(eventTitle(p.eventId))} · ${date(p.recordedAt)}`, `<strong>${money(p.amount)}</strong>${button('cash', p.id, 'Encaisser', 'green')}${editButtons(p.id)}`)
+  },
+  expenses: {
+    title: 'Dépenses', icon: '🧾', add: '+ Nouvelle dépense', color: 'red',
+    fields: [
+      { name: 'label', label: 'Motif *', required: true },
+      { name: 'eventId', label: 'Événement associé', type: 'select' },
+      { name: 'amount', label: 'Montant (FCFA) *', type: 'number', required: true, min: 1 }
+    ],
+    items: () => byDate(db.expenses),
+    total: () => money(sum(db.expenses)),
+    save: (v, cur) => [put('expenses', { id: cur?.id || uid('ex'), eventId: v.eventId, label: text(v.label), amount: Number(v.amount), recordedAt: cur?.recordedAt || new Date().toISOString() })],
+    remove: id => [del('expenses', id)],
+    row: x => row(`<strong>${esc(x.label)}</strong>`, `${esc(eventTitle(x.eventId))} · ${date(x.recordedAt)}`, `<span class="out">−${money(x.amount)}</span>${editButtons(x.id)}`)
+  },
+  events: {
+    title: 'Événements', icon: '📅', add: '+ Nouvel événement', color: 'green',
+    fields: [{ name: 'title', label: "Nom de l'événement *", required: true }, { name: 'description', label: 'Description' }],
+    items: () => [...db.events].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)),
+    save: (v, cur) => [put('events', { id: cur?.id || uid('ev'), title: text(v.title), description: text(v.description), createdAt: cur?.createdAt || new Date().toISOString() })],
+    remove: id => [
+      ...linked('eventId', id, ['contributions', 'promises']),
+      ...db.expenses.filter(x => x.eventId === id).map(x => put('expenses', { ...x, eventId: '' })),
+      del('events', id)
+    ],
+    row: ev => {
+      const list = db.contributions.filter(c => c.eventId === ev.id);
+      const total = sum(list);
+      const totals = new Map();
+      list.forEach(c => totals.set(c.memberId, (totals.get(c.memberId) || 0) + Number(c.amount)));
+      const ranking = [...totals].sort((a, b) => b[1] - a[1]).map(([id, amount], i) => {
+        const pct = total ? (amount / total * 100).toFixed(1) : 0;
+        return `<div class="item-row"><div style="flex:1">#${i + 1} ${memberLink(id)}<div class="track"><div class="fill" style="width:${pct}%"></div></div></div><div><div class="in">${money(amount)}</div><div class="muted">${pct}%</div></div></div>`;
       }).join('');
+      return `<div class="card soft">${row(`<h2>${esc(ev.title)}</h2>`, `${esc(ev.description)} · ${totals.size} cotisant(s)`, `<span class="in">${money(total)}</span>${editButtons(ev.id)}`)}${ranking || '<p class="muted">Aucune cotisation.</p>'}</div>`;
     }
-
-    function renderPromises() {
-      const box = document.getElementById('promisesListContainer');
-      if (!db.promises.length) { box.innerHTML = '<p class="muted">Aucune promesse enregistrée.</p>'; return; }
-      box.innerHTML = db.promises.map(p => {
-        const ev = db.events.find(e => e.id === p.eventId);
-        return `
-          <div class="item-row">
-            <div>
-              <strong>${escapeHtml(p.memberName)}</strong>
-              <div class="muted">${escapeHtml(ev ? ev.title : 'Événement')} · Tél : ${escapeHtml(p.phone || '—')} · ${formatDateTime(p.recordedAt)}</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span style="font-weight:700; color:var(--blue);">${formatFcfa(p.amount)}</span>
-              ${isAdmin ? `
-                <button class="btn btn-green btn-sm" onclick="validatePromise('${p.id}')">Encaisser</button>
-                <button class="btn btn-red btn-sm" onclick="removePromise('${p.id}')">Supprimer</button>
-              ` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
+  },
+  years: {
+    title: 'Années', icon: '🗓️', add: '+ Nouvelle année', color: 'dark',
+    fields: [{ name: 'year', label: 'Année *', type: 'number', required: true, min: 2000, max: 2100 }, { name: 'note', label: 'Observation' }],
+    items: () => {
+      const years = new Set([...db.years.map(y => Number(y.year)), ...[...db.contributions, ...db.expenses].map(x => new Date(x.recordedAt).getFullYear())]);
+      return [...years].filter(Boolean).sort((a, b) => b - a).map(year => ({ id: 'yr_' + year, year, note: db.years.find(y => Number(y.year) === year)?.note || '' }));
+    },
+    save: (v, cur) => {
+      const id = 'yr_' + Number(v.year);
+      const ops = [put('years', { id, year: Number(v.year), note: text(v.note) })];
+      if (cur && cur.id !== id) ops.push(del('years', cur.id));
+      return ops;
+    },
+    remove: id => [del('years', id)],
+    find: id => VIEWS.years.items().find(y => y.id === id),
+    row: y => {
+      const inYear = list => sum(list.filter(x => new Date(x.recordedAt).getFullYear() === y.year));
+      const income = inYear(db.contributions);
+      const spent = inYear(db.expenses);
+      return row(`<strong>Année ${y.year}</strong>`, `${esc(y.note)} · Cotisations : ${money(income)} · Dépenses : ${money(spent)}`, `<span class="in">${money(income - spent)}</span>${editButtons(y.id)}`);
     }
+  }
+};
 
-    function renderExpenses() {
-      const total = db.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
-      document.getElementById('totalExpenseBadge').textContent = formatFcfa(total);
-      const box = document.getElementById('expensesListContainer');
-      if (!db.expenses.length) { box.innerHTML = '<p class="muted">Aucune dépense enregistrée.</p>'; return; }
-      box.innerHTML = db.expenses.map(ex => {
-        const ev = db.events.find(e => e.id === ex.eventId);
-        return `
-          <div class="item-row">
-            <div>
-              <strong>${escapeHtml(ex.label)}</strong>
-              <div class="muted">${ev ? escapeHtml(ev.title) + ' · ' : ''}${formatDateTime(ex.recordedAt)}</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span class="amount-out">−${formatFcfa(ex.amount)}</span>
-              ${isAdmin ? `<button class="btn btn-red btn-sm" onclick="removeExpense('${ex.id}')">Supprimer</button>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
+function toast(message) {
+  $('toast').textContent = message;
+  $('toast').classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.add('hidden'), 4000);
+}
+
+async function api(payload) {
+  const options = payload ? { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) } : {};
+  const response = await fetch(API_URL, options);
+  return response.json();
+}
+
+function setData(data) {
+  db = normalize(data);
+  store.set('localStorage', CACHE_KEY, JSON.stringify(db));
+  render();
+}
+
+async function refresh() {
+  try {
+    const result = await api();
+    if (!result.ok) throw new Error();
+    if (!busy) setData(result.data);
+  } catch {
+    toast('Impossible de charger les données. Affichage de la dernière copie.');
+  }
+}
+
+async function commit(ops) {
+  if (busy) { toast('Enregistrement en cours...'); return false; }
+  busy = true;
+  document.body.style.cursor = 'wait';
+  $('entityForm').querySelectorAll('button').forEach(b => b.disabled = true);
+  try {
+    const result = await api({ action: 'apply', token, ops });
+    if (result.error === 'AUTH') {
+      setToken(null);
+      openAuth();
+      return false;
     }
+    if (!result.ok) throw new Error(result.error);
+    setData(result.data);
+    toast('Enregistré ✔');
+    return true;
+  } catch {
+    toast('Échec : rien n’a été confirmé. Vérifiez la connexion et réessayez.');
+    return false;
+  } finally {
+    busy = false;
+    document.body.style.cursor = '';
+    $('entityForm').querySelectorAll('button').forEach(b => b.disabled = false);
+  }
+}
 
-    function renderEvents() {
-      const box = document.getElementById('eventsListContainer');
-      if (!db.events.length) { box.innerHTML = '<p class="muted">Aucun événement créé.</p>'; return; }
+function setToken(value) {
+  token = value;
+  store.set('sessionStorage', TOKEN_KEY, value);
+  render();
+}
 
-      box.innerHTML = db.events.map(ev => {
-        const evContribs = db.contributions.filter(c => c.eventId === ev.id);
-        const totalEvent = evContribs.reduce((s, c) => s + Number(c.amount || 0), 0);
-        const byPerson = new Map();
-        evContribs.forEach(c => {
-          const k = memberKey(c.memberName, c.phone);
-          if (!byPerson.has(k)) byPerson.set(k, { key: k, name: c.memberName, phone: c.phone || '—', amount: 0, lastDate: c.recordedAt });
-          const entry = byPerson.get(k);
-          entry.amount += Number(c.amount || 0);
-          if (new Date(c.recordedAt) > new Date(entry.lastDate)) entry.lastDate = c.recordedAt;
-        });
-        const ranked = Array.from(byPerson.values()).sort((a, b) => b.amount - a.amount);
+function openAuth(next) {
+  pending = next || null;
+  $('authForm').reset();
+  $('authError').textContent = '';
+  $('authModal').classList.add('open');
+  $('password').focus();
+}
 
-        return `
-          <div class="card" style="background:#FAF9F5;">
-            <div class="card-header">
-              <div>
-                <h2>${escapeHtml(ev.title)}</h2>
-                <div class="muted">${escapeHtml(ev.description || '')}${ev.description ? ' · ' : ''}${ranked.length} cotisant(s)</div>
-              </div>
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <span class="amount-in">${formatFcfa(totalEvent)}</span>
-                ${isAdmin ? `
-                  <button class="btn btn-outline btn-sm" onclick="editEvent('${ev.id}')">Modifier</button>
-                  <button class="btn btn-red btn-sm" onclick="removeEvent('${ev.id}')">Supprimer</button>
-                ` : ''}
-              </div>
-            </div>
-            ${ranked.length ? ranked.map((p, idx) => {
-              const pct = totalEvent > 0 ? ((p.amount / totalEvent) * 100) : 0;
-              return `
-                <div class="item-row">
-                  <div style="flex:1; min-width:200px;">
-                    <strong>#${idx + 1} · </strong>
-                    <button class="link-name" onclick="showMemberDetail('${escapeHtml(p.key)}')">${escapeHtml(p.name)}</button>
-                    <div class="muted">Tél : ${escapeHtml(p.phone)} · ${formatDateTime(p.lastDate)}</div>
-                    <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, pct.toFixed(1))}%;"></div></div>
-                  </div>
-                  <div style="text-align:right;">
-                    <div class="amount-in">${formatFcfa(p.amount)}</div>
-                    <span class="pct-badge">${pct.toFixed(1)}%</span>
-                  </div>
-                </div>
-              `;
-            }).join('') : '<p class="muted">Aucune cotisation pour cet événement.</p>'}
-          </div>
-        `;
-      }).join('');
+function closeModals() {
+  document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+}
+
+function withAdmin(action) {
+  token ? action() : openAuth(action);
+}
+
+function fieldHtml(f, value) {
+  if (f.type === 'select') {
+    const empty = f.required ? (db.events.length ? '' : "Créez d'abord un événement") : 'Général';
+    const options = (empty || !f.required ? `<option value="">${esc(empty)}</option>` : '') +
+      db.events.map(e => `<option value="${esc(e.id)}" ${e.id === value ? 'selected' : ''}>${esc(e.title)}</option>`).join('');
+    return `<label>${f.label}<select name="${f.name}" ${f.required ? 'required' : ''}>${options}</select></label>`;
+  }
+  const attrs = ['required', 'min', 'max', 'list'].filter(a => f[a] !== undefined).map(a => a === 'required' ? a : `${a}="${f[a]}"`).join(' ');
+  return `<label>${f.label}<input name="${f.name}" type="${f.type || 'text'}" value="${esc(value)}" ${attrs}></label>`;
+}
+
+function openForm(item, keep = {}) {
+  const config = VIEWS[view];
+  editing = item || null;
+  const values = item ? (config.values ? config.values(item) : item) : keep;
+  const form = $('entityForm');
+  form.innerHTML = `<div class="grid">${config.fields.map(f => fieldHtml(f, values[f.name])).join('')}</div>
+    <div class="actions" style="margin-top:12px">
+      <button type="submit" class="btn sm ${config.color}">${item ? 'Mettre à jour' : 'Enregistrer'}</button>
+      <button type="button" class="btn sm outline" data-action="closeForm">Fermer</button>
+    </div>`;
+  form.classList.remove('hidden');
+  form.querySelector('input,select').focus();
+}
+
+function closeForm() {
+  editing = null;
+  $('entityForm').classList.add('hidden');
+  $('entityForm').innerHTML = '';
+}
+
+function go(next) {
+  view = next;
+  closeForm();
+  $('search').value = '';
+  actions.closeDrawer();
+  render();
+  scrollTo(0, 0);
+}
+
+function renderDashboard() {
+  $('balance').textContent = hideBalance ? '•••••• FCFA' : money(sum(db.contributions) - sum(db.expenses));
+  const items = byDate([...db.contributions.map(x => ({ ...x, income: true })), ...db.expenses]).slice(0, 20);
+  $('history').innerHTML = items.map(x => row(
+    x.income ? memberLink(x.memberId) : `<strong>${esc(x.label)}</strong>`,
+    `${esc(eventTitle(x.eventId))} · ${date(x.recordedAt)}`,
+    `<span class="${x.income ? 'in' : 'out'}">${x.income ? '+' : '−'}${money(x.amount)}</span>`
+  )).join('') || '<p class="muted">Aucune opération.</p>';
+}
+
+function renderList() {
+  const config = VIEWS[view];
+  const query = text($('search').value).toLowerCase();
+  const items = config.items().filter(item => {
+    const member = item.memberId ? memberOf(item.memberId) : {};
+    const haystack = [...Object.values(item), member.name, member.phone, item.eventId ? eventTitle(item.eventId) : ''].join(' ').toLowerCase();
+    return haystack.includes(query);
+  });
+  $('list').innerHTML = items.map(config.row).join('') || '<p class="muted">Aucun élément.</p>';
+}
+
+function render() {
+  const nav = [['dashboard', { title: 'Tableau de bord', icon: '⊞' }], ...Object.entries(VIEWS)];
+  $('nav').innerHTML = nav.map(([key, v]) => `<button class="nav-item ${key === view ? 'active' : ''}" data-action="go" data-id="${key}">${v.icon} ${v.title}</button>`).join('');
+  $('adminPill').classList.toggle('hidden', !token);
+  $('logoutBtn').classList.toggle('hidden', !token);
+  $('dashboard').classList.toggle('hidden', view !== 'dashboard');
+  $('page').classList.toggle('hidden', view === 'dashboard');
+  $('memberNames').innerHTML = db.members.map(m => `<option value="${esc(m.name)}">`).join('');
+  renderDashboard();
+  if (view === 'dashboard') return;
+  const config = VIEWS[view];
+  $('pageTitle').textContent = config.title;
+  $('pageTotal').textContent = config.total ? config.total() : '';
+  $('newBtn').textContent = config.add;
+  $('newBtn').className = 'btn sm ' + config.color;
+  renderList();
+}
+
+function showMember(id) {
+  const member = memberOf(id);
+  const list = byDate(db.contributions.filter(c => c.memberId === id));
+  const totals = new Map();
+  list.forEach(c => totals.set(c.eventId, (totals.get(c.eventId) || 0) + Number(c.amount)));
+  const line = (label, amount) => row(`<strong>${esc(label)}</strong>`, '', `<span class="in">${money(amount)}</span>`);
+  $('detail').innerHTML = `<div class="card-header"><div><h2>${esc(member.name)}</h2><div class="muted">Tél : ${esc(member.phone || '—')}</div></div><button class="btn sm outline" data-action="closeModal">Fermer</button></div>
+    <div class="card soft"><div class="muted">Total cotisé</div><div class="in">${money(sum(list))}</div></div>
+    <h3>Par événement</h3>${[...totals].map(([ev, amount]) => line(eventTitle(ev), amount)).join('') || '<p class="muted">Aucune cotisation.</p>'}
+    <h3>Historique</h3>${list.map(c => line(`${eventTitle(c.eventId)} · ${date(c.recordedAt)}`, c.amount)).join('') || '<p class="muted">Aucun versement.</p>'}`;
+  $('detailModal').classList.add('open');
+}
+
+function exportCsv() {
+  const rows = [['Type', 'Événement', 'Prénom & Nom / Motif', 'Téléphone', 'Montant (FCFA)', 'Date']];
+  db.contributions.forEach(c => rows.push(['Cotisation', eventTitle(c.eventId), memberOf(c.memberId).name, memberOf(c.memberId).phone, c.amount, date(c.recordedAt)]));
+  db.expenses.forEach(x => rows.push(['Dépense', eventTitle(x.eventId), x.label, '', -x.amount, date(x.recordedAt)]));
+  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\n');
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  link.download = 'diamaguene-family-bilan.csv';
+  link.click();
+}
+
+const actions = {
+  openDrawer: () => { $('drawer').classList.add('open'); $('backdrop').classList.add('open'); },
+  closeDrawer: () => { $('drawer').classList.remove('open'); $('backdrop').classList.remove('open'); },
+  go,
+  closeForm,
+  closeModal: () => { pending = null; closeModals(); },
+  member: showMember,
+  exportCsv,
+  logout: () => { closeForm(); actions.closeDrawer(); setToken(null); },
+  toggleBalance: () => { hideBalance = !hideBalance; renderDashboard(); },
+  secretTap: () => {
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => taps = 0, 1500);
+    if (++taps >= 5 && !token) { taps = 0; openAuth(); }
+  },
+  create: () => withAdmin(() => openForm()),
+  edit: id => withAdmin(() => {
+    const item = VIEWS[view].find ? VIEWS[view].find(id) : find(view, id);
+    if (item) { openForm(item); $('entityForm').scrollIntoView({ block: 'center' }); }
+  }),
+  remove: id => withAdmin(() => {
+    if (confirm('Confirmer la suppression (éléments liés inclus) ?')) commit(VIEWS[view].remove(id));
+  }),
+  cash: id => withAdmin(() => {
+    const promise = find('promises', id);
+    if (promise && confirm('Encaisser cette promesse ?')) {
+      commit([put('contributions', { ...promise, id: 'ct_' + promise.id, recordedAt: new Date().toISOString() }), del('promises', id)]);
     }
+  })
+};
 
-    function renderYears() {
-      const yearsMap = new Map();
-      (db.years || []).forEach(yObj => {
-        const y = Number(yObj.year);
-        if (!yearsMap.has(y)) yearsMap.set(y, { in: 0, out: 0, note: yObj.note || '' });
-        else if (yObj.note) yearsMap.get(y).note = yObj.note;
-      });
-      db.contributions.forEach(c => {
-        const y = new Date(c.recordedAt || Date.now()).getFullYear();
-        if (!yearsMap.has(y)) yearsMap.set(y, { in: 0, out: 0, note: '' });
-        yearsMap.get(y).in += Number(c.amount || 0);
-      });
-      db.expenses.forEach(e => {
-        const y = new Date(e.recordedAt || Date.now()).getFullYear();
-        if (!yearsMap.has(y)) yearsMap.set(y, { in: 0, out: 0, note: '' });
-        yearsMap.get(y).out += Number(e.amount || 0);
-      });
+document.addEventListener('click', e => {
+  const target = e.target.closest('[data-action]');
+  if (target) actions[target.dataset.action](target.dataset.id);
+});
 
-      const box = document.getElementById('yearsListContainer');
-      if (!yearsMap.size) { box.innerHTML = '<p class="muted">Aucune année enregistrée.</p>'; return; }
-      box.innerHTML = Array.from(yearsMap.entries())
-        .sort((a, b) => b[0] - a[0])
-        .map(([year, val]) => `
-          <div class="item-row">
-            <div>
-              <strong>Année ${year}</strong>
-              <div class="muted">${escapeHtml(val.note ? val.note + ' · ' : '')}Cotisations : ${formatFcfa(val.in)} · Dépenses : ${formatFcfa(val.out)}</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span class="amount-in">${formatFcfa(val.in - val.out)}</span>
-              ${isAdmin && (db.years || []).some(y => Number(y.year) === year) ? `<button class="btn btn-red btn-sm" onclick="removeYear(${year})">Supprimer</button>` : ''}
-            </div>
-          </div>
-        `).join('');
+$('entityForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!token) return openAuth();
+  const origin = view;
+  const current = editing;
+  const values = Object.fromEntries(new FormData(e.target));
+  if (!(await commit(VIEWS[origin].save(values, current))) || view !== origin) return;
+  current ? closeForm() : openForm(null, { eventId: values.eventId });
+});
+
+$('authForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const submit = e.target.querySelector('[type=submit]');
+  submit.disabled = true;
+  $('authError').textContent = '';
+  try {
+    const result = await api({ action: 'login', password: $('password').value });
+    if (!result.ok) {
+      $('authError').textContent = result.error;
+      return;
     }
+    const next = pending;
+    pending = null;
+    closeModals();
+    setToken(result.token);
+    if (next) next();
+  } catch {
+    $('authError').textContent = 'Serveur injoignable.';
+  } finally {
+    submit.disabled = false;
+  }
+});
 
-    // CRUD Membres
-    document.getElementById('memberForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!requireAdmin()) return;
-      const editKey = document.getElementById('memberEditKey').value;
-      const name = document.getElementById('memberNameInput').value.trim();
-      const phone = document.getElementById('memberPhoneInput').value.trim();
-      if (!name || !phone) return;
+$('search').addEventListener('input', renderList);
 
-      if (editKey) {
-        db.members = db.members.filter(m => memberKey(m.name, m.phone) !== editKey);
-        db.members.unshift({ name, phone });
-        db.contributions.forEach(c => {
-          if (memberKey(c.memberName, c.phone) === editKey) { c.memberName = name; c.phone = phone; }
-        });
-      } else {
-        const k = memberKey(name, phone);
-        if (!db.members.some(m => memberKey(m.name, m.phone) === k)) db.members.unshift({ name, phone });
-      }
-      resetMemberForm();
-      await saveToDriveSilently();
-    });
-
-    window.startEditMember = function(key) {
-      if (!requireAdmin()) return;
-      const m = aggregateMembers().find(x => x.key === key);
-      if (!m) return;
-      toggleFormCard('memberFormCard', 'memberNameInput');
-      document.getElementById('memberEditKey').value = m.key;
-      document.getElementById('memberNameInput').value = m.name;
-      document.getElementById('memberPhoneInput').value = m.phone === '—' ? '' : m.phone;
-      document.getElementById('submitMemberBtn').textContent = 'Mettre à jour';
-    };
-
-    window.deleteMember = async function(key) {
-      if (!requireAdmin() || !confirm('Supprimer ce membre et ses opérations ?')) return;
-      db.members = db.members.filter(m => memberKey(m.name, m.phone) !== key);
-      db.contributions = db.contributions.filter(c => memberKey(c.memberName, c.phone) !== key);
-      await saveToDriveSilently();
-    };
-
-    function resetMemberForm() {
-      document.getElementById('memberEditKey').value = '';
-      document.getElementById('memberForm').reset();
-      document.getElementById('submitMemberBtn').textContent = 'Enregistrer';
-      closeFormCard('memberFormCard');
-    }
-
-    // CRUD Événements
-    document.getElementById('eventForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!requireAdmin()) return;
-      const editId = document.getElementById('eventEditId').value;
-      const title = document.getElementById('eventTitleInput').value.trim();
-      const description = document.getElementById('eventDescInput').value.trim();
-      if (!title) return;
-
-      if (editId) {
-        const ev = db.events.find(x => x.id === editId);
-        if (ev) { ev.title = title; ev.description = description; }
-      } else {
-        db.events.unshift({ id: 'ev_' + Date.now(), title, description, createdAt: new Date().toISOString() });
-      }
-      resetEventForm();
-      await saveToDriveSilently();
-    });
-
-    window.editEvent = function(id) {
-      if (!requireAdmin()) return;
-      const ev = db.events.find(x => x.id === id);
-      if (!ev) return;
-      toggleFormCard('eventFormCard', 'eventTitleInput');
-      document.getElementById('eventEditId').value = ev.id;
-      document.getElementById('eventTitleInput').value = ev.title;
-      document.getElementById('eventDescInput').value = ev.description || '';
-      document.getElementById('submitEventBtn').textContent = 'Mettre à jour';
-    };
-
-    function resetEventForm() {
-      document.getElementById('eventEditId').value = '';
-      document.getElementById('eventForm').reset();
-      document.getElementById('submitEventBtn').textContent = 'Enregistrer';
-      closeFormCard('eventFormCard');
-    }
-
-    window.removeEvent = async function(id) {
-      if (!requireAdmin() || !confirm('Supprimer cet événement ?')) return;
-      db.events = db.events.filter(x => x.id !== id);
-      db.contributions = db.contributions.filter(c => c.eventId !== id);
-      await saveToDriveSilently();
-    };
-
-    // CRUD Cotisations / Opérations
-    document.getElementById('contribForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!requireAdmin()) return;
-      const editId = document.getElementById('contribEditId').value;
-      const eventId = document.getElementById('contribEventSelect').value;
-      const memberName = document.getElementById('contribMemberName').value.trim();
-      const phone = document.getElementById('contribMemberPhone').value.trim();
-      const amount = Number(document.getElementById('contribAmountInput').value);
-      if (!eventId || !memberName || amount <= 0) return;
-
-      const k = memberKey(memberName, phone);
-      if (!db.members.some(m => memberKey(m.name, m.phone) === k)) db.members.unshift({ name: memberName, phone });
-
-      if (editId) {
-        const c = db.contributions.find(x => x.id === editId);
-        if (c) { c.eventId = eventId; c.memberName = memberName; c.phone = phone; c.amount = amount; c.recordedAt = new Date().toISOString(); }
-      } else {
-        db.contributions.unshift({ id: 'ct_' + Date.now(), eventId, memberName, phone, amount, recordedAt: new Date().toISOString() });
-      }
-      resetContribForm();
-      await saveToDriveSilently();
-    });
-
-    window.editContrib = function(id) {
-      if (!requireAdmin()) return;
-      const c = db.contributions.find(x => x.id === id);
-      if (!c) return;
-      toggleFormCard('contribFormCard', 'contribMemberName');
-      document.getElementById('contribEditId').value = c.id;
-      document.getElementById('contribEventSelect').value = c.eventId;
-      document.getElementById('contribMemberName').value = c.memberName;
-      document.getElementById('contribMemberPhone').value = c.phone || '';
-      document.getElementById('contribAmountInput').value = c.amount;
-      document.getElementById('submitContribBtn').textContent = 'Mettre à jour';
-    };
-
-    function resetContribForm() {
-      document.getElementById('contribEditId').value = '';
-      document.getElementById('contribForm').reset();
-      renderEventSelectors();
-      document.getElementById('submitContribBtn').textContent = 'Enregistrer';
-      closeFormCard('contribFormCard');
-    }
-
-    window.removeContrib = async function(id) {
-      if (!requireAdmin() || !confirm('Supprimer cette opération ?')) return;
-      db.contributions = db.contributions.filter(x => x.id !== id);
-      await saveToDriveSilently();
-    };
-
-    // CRUD Promesses
-    document.getElementById('promiseForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!requireAdmin()) return;
-      const eventId = document.getElementById('promiseEventSelect').value;
-      const memberName = document.getElementById('promiseName').value.trim();
-      const phone = document.getElementById('promisePhone').value.trim();
-      const amount = Number(document.getElementById('promiseAmount').value);
-      if (!eventId || !memberName || amount <= 0) return;
-
-      db.promises.unshift({ id: 'pr_' + Date.now(), eventId, memberName, phone, amount, recordedAt: new Date().toISOString() });
-      document.getElementById('promiseForm').reset();
-      closeFormCard('promiseFormCard');
-      await saveToDriveSilently();
-    });
-
-    window.validatePromise = async function(id) {
-      if (!requireAdmin()) return;
-      const p = db.promises.find(x => x.id === id);
-      if (!p) return;
-      db.contributions.unshift({ id: 'ct_' + Date.now(), eventId: p.eventId, memberName: p.memberName, phone: p.phone, amount: p.amount, recordedAt: new Date().toISOString() });
-      db.promises = db.promises.filter(x => x.id !== id);
-      await saveToDriveSilently();
-    };
-
-    window.removePromise = async function(id) {
-      if (!requireAdmin()) return;
-      db.promises = db.promises.filter(x => x.id !== id);
-      await saveToDriveSilently();
-    };
-
-    // CRUD Dépenses
-    document.getElementById('expenseForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!requireAdmin()) return;
-      const label = document.getElementById('expenseLabel').value.trim();
-      const eventId = document.getElementById('expenseEventSelect').value;
-      const amount = Number(document.getElementById('expenseAmount').value);
-      if (!label || amount <= 0) return;
-
-      db.expenses.unshift({ id: 'ex_' + Date.now(), label, eventId, amount, recordedAt: new Date().toISOString() });
-      document.getElementById('expenseForm').reset();
-      closeFormCard('expenseFormCard');
-      await saveToDriveSilently();
-    });
-
-    window.removeExpense = async function(id) {
-      if (!requireAdmin() || !confirm('Supprimer cette dépense ?')) return;
-      db.expenses = db.expenses.filter(x => x.id !== id);
-      await saveToDriveSilently();
-    };
-
-    // CRUD Années
-    document.getElementById('yearForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!requireAdmin()) return;
-      const year = Number(document.getElementById('yearValueInput').value);
-      const note = document.getElementById('yearNoteInput').value.trim();
-      if (!year) return;
-
-      db.years = (db.years || []).filter(y => Number(y.year) !== year);
-      db.years.unshift({ year, note });
-      document.getElementById('yearForm').reset();
-      closeFormCard('yearFormCard');
-      await saveToDriveSilently();
-    });
-
-    window.removeYear = async function(year) {
-      if (!requireAdmin()) return;
-      db.years = (db.years || []).filter(y => Number(y.year) !== Number(year));
-      await saveToDriveSilently();
-    };
-
-    document.getElementById('memberSearchInput').addEventListener('input', renderMembers);
-
-    function renderAll() {
-      renderDashboard();
-      renderEventSelectors();
-      renderMembers();
-      renderContributions();
-      renderPromises();
-      renderExpenses();
-      renderEvents();
-      renderYears();
-    }
-
-    applyRoleUI();
-    renderAll();
-    loadFromDriveSilently();
-
-    if (new URLSearchParams(window.location.search).get('admin') === '1') {
-      openAuthModal();
-    }
-  </script>
+render();
+refresh();
+if (new URLSearchParams(location.search).get('admin') === '1' && !token) openAuth();
+</script>
 </body>
 </html>
